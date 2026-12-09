@@ -30,3 +30,21 @@ jobs:
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo /tmp/lean-4.19.0-linux/bin >> "$GITHUB_PATH"
       - run: lean --version && lean formal/Settlement.lean && lean formal/Authority.lean && lean formal/Payment.lean
+
+  tlc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch pinned TLC
+        run: |
+          curl --fail --location --retry 2 -o /tmp/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+          (cd /tmp && sha256sum -c "$GITHUB_WORKSPACE/tla/tla2tools.sha256")
+          java -version
+      - run: python3 tla/check.py --jar /tmp/tla2tools.jar --output /tmp/rev-tlc
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tlc-evidence
+          path: /tmp/rev-tlc/
+          if-no-files-found: error
