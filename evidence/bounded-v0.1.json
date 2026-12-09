@@ -1,0 +1,95 @@
+{
+  "bounds": {
+    "fund_amounts": [
+      1,
+      2
+    ],
+    "initial_wallet": 3,
+    "purses": 1,
+    "redeem_amounts": [
+      1,
+      2
+    ]
+  },
+  "mutants": {
+    "duplicate_credit": {
+      "edges": 15,
+      "liabilities": 2,
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "fund": [
+          2,
+          0
+        ],
+        "r": 1,
+        "redeem": [
+          0,
+          0
+        ],
+        "s": 2,
+        "wallet": 2
+      },
+      "states_discovered": 13,
+      "trace": [
+        "fund:0",
+        "credit:0",
+        "duplicate_credit:0"
+      ]
+    },
+    "false_compensation": {
+      "edges": 58,
+      "liabilities": 1,
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "fund": [
+          2,
+          0
+        ],
+        "r": 0,
+        "redeem": [
+          3,
+          0
+        ],
+        "s": 1,
+        "wallet": 3
+      },
+      "states_discovered": 40,
+      "trace": [
+        "fund:0",
+        "credit:0",
+        "reserve:0",
+        "pay:0",
+        "false_compensation:0"
+      ]
+    },
+    "payout_first": {
+      "edges": 22,
+      "liabilities": 1,
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "fund": [
+          2,
+          0
+        ],
+        "r": 0,
+        "redeem": [
+          0,
+          0
+        ],
+        "s": 1,
+        "wallet": 3
+      },
+      "states_discovered": 19,
+      "trace": [
+        "fund:0",
+        "credit:0",
+        "payout_first:0"
+      ]
+    }
+  },
+  "reference": {
+    "edges": 94,
+    "result": "PASS_BOUNDED",
+    "states": 52
+  }
+}

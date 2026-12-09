@@ -1,0 +1,26 @@
+name: Verify settlement model
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -m unittest discover -s tests -v
+      - run: |
+          python3 -m model.checker > /tmp/bounded.json
+          diff -u evidence/bounded-v0.1.json /tmp/bounded.json
+          cat /tmp/bounded.json
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 2 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.19.0-linux/bin >> "$GITHUB_PATH"
+      - run: lean --version && lean formal/Settlement.lean
