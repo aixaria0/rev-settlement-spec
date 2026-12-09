@@ -1,0 +1,67 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed -2387523339692716573 with 1 worker on 2 cores with 455MB heap and 64MB offheap memory [pid: 2154] (Linux 7.0.0-1020-azure amd64, Eclipse Adoptium 17.0.21.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/rev-tlc-160ziroa/SettlementRecovery.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module SettlementRecovery
+Starting... (2026-12-09 01:08:51)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 01:08:51.
+Error: Invariant Backing is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ refunded = <<0, 0>>
+/\ online = TRUE
+/\ wallet = <<0, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 2
+/\ s = 2
+/\ phase = <<"unused", "unused">>
+/\ paid = <<0, 0>>
+
+State 2: <Reserve line 24, col 5 to line 29, col 70 of module SettlementRecovery>
+/\ refunded = <<0, 0>>
+/\ online = TRUE
+/\ wallet = <<0, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 2
+/\ s = 1
+/\ phase = <<"pending", "unused">>
+/\ paid = <<0, 0>>
+
+State 3: <NativePay line 32, col 5 to line 39, col 54 of module SettlementRecovery>
+/\ refunded = <<0, 0>>
+/\ online = TRUE
+/\ wallet = <<1, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"paid", "none">>
+/\ r = 1
+/\ s = 1
+/\ phase = <<"pending", "unused">>
+/\ paid = <<1, 0>>
+
+State 4: <Crash line 79, col 5 to line 85, col 56 of module SettlementRecovery>
+/\ refunded = <<0, 0>>
+/\ online = FALSE
+/\ wallet = <<1, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 1
+/\ s = 1
+/\ phase = <<"pending", "unused">>
+/\ paid = <<1, 0>>
+
+15 states generated, 13 distinct states found, 6 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-09 01:08:51)

@@ -1,0 +1,48 @@
+{
+  "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "results": {
+    "duplicate_native": {
+      "distinct": 13,
+      "generated": 16,
+      "invariant": "Backing",
+      "queued": 6,
+      "result": "COUNTEREXAMPLE"
+    },
+    "forget_outcome": {
+      "distinct": 13,
+      "generated": 15,
+      "invariant": "Backing",
+      "queued": 6,
+      "result": "COUNTEREXAMPLE"
+    },
+    "reference": {
+      "distinct": 48,
+      "generated": 101,
+      "queued": 0,
+      "result": "PASS_BOUNDED"
+    },
+    "stale_reserve": {
+      "distinct": 8,
+      "generated": 11,
+      "invariant": "Nonnegative",
+      "queued": 4,
+      "result": "COUNTEREXAMPLE"
+    },
+    "unknown_restore": {
+      "distinct": 8,
+      "generated": 9,
+      "invariant": "OutcomeAccounting",
+      "queued": 4,
+      "result": "COUNTEREXAMPLE"
+    },
+    "wrong_destination": {
+      "distinct": 6,
+      "generated": 7,
+      "invariant": "Binding",
+      "queued": 2,
+      "result": "COUNTEREXAMPLE"
+    }
+  },
+  "scope": "finite single-purse competing redemptions, durable outcome and volatile reply",
+  "tlc_version": "1.7.4"
+}

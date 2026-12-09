@@ -1,0 +1,56 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 5070777937394081246 with 1 worker on 2 cores with 455MB heap and 64MB offheap memory [pid: 2127] (Linux 7.0.0-1020-azure amd64, Eclipse Adoptium 17.0.21.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/rev-tlc-uaogv3na/SettlementRecovery.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module SettlementRecovery
+Starting... (2026-12-09 01:08:50)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-09 01:08:50.
+Error: Invariant OutcomeAccounting is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ refunded = <<0, 0>>
+/\ online = TRUE
+/\ wallet = <<0, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 2
+/\ s = 2
+/\ phase = <<"unused", "unused">>
+/\ paid = <<0, 0>>
+
+State 2: <Reserve line 24, col 5 to line 29, col 70 of module SettlementRecovery>
+/\ refunded = <<0, 0>>
+/\ online = TRUE
+/\ wallet = <<0, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 2
+/\ s = 1
+/\ phase = <<"pending", "unused">>
+/\ paid = <<0, 0>>
+
+State 3: <Restore line 69, col 5 to line 76, col 53 of module SettlementRecovery>
+/\ refunded = <<1, 0>>
+/\ online = TRUE
+/\ wallet = <<0, 0>>
+/\ reply = <<"none", "none">>
+/\ outcome = <<"none", "none">>
+/\ r = 2
+/\ s = 2
+/\ phase = <<"restored", "unused">>
+/\ paid = <<0, 0>>
+
+9 states generated, 8 distinct states found, 4 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-09 01:08:50)
