@@ -1,0 +1,87 @@
+{
+  "mutants": {
+    "bytes_as_name": {
+      "accepted": true,
+      "expected": false,
+      "property": "policy",
+      "result": "COUNTEREXAMPLE",
+      "trace": [
+        "trusted_install",
+        "issuer:bytes:redeem"
+      ]
+    },
+    "identity_as_authority": {
+      "accepted": true,
+      "expected": false,
+      "property": "policy",
+      "result": "COUNTEREXAMPLE",
+      "trace": [
+        "trusted_install",
+        "issuer:identity:redeem"
+      ]
+    },
+    "public_bootstrap": {
+      "property": "confinement",
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "external_has": true,
+        "issuer_has": true,
+        "sealed": true
+      },
+      "trace": [
+        "trusted_install",
+        "public_reacquire"
+      ]
+    },
+    "public_facet_leak": {
+      "property": "confinement",
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "external_has": true,
+        "issuer_has": true,
+        "sealed": true
+      },
+      "trace": [
+        "trusted_install",
+        "public_facet_leaks_name"
+      ]
+    },
+    "unrelated_name": {
+      "accepted": true,
+      "expected": false,
+      "property": "policy",
+      "result": "COUNTEREXAMPLE",
+      "trace": [
+        "trusted_install",
+        "issuer:other_name:redeem"
+      ]
+    },
+    "unrestricted_operation": {
+      "accepted": true,
+      "expected": false,
+      "property": "policy",
+      "result": "COUNTEREXAMPLE",
+      "trace": [
+        "trusted_install",
+        "issuer:redemption_name:mint"
+      ]
+    },
+    "urn_as_authority": {
+      "accepted": true,
+      "expected": false,
+      "property": "policy",
+      "result": "COUNTEREXAMPLE",
+      "trace": [
+        "trusted_install",
+        "issuer:urn:redeem"
+      ]
+    }
+  },
+  "reference": {
+    "authorization_queries": 51,
+    "edges": 2,
+    "result": "PASS_BOUNDED",
+    "states": 2
+  },
+  "scope": "symbolic bearer-policy model; not runtime security proof"
+}
