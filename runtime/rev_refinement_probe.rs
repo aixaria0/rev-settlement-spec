@@ -7,7 +7,7 @@ use rchain_models::ast::{Expr, Par};
 use rchain_models::par_ops::from_expr;
 use rchain_models::rholang::RhoType::RhoName;
 use rchain_models::sorted::SortedProc;
-use rchain_rholang::native_state::{NativeSystemState, BrandKind};
+use rchain_rholang::native_state::{NativeSystemState, BrandKind, Amount};
 use rchain_rholang::runtime::RhoRuntime;
 use rchain_rholang::system_processes::{rev_brand, rev_reserve};
 use rchain_shared::refined::NonNegI64;
@@ -29,10 +29,30 @@ async fn seed(rt: &RhoRuntime) -> NativeSystemState {
     st.set_vault_balance(PAYEE, n(0));
     st
 }
+// Read the explicitly seeded holding by key, including after checkpoint/reset.
+// This observes one holding, not a global supply enumeration.
 async fn balances(st: &NativeSystemState) -> (i64,i64,i64) {
+    let holding = st.ertp_holding(&rev_brand(), &HOLDER).await
+        .expect("keyed holding read").expect("seeded holding exists");
+    assert!(holding.live, "seeded purse must remain live");
+    let Amount::Nat(amount) = holding.amount else { panic!("expected Nat holding") };
     (i64::from(st.vault_balance(&rev_reserve()).await.unwrap().unwrap()),
-     st.ertp_total_value(&rev_brand()).await.unwrap(),
+     i64::from(amount),
      i64::from(st.vault_balance(PAYEE).await.unwrap().unwrap_or(n(0))))
+}
+
+// Preserve the original observation limitation as an explicit regression test.
+#[tokio::test]
+async fn aggregate_reader_refuses_incomplete_history_but_keyed_read_works() {
+    let (rt, _) = build_runtime_pair().await;
+    let st = seed(&rt).await;
+    assert_eq!(st.ertp_total_value(&rev_brand()).await.unwrap(), 10);
+    let root = rt.create_checkpoint().await.unwrap().root;
+    rt.reset(root).await.unwrap();
+    let err = st.ertp_total_value(&rev_brand()).await
+        .expect_err("must refuse incomplete enumeration");
+    assert!(err.contains("base history") && err.contains("keyed-read only"), "{err}");
+    assert_eq!(balances(&st).await, (10,10,0));
 }
 fn redeem(amount: i64, destination: &str) -> String {
     format!(r#"new L(`rho:rchain:ertp:ledger`), p(`rho:research:rev:holder`), ret in {{
