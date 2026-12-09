@@ -1,0 +1,343 @@
+{
+  "bounds": {
+    "initial_reserve": 3,
+    "intents": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "payment_ids": 1,
+    "purses": 2,
+    "redemption_ids": 2,
+    "wallets": 2
+  },
+  "mutants": {
+    "double_deposit": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": 0,
+        "deposits": 2,
+        "payment": "spent",
+        "payouts": [
+          0,
+          0
+        ],
+        "phases": [
+          "unused",
+          "unused"
+        ],
+        "purses": [
+          2,
+          2
+        ],
+        "r": 3,
+        "refunds": [
+          0,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          0,
+          0
+        ]
+      },
+      "trace": [
+        "withdraw:0",
+        "deposit:0",
+        "double_deposit"
+      ],
+      "violations": [
+        "backing",
+        "payment_uniqueness",
+        "purse_binding"
+      ]
+    },
+    "duplicate_payout": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": -1,
+        "deposits": 0,
+        "payment": "fresh",
+        "payouts": [
+          2,
+          0
+        ],
+        "phases": [
+          "paid",
+          "unused"
+        ],
+        "purses": [
+          1,
+          1
+        ],
+        "r": 1,
+        "refunds": [
+          0,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          2,
+          0
+        ]
+      },
+      "trace": [
+        "reserve:0",
+        "settle:0",
+        "duplicate_payout:0"
+      ],
+      "violations": [
+        "backing",
+        "exclusive_terminal_effect",
+        "payout_uniqueness"
+      ]
+    },
+    "paid_compensation": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": -1,
+        "deposits": 0,
+        "payment": "fresh",
+        "payouts": [
+          1,
+          0
+        ],
+        "phases": [
+          "restored",
+          "unused"
+        ],
+        "purses": [
+          2,
+          1
+        ],
+        "r": 2,
+        "refunds": [
+          1,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          1,
+          0
+        ]
+      },
+      "trace": [
+        "reserve:0",
+        "settle:0",
+        "paid_compensation:0"
+      ],
+      "violations": [
+        "backing",
+        "definitive_refusal",
+        "exclusive_terminal_effect",
+        "payout_uniqueness"
+      ]
+    },
+    "resurrect_payment": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": 0,
+        "deposits": 1,
+        "payment": "live",
+        "payouts": [
+          0,
+          0
+        ],
+        "phases": [
+          "unused",
+          "unused"
+        ],
+        "purses": [
+          1,
+          1
+        ],
+        "r": 3,
+        "refunds": [
+          0,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          0,
+          0
+        ]
+      },
+      "trace": [
+        "withdraw:0",
+        "deposit:0",
+        "resurrect_payment"
+      ],
+      "violations": [
+        "payment_uniqueness",
+        "purse_binding"
+      ]
+    },
+    "unknown_compensation": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": -1,
+        "deposits": 0,
+        "payment": "fresh",
+        "payouts": [
+          0,
+          0
+        ],
+        "phases": [
+          "restored",
+          "unused"
+        ],
+        "purses": [
+          2,
+          1
+        ],
+        "r": 3,
+        "refunds": [
+          1,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          0,
+          0
+        ]
+      },
+      "trace": [
+        "reserve:0",
+        "unknown_compensation:0"
+      ],
+      "violations": [
+        "definitive_refusal"
+      ]
+    },
+    "wrong_destination": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": -1,
+        "deposits": 0,
+        "payment": "fresh",
+        "payouts": [
+          1,
+          0
+        ],
+        "phases": [
+          "paid",
+          "unused"
+        ],
+        "purses": [
+          1,
+          1
+        ],
+        "r": 2,
+        "refunds": [
+          0,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          0,
+          1
+        ]
+      },
+      "trace": [
+        "reserve:0",
+        "wrong_destination:0"
+      ],
+      "violations": [
+        "destination_binding"
+      ]
+    },
+    "wrong_source": {
+      "result": "COUNTEREXAMPLE",
+      "state": {
+        "deposit_to": -1,
+        "deposits": 0,
+        "payment": "fresh",
+        "payouts": [
+          0,
+          0
+        ],
+        "phases": [
+          "pending",
+          "unused"
+        ],
+        "purses": [
+          2,
+          0
+        ],
+        "r": 3,
+        "refunds": [
+          0,
+          0
+        ],
+        "refusals": [
+          0,
+          0
+        ],
+        "wallets": [
+          0,
+          0
+        ]
+      },
+      "trace": [
+        "wrong_source:0"
+      ],
+      "violations": [
+        "purse_binding"
+      ]
+    }
+  },
+  "reference": {
+    "edges": 1080,
+    "observed_actions": [
+      "confirm:0",
+      "confirm:1",
+      "conflicting_payload:0",
+      "conflicting_payload:1",
+      "definitive_refusal:0",
+      "definitive_refusal:1",
+      "deposit:0",
+      "deposit:1",
+      "deposit_refusal",
+      "deposit_retry_or_loser",
+      "reply_unknown:0",
+      "reply_unknown:1",
+      "reserve:0",
+      "reserve:1",
+      "restore:0",
+      "restore:1",
+      "retry:0",
+      "retry:1",
+      "settle:0",
+      "settle:1",
+      "withdraw:0"
+    ],
+    "result": "PASS_BOUNDED",
+    "snapshot_roundtrips": 144,
+    "states": 144
+  }
+}
