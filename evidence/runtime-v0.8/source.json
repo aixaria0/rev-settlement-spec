@@ -1,0 +1,13 @@
+{
+  "probe_commit": "204ddfc80336fc0b143fb7a522cd2ced306764d8",
+  "sha256": {
+    "runtime/prototype/bound.rho": "2b0c1f2e8a25047abca27e3db68fcd154e1e74a17000bcb3d32c137df8c43939",
+    "runtime/prototype/compete.rho": "714836cddfaf812aa3536856cd2a5bc149ba0850503818a11215936988395786",
+    "runtime/prototype/issuer.rho": "5d73e341c0e42388a27d9cbab6d5ab56ac1b133db194f7c8367944436c625eee",
+    "runtime/prototype/refusal.rho": "ac8d24c8d573a233fbb6eb1fc2bcf645cb46c590d6deb911754bd0a28a6657ed",
+    "runtime/prototype/retry.rho": "ad6053dd79d5aa884e7d9d7a1b976353d1a7e8ad5001b9326aee7359a4d0c6ac",
+    "runtime/prototype/setup.rho": "0e08e00aedb8e7003ef6222ac9d97cf94a4f7661cb0df56568f7108e65f92a8f",
+    "runtime/rev_prototype_probe.rs": "1f5965f0b0f78725bb353504330454f04ffc85d56ecf0d62475f25888776ae25"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}

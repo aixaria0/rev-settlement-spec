@@ -1,0 +1,20 @@
+// Ordinary synthetic client: no installer environment or mint capability.
+for (@issuer <- @"bootstrap-public") {
+  new opened in {
+    @issuer!("open", *opened) |
+    for (@(true, p) <- opened) {
+      new refusal, supply, balance in {
+        @issuer!("mint", p, 1, *refusal) |
+        for (@(ok, _) <- refusal) {
+          @"bootstrap-mint-exposed"!(ok) |
+          @issuer!("supply", *supply) |
+          @issuer!("balance", p, *balance) |
+          for (@(true, s) <- supply; @(true, b) <- balance) {
+            @"bootstrap-client-supply"!(s) |
+            @"bootstrap-client-balance"!(b)
+          }
+        }
+      }
+    }
+  }
+}
