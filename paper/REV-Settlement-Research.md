@@ -2,7 +2,7 @@
 
 **Aria Fani** · Research draft v0.13 · 9 December 2026
 
-**Status:** Private technical manuscript for review; not peer reviewed.  
+**Status:** Public technical manuscript for review; not peer reviewed.\
 **Evidence baseline:** [993f05fc](https://github.com/aixaria0/rev-settlement-spec/tree/993f05fc75252b3cf564ad99cf95c1128b1bc589)  
 **Upstream runtime:** [Rholo c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e](https://github.com/rhovision-org/rholo/tree/c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e)
 

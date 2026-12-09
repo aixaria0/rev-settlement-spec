@@ -1,4 +1,4 @@
-> **Read the complete research:** [HTML edition — v0.13](paper/REV-Settlement-Research.html) · [Download HTML](paper/REV-Settlement-Research.html?raw=true) · [Original Markdown manuscript](paper/REV-Settlement-Research.md). Download the HTML file and open it in a browser for the formatted, self-contained reading experience; evidence links require repository access.
+> **Read the complete research:** [HTML edition — v0.13](paper/REV-Settlement-Research.html) · [Download HTML](paper/REV-Settlement-Research.html?raw=true) · [Original Markdown manuscript](paper/REV-Settlement-Research.md). Download the HTML file and open it in a browser for the formatted, self-contained reading experience; evidence links point to the versioned research materials.
 
 <div align="center">
 
@@ -12,7 +12,7 @@
 
 </div>
 
-> **Research status:** The 13-stage research program is complete within its defined experimental scope. The manuscript is ready for independent technical review, not peer reviewed. This private repository does not implement or qualify a production reserve-only REV system, and is not an adopted Rholo design.
+> **Research status:** The 13-stage research program is complete within its defined experimental scope. The manuscript is ready for independent technical review, not peer reviewed. This research repository does not implement or qualify a production reserve-only REV system, and is not an adopted Rholo design.
 
 ## Research question
 
@@ -225,9 +225,13 @@ The Lean toolchain is pinned in [lean-toolchain](lean-toolchain). The existing [
 
 No production safety, exploitability, security reduction or deployment claim follows from this package. For limitations and validity threats, see [the manuscript](paper/REV-Settlement-Research.md#7-threats-to-validity-and-open-obligations).
 
+## License
+
+Original research code, formal models, specifications, manuscript and documentation in this repository are offered under the [GNU Affero General Public License, version 3 (AGPL-3.0-only)](LICENSE). This choice follows the upstream Rholo license. Third-party material remains subject to its original terms and attribution; see the upstream references below. The license does not imply endorsement or production qualification.
+
 ## Citation and upstream context
 
-> Aria Fani. *Reserve-Backed Issuers at the Native–Contract Boundary: Formal Models and Experimental Evidence in Rholo*. Private technical manuscript, v0.13, December 2026.
+> Aria Fani. *Reserve-Backed Issuers at the Native–Contract Boundary: Formal Models and Experimental Evidence in Rholo*. Public technical review manuscript, v0.13, December 2026.
 
 - [Rholo #758 architecture discussion](https://github.com/rhovision-org/rholo/issues/758)
 - [Dan Connolly's reserve decision sketch](https://gist.github.com/dckc/8ade78de0791a99f36acd17ce4408c34)
@@ -243,6 +247,6 @@ The upstream discussion informs the research; it does not constitute endorsement
 
 **Formal obligations. Executable witnesses. Measured evidence. Explicit limits.**
 
-Private research repository · Manuscript v0.13 · December 2026
+Public research repository · Manuscript v0.13 · December 2026
 
 </div>
