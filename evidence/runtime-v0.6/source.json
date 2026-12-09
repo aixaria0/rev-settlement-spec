@@ -1,0 +1,12 @@
+{
+  "commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e",
+  "sha256": {
+    "casper/tests/deploy_native_write.rs": "3a206eb7f8ee52f1563afd0d61bbb316ac5926b75fb6a676a095d71eb1ea8042",
+    "casper/tests/ertp.rs": "60e7fb7d8afd7aa392f67e74d9dd59cb75c0f5df603a68965342f085cbfe85a1",
+    "rholang/src/native_state.rs": "4347c93a9ad8204a14e828476c3b9ef275a3100d5f9900d976536176f49141bc",
+    "rspace/src/checkpoint.rs": "842cff845130017f03e9ba9584cca13b35549687ae87eebc8dd9bbfd9f09db08",
+    "rspace/src/native_store.rs": "910b547a97af74d8b8262f3a01fbb3c965fc6645c80938c3c6448040930d1951",
+    "rspace/src/replay_rspace.rs": "686435e2610c693548aa6afb63f1ee16ee3b1332ba623a26e446fe2b401712a5",
+    "rspace/src/rspace.rs": "39344e0c7c9211d7994b5b376e8bfc8688eedce139c117d494e6dd5bde13f494"
+  }
+}
