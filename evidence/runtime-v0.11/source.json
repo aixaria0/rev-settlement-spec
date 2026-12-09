@@ -1,0 +1,14 @@
+{
+  "probe_commit": "24186c7bdd98518d798eb982ff607e525cec1858",
+  "sha256": {
+    "runtime/comparison/clear.rho": "9bf83c77c50507fa398deb131c073968ecd6c80dacd8e6f3b06837408f64b29c",
+    "runtime/comparison/native_adapter.rho": "0c543d0c65fe1fc9908bb36ef586693a3f9af5e8040efbb8b543cfa1ea440e78",
+    "runtime/comparison/observe.rho": "28a89041f3d35602de87e125ff57e43a2d460ad6c52ad172d7975c6e56114aa1",
+    "runtime/comparison/prototype_adapter.rho": "5d7f9109cd725acd3a5951955b4a1275c8bee60c6f92ccc54cc05865b68039c2",
+    "runtime/comparison/purchase.rho": "d3358f2666cd0898889e7d7127fdb117fc9def5a5514458c070d96b94a72198d",
+    "runtime/comparison/retry.rho": "8e23fc287b50759f1f722bbda5ee674a4fa6fc41ebabf292fe76704bb35947e4",
+    "runtime/comparison/setup.rho": "e38193e9f15c467b134178675c7f9a97a8e983cc73f99bd8f0dc8aac3768517c",
+    "runtime/rev_comparison_probe.rs": "db8fffbe7627bbdd88fc1855afd20bdf74a34dab3aea3e561690bbb876cda2f1"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}
