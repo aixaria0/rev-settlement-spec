@@ -1,3 +1,5 @@
+> **Read the complete research:** [HTML edition — v0.13](paper/REV-Settlement-Research.html) · [Download HTML](paper/REV-Settlement-Research.html?raw=true) · [Original Markdown manuscript](paper/REV-Settlement-Research.md). Download the HTML file and open it in a browser for the formatted, self-contained reading experience; evidence links require repository access.
+
 <div align="center">
 
 <img src="assets/hero.svg" alt="REV Settlement Specification — v0.13, 13 research stages, 21 passing runtime tests, seven benchmark pairs" width="100%">
