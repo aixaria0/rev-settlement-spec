@@ -60,3 +60,13 @@ open. No full API equivalence, authority qualification or adoption claim.
 The runtime campaign must pass before any success claim is made.
 
 Upstream pin: c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e.
+
+## Harness correction
+
+Initial CI run [48211658473](https://github.com/aixaria0/rev-settlement-spec/actions/runs/48211658473)
+compiled successfully but aborted the comparative test with stack overflow
+(SIGABRT) before producing a comparison. This is not a semantic verdict.
+Use the same 32 MiB test-thread and Tokio worker stacks as upstream
+[casper/tests/ertp.rs](https://github.com/rhovision-org/rholo/blob/c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e/casper/tests/ertp.rs#L387-L407),
+for both campaigns. No workload or assertion is weakened. The corrected
+run must still establish the complete expected observations.

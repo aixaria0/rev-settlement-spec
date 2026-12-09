@@ -107,10 +107,28 @@ async fn campaign(native: bool) -> Vec<[i64;4]> {
     let recovered=observe(&rt,60,[7,1,3,0]).await;
     vec![initial,bought,refunded,recovered]
 }
-#[tokio::test]
-async fn common_purchase_refund_recovery_and_spent_offer() {
-    let native=campaign(true).await;
-    let prototype=campaign(false).await;
-    assert_eq!(native,prototype);
-    println!("common observations [wallet,closet,proceeds,stock]: {native:?}");
+// Match upstream casper/tests/ertp.rs::with_big_stack at the pinned revision:
+// blessed contracts require the node's 32 MiB stack for parse/normalization.
+// This applies equally to both campaigns and changes no acceptance condition.
+#[test]
+fn common_purchase_refund_recovery_and_spent_offer() {
+    const STACK: usize = 32 * 1024 * 1024;
+    std::thread::Builder::new()
+        .stack_size(STACK)
+        .spawn(|| {
+            tokio::runtime::Builder::new_multi_thread()
+                .thread_stack_size(STACK)
+                .enable_all()
+                .build()
+                .expect("comparison runtime")
+                .block_on(async {
+                    let native=campaign(true).await;
+                    let prototype=campaign(false).await;
+                    assert_eq!(native,prototype);
+                    println!("common observations [wallet,closet,proceeds,stock]: {native:?}");
+                })
+        })
+        .expect("spawn comparison thread")
+        .join()
+        .expect("comparison thread panicked");
 }
