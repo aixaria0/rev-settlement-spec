@@ -52,7 +52,7 @@ new state, issuer, mint in {
         new payment in {
           for (@(s, ps, qs) <- state) {
             if (ps.contains(p)) {
-              if (a > 0 and a <= ps.get(p)) {
+              if (a > 0 && a <= ps.get(p)) {
                 state!((s, ps.set(p, ps.get(p) - a), qs.set(*payment, a))) |
                 ret!((true, *payment))
               } else {
@@ -69,7 +69,7 @@ new state, issuer, mint in {
   } |
   contract issuer(@"deposit", @p, @q, ret) = {
     for (@(s, ps, qs) <- state) {
-      if (ps.contains(p) and qs.contains(q)) {
+      if (ps.contains(p) && qs.contains(q)) {
         state!((s, ps.set(p, ps.get(p) + qs.get(q)), qs.delete(q))) |
         ret!((true, qs.get(q)))
       } else {
