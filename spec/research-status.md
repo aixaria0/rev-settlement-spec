@@ -35,3 +35,7 @@ models and measured witnesses. Full architecture qualification remains blocked
 on actual issuer implementation, source-level integration and runtime evidence,
 real adapters, and independent reproduction. Do not conflate a positive initial
 review comment with acceptance, nor open obligations with verified defects.
+
+## v0.12 measurement update
+
+21 isolated runtime tests pass, including the common Native ERTP / Rholang Nat workload. Seven paired measurements reproduce the same business trace. See [quantitative TCB review](tcb-review-v0.12.md) for exact cost and retained-data measurements, and [evidence](../evidence/tcb-v0.12/README.md). Actual REV integration, complete refinement, cross-runtime Oros execution and independent review remain open.

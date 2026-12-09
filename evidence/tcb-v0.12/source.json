@@ -1,0 +1,28 @@
+{
+  "artifact": 16243643847,
+  "artifact_zip_sha256": "db7df3ec10a2beb24bd315cb17cec673c51f9dcf83db646658c9e547c2168f4b",
+  "job": 148009053805,
+  "probe_commit": "f00f7a1e692bb691e3f7ef5bebc2032d22f0b3ce",
+  "run": 48217515678,
+  "sha256": {
+    ".github/workflows/runtime-spike.yml": "a4bd3d9506e6f56f94c3bf07a2c8d4a3e6789ae929b742024df6812a8ad1520b",
+    "evidence/tcb-v0.12/static.json": "a3cf1074de0bf3358762dd48e2f07d0d81f2796ce3a9931626a1e55aae0dcb12",
+    "runtime/comparison/clear.rho": "9bf83c77c50507fa398deb131c073968ecd6c80dacd8e6f3b06837408f64b29c",
+    "runtime/comparison/native_adapter.rho": "0c543d0c65fe1fc9908bb36ef586693a3f9af5e8040efbb8b543cfa1ea440e78",
+    "runtime/comparison/observe.rho": "28a89041f3d35602de87e125ff57e43a2d460ad6c52ad172d7975c6e56114aa1",
+    "runtime/comparison/prototype_adapter.rho": "5d7f9109cd725acd3a5951955b4a1275c8bee60c6f92ccc54cc05865b68039c2",
+    "runtime/comparison/purchase.rho": "d3358f2666cd0898889e7d7127fdb117fc9def5a5514458c070d96b94a72198d",
+    "runtime/comparison/retry.rho": "8e23fc287b50759f1f722bbda5ee674a4fa6fc41ebabf292fe76704bb35947e4",
+    "runtime/comparison/setup.rho": "e38193e9f15c467b134178675c7f9a97a8e983cc73f99bd8f0dc8aac3768517c",
+    "runtime/metrics/summarize.py": "4baf1f6be3d0a4c24e39a36e827016ce0bce81b35768291cfa518230bb5c232e",
+    "runtime/prototype/bound.rho": "2b0c1f2e8a25047abca27e3db68fcd154e1e74a17000bcb3d32c137df8c43939",
+    "runtime/prototype/compete.rho": "714836cddfaf812aa3536856cd2a5bc149ba0850503818a11215936988395786",
+    "runtime/prototype/issuer.rho": "5d73e341c0e42388a27d9cbab6d5ab56ac1b133db194f7c8367944436c625eee",
+    "runtime/prototype/refusal.rho": "ac8d24c8d573a233fbb6eb1fc2bcf645cb46c590d6deb911754bd0a28a6657ed",
+    "runtime/prototype/retry.rho": "ad6053dd79d5aa884e7d9d7a1b976353d1a7e8ad5001b9326aee7359a4d0c6ac",
+    "runtime/prototype/setup.rho": "0e08e00aedb8e7003ef6222ac9d97cf94a4f7661cb0df56568f7108e65f92a8f",
+    "runtime/rev_comparison_probe.rs": "2275cc3c497d36caca479dc88ded5a0dc751907036f041d4904fda026a89ae28",
+    "runtime/run_probe.sh": "b5214f9e16870facbdf2537e94fb6d52dc04d25d0a57ca8837d4f54855054523"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}

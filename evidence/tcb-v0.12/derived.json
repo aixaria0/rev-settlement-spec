@@ -1,0 +1,76 @@
+{
+  "native": {
+    "common_eval_ns": {
+      "max": 836857712,
+      "median": 668188934,
+      "min": 665493146
+    },
+    "eval_plus_checkpoint_reset_ns": {
+      "max": 1966320083,
+      "median": 1446824186,
+      "min": 1441916003
+    },
+    "initial_checkpoint_retained_bytes": {
+      "max": 114939,
+      "median": 114939,
+      "min": 114939
+    },
+    "installation_eval_ns": {
+      "max": 812256122,
+      "median": 527027379,
+      "min": 523888141
+    },
+    "purchase_eval_ns": {
+      "max": 161604696,
+      "median": 115449831,
+      "min": 115073275
+    },
+    "refund_eval_ns": {
+      "max": 107540639,
+      "median": 76674015,
+      "min": 76221914
+    },
+    "retained_byte_growth_after_setup": {
+      "max": 19868,
+      "median": 19868,
+      "min": 19868
+    }
+  },
+  "rholang": {
+    "common_eval_ns": {
+      "max": 677874235,
+      "median": 472120359,
+      "min": 469318004
+    },
+    "eval_plus_checkpoint_reset_ns": {
+      "max": 1034412707,
+      "median": 718404814,
+      "min": 714278478
+    },
+    "initial_checkpoint_retained_bytes": {
+      "max": 21506,
+      "median": 21506,
+      "min": 21506
+    },
+    "installation_eval_ns": {
+      "max": 147273660,
+      "median": 93247585,
+      "min": 92320004
+    },
+    "purchase_eval_ns": {
+      "max": 111114731,
+      "median": 77335866,
+      "min": 76804881
+    },
+    "refund_eval_ns": {
+      "max": 80103846,
+      "median": 54592301,
+      "min": 54529321
+    },
+    "retained_byte_growth_after_setup": {
+      "max": 7458,
+      "median": 7458,
+      "min": 7458
+    }
+  }
+}

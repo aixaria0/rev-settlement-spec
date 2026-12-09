@@ -1,0 +1,4115 @@
+{
+  "backends": {
+    "native": {
+      "samples": [
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 102873541,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 15616399,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 19304213,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 15954308,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 21634302,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 16993824,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 16923607,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15541186,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 12285873,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15525732,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 304941949,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 221058037,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 141449428,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 62059519,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3233850,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 115073275,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 892244,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 38278714,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1497515,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 57196415,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 3331247,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 76279174,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 1017957,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 38456252,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1478096,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 58107257,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3291907,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 61536632,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3308513,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 252652985,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1192487981,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 103109207,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 15683580,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 19325917,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 15960719,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 21077189,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 16030814,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 17001005,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15507907,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 13094572,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15516810,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 307664324,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 221710229,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 141343384,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 62087902,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3267721,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 115375441,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 880206,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 38989262,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1485653,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 57463081,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 3264196,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 76674015,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 893876,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 39048616,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1497245,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 58223261,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3327191,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 63071463,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3224066,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 252307720,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1199491132,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 2
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 103472011,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 16413641,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 30824520,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 21242709,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 30332734,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 20987439,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 24118024,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20489299,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 17445605,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20613916,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 304215429,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 220864427,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 144046530,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 61712040,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3308483,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 140397815,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 1066085,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 52682787,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1879336,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 79145051,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 4322751,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 107540639,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 1213148,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 51526515,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1872640,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 79840083,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 4268008,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 90730511,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 4330943,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 305939898,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1354963221,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 3
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 151006613,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 20539735,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 27388260,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 20928681,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 21069533,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 16015641,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 16963910,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15521898,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 12235318,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15536660,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 471396167,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 340859955,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 198626184,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 85954517,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 4262550,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 161604696,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 1164323,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 52340781,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1930888,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 79001496,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 4366836,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 81001492,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 981959,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 38458433,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1532403,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 57100995,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3295133,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 61887765,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3347261,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 317206249,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1649113834,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 4
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 103088443,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 15899426,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 19274635,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 16422308,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 20988561,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 16019047,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 16770448,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15488748,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 12340846,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15462048,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 304051121,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 219837020,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 141356433,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 62061137,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3254541,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 115449831,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 891352,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 38132627,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1503529,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 57064175,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 3315874,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 77482282,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 892444,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 37972706,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1526129,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 57278493,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3244817,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 61497377,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3349605,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 251754510,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1190161493,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 5
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 103255134,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 15612695,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 19240072,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 15881079,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 21032988,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 15963722,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 17138523,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15533215,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 12456510,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15493935,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 306145528,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 220881851,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 141207008,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 63060961,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3273430,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 115283755,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 891813,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 38218867,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1511641,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 57732977,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 3325859,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 76359430,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 900697,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 39682362,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1463034,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 57023167,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3345128,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 61617257,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3291548,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 251607873,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1195216313,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 6
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 104257809,
+              "ertp_deletes": 0,
+              "ertp_puts": 8,
+              "ertp_value_bytes": 382,
+              "reset_ns": 15486895,
+              "retained_bytes": 114939,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3008,
+                  "records": 94,
+                  "value_bytes": 105281
+                },
+                "rspace-history": {
+                  "key_bytes": 224,
+                  "records": 7,
+                  "value_bytes": 6310
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 346
+            },
+            {
+              "checkpoint_ns": 19495948,
+              "ertp_deletes": 0,
+              "ertp_puts": 6,
+              "ertp_value_bytes": 306,
+              "reset_ns": 15869741,
+              "retained_bytes": 124410,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3264,
+                  "records": 102,
+                  "value_bytes": 107663
+                },
+                "rspace-history": {
+                  "key_bytes": 448,
+                  "records": 14,
+                  "value_bytes": 12883
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 186
+            },
+            {
+              "checkpoint_ns": 21026117,
+              "ertp_deletes": 0,
+              "ertp_puts": 2,
+              "ertp_value_bytes": 102,
+              "reset_ns": 16087219,
+              "retained_bytes": 132789,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3392,
+                  "records": 106,
+                  "value_bytes": 109206
+                },
+                "rspace-history": {
+                  "key_bytes": 608,
+                  "records": 19,
+                  "value_bytes": 19395
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 183
+            },
+            {
+              "checkpoint_ns": 16875466,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15699015,
+              "retained_bytes": 133798,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3424,
+                  "records": 107,
+                  "value_bytes": 109687
+                },
+                "rspace-history": {
+                  "key_bytes": 672,
+                  "records": 21,
+                  "value_bytes": 19791
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 115
+            },
+            {
+              "checkpoint_ns": 12364513,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15446705,
+              "retained_bytes": 134807,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 3456,
+                  "records": 108,
+                  "value_bytes": 110168
+                },
+                "rspace-history": {
+                  "key_bytes": 736,
+                  "records": 23,
+                  "value_bytes": 20187
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 71
+            }
+          ],
+          "evals": [
+            {
+              "ns": 304940673,
+              "phlo": 123121,
+              "step": 1
+            },
+            {
+              "ns": 223213664,
+              "phlo": 100890,
+              "step": 2
+            },
+            {
+              "ns": 141170739,
+              "phlo": 59017,
+              "step": 4
+            },
+            {
+              "ns": 61853392,
+              "phlo": 16841,
+              "step": 10
+            },
+            {
+              "ns": 3359770,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 115678911,
+              "phlo": 36846,
+              "step": 20
+            },
+            {
+              "ns": 887667,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 38041961,
+              "phlo": 9539,
+              "step": 22
+            },
+            {
+              "ns": 1489814,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 57117811,
+              "phlo": 16841,
+              "step": 30
+            },
+            {
+              "ns": 3306890,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 76221914,
+              "phlo": 23571,
+              "step": 40
+            },
+            {
+              "ns": 909490,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 38141370,
+              "phlo": 9539,
+              "step": 42
+            },
+            {
+              "ns": 1493544,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 57272258,
+              "phlo": 16841,
+              "step": 50
+            },
+            {
+              "ns": 3298628,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 61963318,
+              "phlo": 16841,
+              "step": 60
+            },
+            {
+              "ns": 3285669,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 252609428,
+            "common_workload_phlo": 212283,
+            "ertp_deletes": 0,
+            "ertp_puts": 16,
+            "ertp_value_bytes": 790,
+            "eval_ns": 1193647483,
+            "final_records": 138,
+            "final_retained_bytes": 134807,
+            "installation_phlo": 224011,
+            "purchase_phlo": 36846,
+            "refund_phlo": 23571,
+            "trace_events": 901
+          },
+          "trial": 7
+        }
+      ],
+      "summary": {
+        "checkpoint_reset_ns": {
+          "max": 317206249,
+          "median": 252609428,
+          "min": 251607873
+        },
+        "common_workload_phlo": {
+          "max": 212283,
+          "median": 212283,
+          "min": 212283
+        },
+        "ertp_deletes": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "ertp_puts": {
+          "max": 16,
+          "median": 16,
+          "min": 16
+        },
+        "ertp_value_bytes": {
+          "max": 790,
+          "median": 790,
+          "min": 790
+        },
+        "eval_ns": {
+          "max": 1649113834,
+          "median": 1195216313,
+          "min": 1190161493
+        },
+        "final_records": {
+          "max": 138,
+          "median": 138,
+          "min": 138
+        },
+        "final_retained_bytes": {
+          "max": 134807,
+          "median": 134807,
+          "min": 134807
+        },
+        "installation_phlo": {
+          "max": 224011,
+          "median": 224011,
+          "min": 224011
+        },
+        "purchase_phlo": {
+          "max": 36846,
+          "median": 36846,
+          "min": 36846
+        },
+        "refund_phlo": {
+          "max": 23571,
+          "median": 23571,
+          "min": 23571
+        },
+        "trace_events": {
+          "max": 901,
+          "median": 901,
+          "min": 901
+        }
+      },
+      "warmup": {
+        "checkpoints": [
+          {
+            "checkpoint_ns": 104147621,
+            "ertp_deletes": 0,
+            "ertp_puts": 8,
+            "ertp_value_bytes": 382,
+            "reset_ns": 15693555,
+            "retained_bytes": 114939,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 3008,
+                "records": 94,
+                "value_bytes": 105281
+              },
+              "rspace-history": {
+                "key_bytes": 224,
+                "records": 7,
+                "value_bytes": 6310
+              },
+              "rspace-roots": {
+                "key_bytes": 76,
+                "records": 3,
+                "value_bytes": 40
+              }
+            },
+            "trace_events": 346
+          },
+          {
+            "checkpoint_ns": 18872223,
+            "ertp_deletes": 0,
+            "ertp_puts": 6,
+            "ertp_value_bytes": 306,
+            "reset_ns": 15910431,
+            "retained_bytes": 124410,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 3264,
+                "records": 102,
+                "value_bytes": 107663
+              },
+              "rspace-history": {
+                "key_bytes": 448,
+                "records": 14,
+                "value_bytes": 12883
+              },
+              "rspace-roots": {
+                "key_bytes": 108,
+                "records": 4,
+                "value_bytes": 44
+              }
+            },
+            "trace_events": 186
+          },
+          {
+            "checkpoint_ns": 21113858,
+            "ertp_deletes": 0,
+            "ertp_puts": 2,
+            "ertp_value_bytes": 102,
+            "reset_ns": 15944904,
+            "retained_bytes": 132789,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 3392,
+                "records": 106,
+                "value_bytes": 109206
+              },
+              "rspace-history": {
+                "key_bytes": 608,
+                "records": 19,
+                "value_bytes": 19395
+              },
+              "rspace-roots": {
+                "key_bytes": 140,
+                "records": 5,
+                "value_bytes": 48
+              }
+            },
+            "trace_events": 183
+          },
+          {
+            "checkpoint_ns": 16841814,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15813786,
+            "retained_bytes": 133798,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 3424,
+                "records": 107,
+                "value_bytes": 109687
+              },
+              "rspace-history": {
+                "key_bytes": 672,
+                "records": 21,
+                "value_bytes": 19791
+              },
+              "rspace-roots": {
+                "key_bytes": 172,
+                "records": 6,
+                "value_bytes": 52
+              }
+            },
+            "trace_events": 115
+          },
+          {
+            "checkpoint_ns": 12348527,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15430909,
+            "retained_bytes": 134807,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 3456,
+                "records": 108,
+                "value_bytes": 110168
+              },
+              "rspace-history": {
+                "key_bytes": 736,
+                "records": 23,
+                "value_bytes": 20187
+              },
+              "rspace-roots": {
+                "key_bytes": 204,
+                "records": 7,
+                "value_bytes": 56
+              }
+            },
+            "trace_events": 71
+          }
+        ],
+        "evals": [
+          {
+            "ns": 315992487,
+            "phlo": 123121,
+            "step": 1
+          },
+          {
+            "ns": 224286694,
+            "phlo": 100890,
+            "step": 2
+          },
+          {
+            "ns": 142325277,
+            "phlo": 59017,
+            "step": 4
+          },
+          {
+            "ns": 63998164,
+            "phlo": 16841,
+            "step": 10
+          },
+          {
+            "ns": 4995764,
+            "phlo": 1217,
+            "step": 11
+          },
+          {
+            "ns": 115724506,
+            "phlo": 36846,
+            "step": 20
+          },
+          {
+            "ns": 910210,
+            "phlo": 245,
+            "step": 21
+          },
+          {
+            "ns": 39187538,
+            "phlo": 9539,
+            "step": 22
+          },
+          {
+            "ns": 1532678,
+            "phlo": 525,
+            "step": 23
+          },
+          {
+            "ns": 57041511,
+            "phlo": 16841,
+            "step": 30
+          },
+          {
+            "ns": 3325208,
+            "phlo": 1217,
+            "step": 31
+          },
+          {
+            "ns": 76092023,
+            "phlo": 23571,
+            "step": 40
+          },
+          {
+            "ns": 916019,
+            "phlo": 244,
+            "step": 41
+          },
+          {
+            "ns": 38052323,
+            "phlo": 9539,
+            "step": 42
+          },
+          {
+            "ns": 1528422,
+            "phlo": 525,
+            "step": 43
+          },
+          {
+            "ns": 57907045,
+            "phlo": 16841,
+            "step": 50
+          },
+          {
+            "ns": 3325779,
+            "phlo": 1217,
+            "step": 51
+          },
+          {
+            "ns": 62027070,
+            "phlo": 16841,
+            "step": 60
+          },
+          {
+            "ns": 3257085,
+            "phlo": 1217,
+            "step": 61
+          }
+        ],
+        "totals": {
+          "checkpoint_reset_ns": 252117628,
+          "common_workload_phlo": 212283,
+          "ertp_deletes": 0,
+          "ertp_puts": 16,
+          "ertp_value_bytes": 790,
+          "eval_ns": 1212425803,
+          "final_records": 138,
+          "final_retained_bytes": 134807,
+          "installation_phlo": 224011,
+          "purchase_phlo": 36846,
+          "refund_phlo": 23571,
+          "trace_events": 901
+        },
+        "trial": 0
+      }
+    },
+    "rholang": {
+      "samples": [
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 19752187,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15434675,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13707565,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15851402,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13811971,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 16118961,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 13684369,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15400343,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 13346861,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15337590,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 29456037,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 29522377,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 33536136,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 61058267,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 55148916,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 3310325,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 76804881,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 936370,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 26526880,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1502192,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 47881491,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 3304537,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 54556288,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 859625,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 26552088,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1455823,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 47852247,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 3284517,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 54984428,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 3299129,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 152445924,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 561832554,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 1
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 19809444,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15383008,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13832082,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15788989,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13874706,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15992490,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 13606692,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15659624,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 13449081,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15382557,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 29709518,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 29878544,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 33721496,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 62004421,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 55436930,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 3258818,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 77017867,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 924632,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 26783506,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1572609,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 47978447,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 3272138,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 54689214,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 905604,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 26704032,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1553780,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 47977546,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 3289524,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 55478553,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 3272738,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 152778673,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 565429917,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 2
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 28770832,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20597903,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 19702274,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 22245214,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 19884378,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20670122,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 19535032,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20273495,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 19288270,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20295047,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 46340664,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 47125326,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 53807670,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 86471025,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 79049147,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 9486568,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 110450782,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 1237363,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 36968358,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1793271,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 70071786,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 4289560,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 80103846,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 1290745,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 36765102,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1735724,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 68214720,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 4267497,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 77564732,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 4189901,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 211262567,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 821223787,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 3
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 28993878,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20352613,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 19769826,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20406414,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 19871699,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 20844294,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 19508562,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 21629396,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 19170193,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 21651961,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 47404702,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 47748829,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 49186105,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 92032661,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 80589201,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 4133706,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 111114731,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 3658445,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 37186497,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1756626,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 67970151,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 4328589,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 79228518,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 1049961,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 36852253,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1856426,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 68751548,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 4354369,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 78838259,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 4172294,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 212198836,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 822213871,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 4
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 19747252,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15438842,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13935178,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 16081902,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13919714,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15852836,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 13677890,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15362417,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 14998409,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15324761,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 29373545,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 29321726,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 33624733,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 61160344,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 55498847,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 3290666,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 77335866,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 941168,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 26643824,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1461491,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 48007434,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 3330826,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 54529321,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 831122,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 27128579,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1524527,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 48004680,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 3272559,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 55348040,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 3436315,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 154339201,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 564065613,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 5
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 19890317,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15336938,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13820855,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15738554,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13850270,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15791663,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 13721035,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15311220,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 13422275,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15304310,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 29538253,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 29598919,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 34110413,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 61078170,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 55593901,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 3405158,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 77267393,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 957191,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 26627984,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1615453,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 47933794,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 3306720,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 54586062,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 936440,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 26670178,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1525127,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 48324722,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 3283055,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 55407400,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 3313250,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 152187437,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 565079583,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 6
+        },
+        {
+          "checkpoints": [
+            {
+              "checkpoint_ns": 19789725,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15505433,
+              "retained_bytes": 21506,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 576,
+                  "records": 18,
+                  "value_bytes": 19414
+                },
+                "rspace-history": {
+                  "key_bytes": 128,
+                  "records": 4,
+                  "value_bytes": 1272
+                },
+                "rspace-roots": {
+                  "key_bytes": 76,
+                  "records": 3,
+                  "value_bytes": 40
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 13815824,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15780277,
+              "retained_bytes": 23584,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 704,
+                  "records": 22,
+                  "value_bytes": 20837
+                },
+                "rspace-history": {
+                  "key_bytes": 192,
+                  "records": 6,
+                  "value_bytes": 1699
+                },
+                "rspace-roots": {
+                  "key_bytes": 108,
+                  "records": 4,
+                  "value_bytes": 44
+                }
+              },
+              "trace_events": 112
+            },
+            {
+              "checkpoint_ns": 14022349,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15881714,
+              "retained_bytes": 25662,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 832,
+                  "records": 26,
+                  "value_bytes": 22260
+                },
+                "rspace-history": {
+                  "key_bytes": 256,
+                  "records": 8,
+                  "value_bytes": 2126
+                },
+                "rspace-roots": {
+                  "key_bytes": 140,
+                  "records": 5,
+                  "value_bytes": 48
+                }
+              },
+              "trace_events": 120
+            },
+            {
+              "checkpoint_ns": 13767155,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15371902,
+              "retained_bytes": 27313,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 928,
+                  "records": 29,
+                  "value_bytes": 23353
+                },
+                "rspace-history": {
+                  "key_bytes": 320,
+                  "records": 10,
+                  "value_bytes": 2488
+                },
+                "rspace-roots": {
+                  "key_bytes": 172,
+                  "records": 6,
+                  "value_bytes": 52
+                }
+              },
+              "trace_events": 83
+            },
+            {
+              "checkpoint_ns": 13489186,
+              "ertp_deletes": 0,
+              "ertp_puts": 0,
+              "ertp_value_bytes": 0,
+              "reset_ns": 15400034,
+              "retained_bytes": 28964,
+              "stores": {
+                "rspace-cold": {
+                  "key_bytes": 1024,
+                  "records": 32,
+                  "value_bytes": 24446
+                },
+                "rspace-history": {
+                  "key_bytes": 384,
+                  "records": 12,
+                  "value_bytes": 2850
+                },
+                "rspace-roots": {
+                  "key_bytes": 204,
+                  "records": 7,
+                  "value_bytes": 56
+                }
+              },
+              "trace_events": 55
+            }
+          ],
+          "evals": [
+            {
+              "ns": 29692370,
+              "phlo": 13520,
+              "step": 1
+            },
+            {
+              "ns": 29531427,
+              "phlo": 13523,
+              "step": 2
+            },
+            {
+              "ns": 33757542,
+              "phlo": 13239,
+              "step": 3
+            },
+            {
+              "ns": 62604044,
+              "phlo": 19718,
+              "step": 4
+            },
+            {
+              "ns": 60620816,
+              "phlo": 13537,
+              "step": 10
+            },
+            {
+              "ns": 5063662,
+              "phlo": 1217,
+              "step": 11
+            },
+            {
+              "ns": 80343230,
+              "phlo": 23957,
+              "step": 20
+            },
+            {
+              "ns": 913656,
+              "phlo": 245,
+              "step": 21
+            },
+            {
+              "ns": 27098774,
+              "phlo": 6269,
+              "step": 22
+            },
+            {
+              "ns": 1589684,
+              "phlo": 525,
+              "step": 23
+            },
+            {
+              "ns": 47996658,
+              "phlo": 13537,
+              "step": 30
+            },
+            {
+              "ns": 3243355,
+              "phlo": 1217,
+              "step": 31
+            },
+            {
+              "ns": 54592301,
+              "phlo": 16630,
+              "step": 40
+            },
+            {
+              "ns": 940586,
+              "phlo": 244,
+              "step": 41
+            },
+            {
+              "ns": 26721205,
+              "phlo": 6269,
+              "step": 42
+            },
+            {
+              "ns": 1545658,
+              "phlo": 525,
+              "step": 43
+            },
+            {
+              "ns": 47870799,
+              "phlo": 13537,
+              "step": 50
+            },
+            {
+              "ns": 3298898,
+              "phlo": 1217,
+              "step": 51
+            },
+            {
+              "ns": 55174379,
+              "phlo": 13537,
+              "step": 60
+            },
+            {
+              "ns": 3219659,
+              "phlo": 1217,
+              "step": 61
+            }
+          ],
+          "totals": {
+            "checkpoint_reset_ns": 152823599,
+            "common_workload_phlo": 133398,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "eval_ns": 575818703,
+            "final_records": 51,
+            "final_retained_bytes": 28964,
+            "installation_phlo": 40282,
+            "purchase_phlo": 23957,
+            "refund_phlo": 16630,
+            "trace_events": 482
+          },
+          "trial": 7
+        }
+      ],
+      "summary": {
+        "checkpoint_reset_ns": {
+          "max": 212198836,
+          "median": 152823599,
+          "min": 152187437
+        },
+        "common_workload_phlo": {
+          "max": 133398,
+          "median": 133398,
+          "min": 133398
+        },
+        "ertp_deletes": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "ertp_puts": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "ertp_value_bytes": {
+          "max": 0,
+          "median": 0,
+          "min": 0
+        },
+        "eval_ns": {
+          "max": 822213871,
+          "median": 565429917,
+          "min": 561832554
+        },
+        "final_records": {
+          "max": 51,
+          "median": 51,
+          "min": 51
+        },
+        "final_retained_bytes": {
+          "max": 28964,
+          "median": 28964,
+          "min": 28964
+        },
+        "installation_phlo": {
+          "max": 40282,
+          "median": 40282,
+          "min": 40282
+        },
+        "purchase_phlo": {
+          "max": 23957,
+          "median": 23957,
+          "min": 23957
+        },
+        "refund_phlo": {
+          "max": 16630,
+          "median": 16630,
+          "min": 16630
+        },
+        "trace_events": {
+          "max": 482,
+          "median": 482,
+          "min": 482
+        }
+      },
+      "warmup": {
+        "checkpoints": [
+          {
+            "checkpoint_ns": 19980251,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15275335,
+            "retained_bytes": 21506,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 576,
+                "records": 18,
+                "value_bytes": 19414
+              },
+              "rspace-history": {
+                "key_bytes": 128,
+                "records": 4,
+                "value_bytes": 1272
+              },
+              "rspace-roots": {
+                "key_bytes": 76,
+                "records": 3,
+                "value_bytes": 40
+              }
+            },
+            "trace_events": 112
+          },
+          {
+            "checkpoint_ns": 13886834,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15750661,
+            "retained_bytes": 23584,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 704,
+                "records": 22,
+                "value_bytes": 20837
+              },
+              "rspace-history": {
+                "key_bytes": 192,
+                "records": 6,
+                "value_bytes": 1699
+              },
+              "rspace-roots": {
+                "key_bytes": 108,
+                "records": 4,
+                "value_bytes": 44
+              }
+            },
+            "trace_events": 112
+          },
+          {
+            "checkpoint_ns": 14025342,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15837963,
+            "retained_bytes": 25662,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 832,
+                "records": 26,
+                "value_bytes": 22260
+              },
+              "rspace-history": {
+                "key_bytes": 256,
+                "records": 8,
+                "value_bytes": 2126
+              },
+              "rspace-roots": {
+                "key_bytes": 140,
+                "records": 5,
+                "value_bytes": 48
+              }
+            },
+            "trace_events": 120
+          },
+          {
+            "checkpoint_ns": 13578620,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15363157,
+            "retained_bytes": 27313,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 928,
+                "records": 29,
+                "value_bytes": 23353
+              },
+              "rspace-history": {
+                "key_bytes": 320,
+                "records": 10,
+                "value_bytes": 2488
+              },
+              "rspace-roots": {
+                "key_bytes": 172,
+                "records": 6,
+                "value_bytes": 52
+              }
+            },
+            "trace_events": 83
+          },
+          {
+            "checkpoint_ns": 13469516,
+            "ertp_deletes": 0,
+            "ertp_puts": 0,
+            "ertp_value_bytes": 0,
+            "reset_ns": 15661817,
+            "retained_bytes": 28964,
+            "stores": {
+              "rspace-cold": {
+                "key_bytes": 1024,
+                "records": 32,
+                "value_bytes": 24446
+              },
+              "rspace-history": {
+                "key_bytes": 384,
+                "records": 12,
+                "value_bytes": 2850
+              },
+              "rspace-roots": {
+                "key_bytes": 204,
+                "records": 7,
+                "value_bytes": 56
+              }
+            },
+            "trace_events": 55
+          }
+        ],
+        "evals": [
+          {
+            "ns": 29351410,
+            "phlo": 13520,
+            "step": 1
+          },
+          {
+            "ns": 30456083,
+            "phlo": 13523,
+            "step": 2
+          },
+          {
+            "ns": 33694565,
+            "phlo": 13239,
+            "step": 3
+          },
+          {
+            "ns": 61067760,
+            "phlo": 19718,
+            "step": 4
+          },
+          {
+            "ns": 55538699,
+            "phlo": 13537,
+            "step": 10
+          },
+          {
+            "ns": 3335924,
+            "phlo": 1217,
+            "step": 11
+          },
+          {
+            "ns": 76927811,
+            "phlo": 23957,
+            "step": 20
+          },
+          {
+            "ns": 911923,
+            "phlo": 245,
+            "step": 21
+          },
+          {
+            "ns": 27098030,
+            "phlo": 6269,
+            "step": 22
+          },
+          {
+            "ns": 1527981,
+            "phlo": 525,
+            "step": 23
+          },
+          {
+            "ns": 48019930,
+            "phlo": 13537,
+            "step": 30
+          },
+          {
+            "ns": 3274532,
+            "phlo": 1217,
+            "step": 31
+          },
+          {
+            "ns": 54390954,
+            "phlo": 16630,
+            "step": 40
+          },
+          {
+            "ns": 969390,
+            "phlo": 244,
+            "step": 41
+          },
+          {
+            "ns": 26650336,
+            "phlo": 6269,
+            "step": 42
+          },
+          {
+            "ns": 1503043,
+            "phlo": 525,
+            "step": 43
+          },
+          {
+            "ns": 47999389,
+            "phlo": 13537,
+            "step": 50
+          },
+          {
+            "ns": 3292408,
+            "phlo": 1217,
+            "step": 51
+          },
+          {
+            "ns": 55120163,
+            "phlo": 13537,
+            "step": 60
+          },
+          {
+            "ns": 3263936,
+            "phlo": 1217,
+            "step": 61
+          }
+        ],
+        "totals": {
+          "checkpoint_reset_ns": 152829496,
+          "common_workload_phlo": 133398,
+          "ertp_deletes": 0,
+          "ertp_puts": 0,
+          "ertp_value_bytes": 0,
+          "eval_ns": 564394267,
+          "final_records": 51,
+          "final_retained_bytes": 28964,
+          "installation_phlo": 40282,
+          "purchase_phlo": 23957,
+          "refund_phlo": 16630,
+          "trace_events": 482
+        },
+        "trial": 0
+      }
+    }
+  },
+  "measured_pairs": 7,
+  "scope": "isolated same-runtime Nat workload; retained serialized KV history, not disk/RSS/current root",
+  "warmup_pairs": 1
+}

@@ -28,3 +28,7 @@ Run from repository root:
     lean formal/Payment.lean
 
 The Lean toolchain is pinned in lean-toolchain. The executable checker reports its finite bounds and does not constitute a proof of Rholo.
+
+## Quantitative comparison (v0.12)
+
+See the [TCB review and measured comparison](spec/tcb-review-v0.12.md) and [reproducible runtime evidence](evidence/tcb-v0.12/README.md). The seven paired Nat workloads matched; the synthetic prototype used 37.16% less common-workload Phlo. This is not full REV qualification or a measured reduction in total TCB.
