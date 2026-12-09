@@ -1,0 +1,70 @@
+{
+  "bounds": {
+    "attempts": [
+      0,
+      4
+    ],
+    "money": [
+      0,
+      10
+    ],
+    "price": [
+      1,
+      3
+    ],
+    "reopen_after_each": [
+      false,
+      true
+    ],
+    "stock": [
+      0,
+      2
+    ]
+  },
+  "identity_checks": {
+    "Journal": {
+      "refusal_preserves_live": true,
+      "second_deposit_refused": true,
+      "spent_after_reopen": true,
+      "wrong_brand_refused": true
+    },
+    "Materialized": {
+      "refusal_preserves_live": true,
+      "second_deposit_refused": true,
+      "spent_after_reopen": true,
+      "wrong_brand_refused": true
+    }
+  },
+  "matched_cases": 990,
+  "matched_observation_points": 2970,
+  "oros_reference": {
+    "after_reopen": [
+      7,
+      1,
+      3,
+      0
+    ],
+    "trace": [
+      {
+        "balances": [
+          7,
+          1,
+          3,
+          0
+        ],
+        "outcome": "Bought"
+      },
+      {
+        "balances": [
+          7,
+          1,
+          3,
+          0
+        ],
+        "outcome": "SoldOut"
+      }
+    ]
+  },
+  "scope": "synthetic differential workload; not actual Rholo/IC interop",
+  "trace_sha256": "433509c5c53d24fb6f2e5eabfead570b4503b07ce2405f475c7e1fdddc775f68"
+}

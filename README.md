@@ -10,7 +10,9 @@ Independent pre-genesis research into reserve settlement, issuer accounting and 
 - Abstract payment uniqueness and concurrent settlement: Lean lifecycle proofs, bounded interleavings and recovery representation checks; see [spec/concurrent.md](spec/concurrent.md).
 - TLA+ recovery and contention model with explicit volatile replies and durable outcomes; see [spec/recovery-tla.md](spec/recovery-tla.md) and the CI TLC results.
 - Pinned Rholo runtime source spike: [integration analysis](spec/runtime-integration.md) and isolated synthetic probe workflow (see CI for results).
-- Actual genesis capability bootstrap, runtime refinement, distributed merge/replay and independent-invention experiment: open obligations, not established guarantees.
+- Pinned runtime refinement probes: [analysis](spec/runtime-refinement.md), [retained evidence](evidence/runtime-v0.6/README.md).
+- Synthetic representation comparison: [initial differential harness](spec/independent-invention.md), not actual interoperability.
+- Actual genesis bootstrap, complete runtime refinement, distributed merge/replay, actual independent-invention comparison and independent review remain open. See [research status](spec/research-status.md).
 
 Read [spec/settlement.md](spec/settlement.md) for assumptions, the abstraction boundary and acceptance gates.
 
@@ -20,6 +22,7 @@ Run from repository root:
     python -m model.checker
     python -m model.authority
     python -m model.concurrent
+    python -m experiment.compare
     lean formal/Settlement.lean
     lean formal/Authority.lean
     lean formal/Payment.lean
