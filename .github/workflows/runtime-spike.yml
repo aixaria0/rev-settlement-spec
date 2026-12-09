@@ -28,4 +28,14 @@ jobs:
           cargo --version
           protoc --version
       - name: Compile and run isolated tests
-        run: bash runtime/run_probe.sh /tmp/rholo-probe
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/rev-runtime-metrics
+          bash runtime/run_probe.sh /tmp/rholo-probe 2>&1 | tee /tmp/rev-runtime-metrics/probe.log
+          python3 runtime/metrics/summarize.py /tmp/rev-runtime-metrics/probe.log /tmp/rev-runtime-metrics/summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-tcb-evidence
+          path: /tmp/rev-runtime-metrics/
+          if-no-files-found: error

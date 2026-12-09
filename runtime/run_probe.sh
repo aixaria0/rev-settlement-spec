@@ -6,12 +6,12 @@ src="${1:?provide a disposable pinned Rholo checkout}"
 cd "$src"
 test "$(git rev-parse HEAD)" = "$pin"
 test -z "$(git status --porcelain)"
-python3 - "$root/evidence/runtime-v0.5/source.json" "$root/evidence/runtime-v0.6/source.json" <<'PY'
+python3 - "$root/evidence/runtime-v0.5/source.json" "$root/evidence/runtime-v0.6/source.json" "$root/evidence/tcb-v0.12/static.json" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
 for manifest in sys.argv[1:]:
     m=json.load(open(manifest))
-    for p,h in m["sha256"].items():
+    for p,h in m.get("sha256",m.get("source_hashes",{})).items():
         assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h, p
 print("Pinned source hashes verified")
 PY

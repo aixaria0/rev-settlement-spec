@@ -1,0 +1,131 @@
+{
+  "conservative_rev_ops": [
+    "revBrand",
+    "revFund",
+    "revRedeem",
+    "revWithdraw",
+    "makePurse",
+    "balance",
+    "deposit",
+    "isLive"
+  ],
+  "decision_sketch_sha256": "6a980a6e8904f2eef0032a49d5e4603b01b7321c134f278a21783afe9fa21706",
+  "full_native_dispatch_named_arms": [
+    {
+      "line": 3074,
+      "name": "makeKit"
+    },
+    {
+      "line": 3101,
+      "name": "makePurse"
+    },
+    {
+      "line": 3119,
+      "name": "balance"
+    },
+    {
+      "line": 3138,
+      "name": "mint"
+    },
+    {
+      "line": 3163,
+      "name": "withdraw"
+    },
+    {
+      "line": 3189,
+      "name": "deposit"
+    },
+    {
+      "line": 3216,
+      "name": "revBrand"
+    },
+    {
+      "line": 3236,
+      "name": "revFund"
+    },
+    {
+      "line": 3293,
+      "name": "revRedeem"
+    },
+    {
+      "line": 3347,
+      "name": "revWithdraw"
+    },
+    {
+      "line": 3370,
+      "name": "getAssetKind"
+    },
+    {
+      "line": 3387,
+      "name": "isLive"
+    },
+    {
+      "line": 3401,
+      "name": "burn"
+    },
+    {
+      "line": 3439,
+      "name": "setCanonical"
+    },
+    {
+      "line": 3449,
+      "name": "setUnion"
+    },
+    {
+      "line": 3464,
+      "name": "setDifference"
+    },
+    {
+      "line": 3477,
+      "name": "setSubset"
+    },
+    {
+      "line": 3487,
+      "name": "setEqual"
+    },
+    {
+      "line": 3504,
+      "name": "bagCanonical"
+    },
+    {
+      "line": 3514,
+      "name": "bagAdd"
+    },
+    {
+      "line": 3527,
+      "name": "bagSubtract"
+    },
+    {
+      "line": 3540,
+      "name": "bagSubset"
+    },
+    {
+      "line": 3550,
+      "name": "bagEqual"
+    }
+  ],
+  "native_ertp_leaf_kinds": [
+    "brand registration",
+    "holding"
+  ],
+  "native_ertp_prefix": "0x0A",
+  "production_removed": false,
+  "proposed_rev_transitions": [
+    "revFund",
+    "revRedeem"
+  ],
+  "rev_named_operation_reduction_percent": 75,
+  "scope": "proposed operation-name and schema reduction, not whole TCB",
+  "source_hashes": {
+    "rholang/src/accounting.rs": "90b66fc0ac2a956ae9f4024d2ebb0d52e0c81dced2149289c1258fd9ca73e02d",
+    "rholang/src/native_state.rs": "4347c93a9ad8204a14e828476c3b9ef275a3100d5f9900d976536176f49141bc",
+    "rholang/src/runtime.rs": "950086658981620ad5eaa7fc25220c0bee486353885fbd74b508cc99f6bc4120",
+    "rholang/src/system_processes.rs": "ea13edb0398b47efe665cdc84a0dfa79d0e234b2d599d813952492e8c34fb738",
+    "rholang/tests/common/mod.rs": "b2b6c5fe91f986c45d8e8d491bd67ba7452868a2ae6c8c6eecb9b6c573e701de",
+    "rspace/src/factory.rs": "4658ba38d4d8a09d950854d3db44c0158daeb7db1ff3475f8b3e73dddd99678e",
+    "rspace/src/native_store.rs": "910b547a97af74d8b8262f3a01fbb3c965fc6645c80938c3c6448040930d1951",
+    "shared/src/store.rs": "b039394d562084f1f057b104d545a686d05c47770aaebfce6dec4944b20fea3a",
+    "shared/src/store_manager.rs": "6ab46b02b8c9460a8bb33a5e4d6b86ad1f4684e3589e9a92ac52209856f72802"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}
