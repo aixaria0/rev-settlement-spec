@@ -1,0 +1,23 @@
+name: Pinned Rholo runtime spike
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'runtime/**'
+      - 'evidence/runtime-v0.5/source.json'
+      - '.github/workflows/runtime-spike.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Obtain exact public upstream revision
+        run: |
+          git init /tmp/rholo-probe
+          git -C /tmp/rholo-probe fetch --depth=1 https://github.com/rhovision-org/rholo.git c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
+          git -C /tmp/rholo-probe checkout --detach FETCH_HEAD
+      - name: Compile and run isolated tests
+        run: bash runtime/run_probe.sh /tmp/rholo-probe

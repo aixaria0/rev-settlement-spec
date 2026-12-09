@@ -9,6 +9,7 @@ Independent pre-genesis research into reserve settlement, issuer accounting and 
 - Abstract genesis capability policy: Lean 4 confinement and attenuation model, executable negative controls; see [spec/authority.md](spec/authority.md).
 - Abstract payment uniqueness and concurrent settlement: Lean lifecycle proofs, bounded interleavings and recovery representation checks; see [spec/concurrent.md](spec/concurrent.md).
 - TLA+ recovery and contention model with explicit volatile replies and durable outcomes; see [spec/recovery-tla.md](spec/recovery-tla.md) and the CI TLC results.
+- Pinned Rholo runtime source spike: [integration analysis](spec/runtime-integration.md) and isolated synthetic probe workflow (see CI for results).
 - Actual genesis capability bootstrap, runtime refinement, distributed merge/replay and independent-invention experiment: open obligations, not established guarantees.
 
 Read [spec/settlement.md](spec/settlement.md) for assumptions, the abstraction boundary and acceptance gates.

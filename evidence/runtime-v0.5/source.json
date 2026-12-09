@@ -1,0 +1,19 @@
+{
+  "commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e",
+  "sha256": {
+    "casper/src/genesis/resources/ERTP.rho": "dc09e5cd3990102a9ff43f7d846f62de09e57e9ac3d2ea6177fcabe148367fa7",
+    "casper/src/genesis/standard_deploys.rs": "83cd09cb8057158f7436f809717dd39fbf80a4afad410477a4c635afbffc5e65",
+    "casper/src/runtime_manager.rs": "2ba2b45b402f3cc4c3bf37e7aec7dc18278fec953ffe0478831b0213b13a72a8",
+    "casper/src/runtime_replay.rs": "2fb5407aeeb65c5591353c82e02f46003f42501d36a7953bcded1cb816b33f16",
+    "models/src/normalizer_env.rs": "b202e0048d307f6fde70713843ae11eb05fd060b329d9d3c42a4bc315f4180df",
+    "models/src/rholang.rs": "8193aa74e6f3d2c6ca2a4c9150081e68ce6d9f1e7fcdd9596eee12bdeb0e767a",
+    "models/src/types.rs": "a18f56055e18803eda7ae38a25153bb7bc0ece9e69d53976157d7d6c9919eb58",
+    "rholang/src/normalizer.rs": "9164f966029c0e9cab42d2580a06aaff558b84116a7ecab7f4c1e76b3b4b9031",
+    "rholang/src/reduce.rs": "3add6f2c8f5a2de63c42e3fa9dd85874d116aca7417886bdc614bcb6a18d4ecc",
+    "rholang/src/runtime.rs": "950086658981620ad5eaa7fc25220c0bee486353885fbd74b508cc99f6bc4120",
+    "rholang/src/system_processes.rs": "ea13edb0398b47efe665cdc84a0dfa79d0e234b2d599d813952492e8c34fb738",
+    "rholang/tests/execution.rs": "4cf42a6fb15f3988189e1d5e9c298ee821a07077629449b3af5cb5c41e2a5dde"
+  },
+  "source": "rhovision-org/rholo",
+  "status": "SOURCE_REVIEW_ONLY"
+}
