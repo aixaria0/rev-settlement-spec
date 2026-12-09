@@ -21,12 +21,16 @@ test ! -e rholang/tests/rev_prototype_probe.rs
 test ! -e rholang/tests/rev_prototype
 test ! -e rholang/tests/rev_bootstrap_probe.rs
 test ! -e rholang/tests/rev_bootstrap
+test ! -e rholang/tests/rev_issuer_refinement_probe.rs
+test ! -e rholang/tests/rev_issuer_refinement
 python3 "$root/runtime/build_bootstrap.py" --check
-trap 'rm -f rholang/tests/rev_genesis_probe.rs rholang/tests/rev_refinement_probe.rs rholang/tests/rev_prototype_probe.rs rholang/tests/rev_bootstrap_probe.rs; rm -rf rholang/tests/rev_prototype rholang/tests/rev_bootstrap' EXIT
+trap 'rm -f rholang/tests/rev_genesis_probe.rs rholang/tests/rev_refinement_probe.rs rholang/tests/rev_prototype_probe.rs rholang/tests/rev_bootstrap_probe.rs rholang/tests/rev_issuer_refinement_probe.rs; rm -rf rholang/tests/rev_prototype rholang/tests/rev_bootstrap rholang/tests/rev_issuer_refinement' EXIT
 cp "$root/runtime/rev_genesis_probe.rs" rholang/tests/rev_genesis_probe.rs
 cp "$root/runtime/rev_refinement_probe.rs" rholang/tests/rev_refinement_probe.rs
 cp "$root/runtime/rev_prototype_probe.rs" rholang/tests/rev_prototype_probe.rs
 cp -r "$root/runtime/prototype" rholang/tests/rev_prototype
 cp "$root/runtime/rev_bootstrap_probe.rs" rholang/tests/rev_bootstrap_probe.rs
 cp -r "$root/runtime/bootstrap" rholang/tests/rev_bootstrap
-cargo test --locked -p rchain-rholang --test rev_genesis_probe --test rev_refinement_probe --test rev_prototype_probe --test rev_bootstrap_probe -- --nocapture
+cp "$root/runtime/rev_issuer_refinement_probe.rs" rholang/tests/rev_issuer_refinement_probe.rs
+cp -r "$root/runtime/issuer_refinement" rholang/tests/rev_issuer_refinement
+cargo test --locked -p rchain-rholang --test rev_genesis_probe --test rev_refinement_probe --test rev_prototype_probe --test rev_bootstrap_probe --test rev_issuer_refinement_probe -- --nocapture

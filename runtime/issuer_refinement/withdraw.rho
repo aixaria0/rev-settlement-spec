@@ -1,0 +1,21 @@
+// Observe the outstanding right between withdrawal and deposit.
+for (@(issuer, mint, a, b) <- @"prototype-fixture") {
+  new w in {
+    @issuer!("withdraw", a, 3, *w) |
+    for (@(true, q) <- w) {
+      new x, y, l, s in {
+        @issuer!("balance", a, *x) |
+        @issuer!("balance", b, *y) |
+        @issuer!("isLive", q, *l) |
+        @issuer!("supply", *s) |
+        for (@(true, av) <- x; @(true, bv) <- y; @(true, live) <- l; @(true, supply) <- s) {
+          @"refine-before-a"!(av) |
+          @"refine-before-b"!(bv) |
+          @"refine-before-live"!(live) |
+          @"refine-before-supply"!(supply) |
+          @"refine-live-fixture"!((issuer, a, b, q))
+        }
+      }
+    }
+  }
+}

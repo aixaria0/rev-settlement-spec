@@ -1,0 +1,10 @@
+// Deliberately discard the reply value; no claimed transport failure.
+for (@(issuer, a, b, q) <- @"refine-live-fixture") {
+  new r in {
+    @issuer!("deposit", b, q, *r) |
+    for (@ignored <- r) {
+      @"prototype-spent"!((issuer, a, b, q)) |
+      @"refine-deposit-returned"!(true)
+    }
+  }
+}

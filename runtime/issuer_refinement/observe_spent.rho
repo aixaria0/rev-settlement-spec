@@ -1,0 +1,16 @@
+// Re-acquire durable state, without relying on the original deposit reply.
+for (@(issuer, a, b, q) <- @"prototype-spent") {
+  new x, y, l, s in {
+    @issuer!("balance", a, *x) |
+    @issuer!("balance", b, *y) |
+    @issuer!("isLive", q, *l) |
+    @issuer!("supply", *s) |
+    for (@(true, av) <- x; @(true, bv) <- y; @(true, live) <- l; @(true, supply) <- s) {
+      @"refine-after-a"!(av) |
+      @"refine-after-b"!(bv) |
+      @"refine-after-live"!(live) |
+      @"refine-after-supply"!(supply) |
+      @"prototype-spent"!((issuer, a, b, q))
+    }
+  }
+}

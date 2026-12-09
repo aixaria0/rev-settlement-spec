@@ -1,0 +1,10 @@
+{
+  "probe_commit": "82525cdee09deb4148d6987819c5f2c45159200e",
+  "sha256": {
+    "runtime/bootstrap/client.rho": "698bbe5f6dca1012fe31440c743aa475a0bee14d9280bd5682d702b1a3269f5c",
+    "runtime/bootstrap/issuer.rho": "20f015ec207c592bdf00170a28d81d49608c1d8cb501a2ec26d3f3fa03bf5de9",
+    "runtime/build_bootstrap.py": "b366bbfca7a95dc2754406f3b3bdb05cf777d9c527d6407b068c61d770c5405e",
+    "runtime/rev_bootstrap_probe.rs": "da07ddbe4f431bb19222472db934f15cdfcb6d2211655ddfd474ceb9cbc2d194"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}
