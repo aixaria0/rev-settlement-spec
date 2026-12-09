@@ -30,3 +30,18 @@ Actual deploy-manager failure/replay, concurrent reducer and distributed merge,
 storage failure injection, genesis confinement, public issuer behavior, bounded
 arithmetic and all reserve writers. No full refinement theorem or adoption
 verdict is claimed. Test execution status is tracked in CI.
+
+## Harness correction history
+
+Run 48205374556 (2b8b7fc): three tests failed because the aggregate
+ERTP reader deliberately refuses enumeration over a keyed-read history base.
+Run 48206121817 (da45161): keyed holding observation fixed that issue; four
+of five refinement tests passed, but actual redemption after a hard checkpoint
+did not change balances. This fixture omitted the runtime reset that reinstalls
+non-persisted system processes (runtime.rs L445-L463, rspace.rs L696-L700).
+The corrected fixture resets to the checkpoint root, checks initial balances,
+requires a positive contract reply, then checks the actual balance changes,
+rollback of both layers, and restoration of the original root.
+This explanation is a source-grounded harness hypothesis until the corrected
+execution succeeds. No production defect or full refinement proof is inferred.
+The aggregate-reader refusal regression remains in the test suite.

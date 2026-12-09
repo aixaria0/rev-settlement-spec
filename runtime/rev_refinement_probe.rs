@@ -65,12 +65,16 @@ async fn actual_redeem_soft_revert_restores_both_layers() {
     let (rt, _) = build_runtime_pair().await;
     let st = seed(&rt).await;
     let before = rt.create_checkpoint().await.unwrap().root;
+    // A hard checkpoint replaces the hot store. The block path resets the
+    // runtime to the base root, reinstalling non-persisted system processes.
+    rt.reset(before).await.expect("reset and reinstall system processes");
+    assert_eq!(balances(&st).await, (10,10,0));
     let soft = rt.create_soft_checkpoint().await;
     let res = rt.evaluate_with_env(&redeem(4,PAYEE), &env(), &rand()).await.unwrap();
     assert!(res.succeeded(), "{:?}", res.errors);
-    assert_eq!(balances(&st).await, (6,6,4));
     assert_eq!(rt.get_data_par(&chan("rev-probe-reply")).await.unwrap(),
-        vec![from_expr(Expr::GBool(true))]);
+        vec![from_expr(Expr::GBool(true))], "native redemption must actually reply");
+    assert_eq!(balances(&st).await, (6,6,4));
     rt.revert_to_soft_checkpoint(soft).await.unwrap();
     assert_eq!(balances(&st).await,(10,10,0));
     assert!(rt.get_data_par(&chan("rev-probe-reply")).await.unwrap().is_empty());
