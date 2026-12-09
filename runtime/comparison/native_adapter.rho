@@ -1,0 +1,39 @@
+// Only the local fixture possesses this factory and mint facets.
+for (@ertp <- @"comparison-native-factory") {
+  new wrap, m, w in {
+    contract wrap(@brand, @mint, @issuer, ret) = {
+      new api in {
+        contract api(@"open", r) = {
+          @issuer!("makeEmptyPurse", *r)
+        } |
+        contract api(@"mintInto", @p, @a, r) = {
+          new x in {
+            @mint!("mintPayment", (brand, a), *x) |
+            for (@res <- x) {
+              match res {
+                (true, q) => { @p!("deposit", q, *r) }
+                _ => r!(res)
+              }
+            }
+          }
+        } |
+        contract api(@"balance", @p, r) = { @p!("getCurrentAmount", *r) } |
+        contract api(@"withdraw", @p, @a, r) = { @p!("withdraw", (brand, a), *r) } |
+        contract api(@"deposit", @p, @q, r) = { @p!("deposit", q, *r) } |
+        contract api(@"isLive", @q, r) = { @issuer!("isLive", q, *r) } |
+        ret!(bundle+{*api})
+      }
+    } |
+    @ertp!("makeIssuerKit", "moola", "nat", *m) |
+    @ertp!("makeIssuerKit", "widget", "nat", *w) |
+    for (@(mb, mm, mi) <- m; @(wb, wm, wi) <- w) {
+      new ma, wa in {
+        wrap!(mb, mm, mi, *ma) |
+        wrap!(wb, wm, wi, *wa) |
+        for (@money <- ma; @widget <- wa) {
+          @"comparison-adapters"!((money, widget))
+        }
+      }
+    }
+  }
+}

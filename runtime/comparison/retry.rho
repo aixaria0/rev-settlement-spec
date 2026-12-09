@@ -1,0 +1,13 @@
+// The fixture remembers the offer identity even after the response is consumed.
+for (@(money, wallet, offer) <- @"comparison-offer") {
+  new again, live in {
+    @money!("deposit", wallet, offer, *again) |
+    for (@(accepted, _) <- again) {
+      @money!("isLive", offer, *live) |
+      for (@(true, value) <- live) {
+        @"comparison-retry"!(accepted) |
+        @"comparison-live"!(value)
+      }
+    }
+  }
+}

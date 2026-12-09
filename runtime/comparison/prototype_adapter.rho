@@ -1,0 +1,20 @@
+for (@(mi, mm) <- @"comparison-money-kit"; @(wi, wm) <- @"comparison-widget-kit") {
+  new wrap, ma, wa in {
+    contract wrap(@issuer, @mint, ret) = {
+      new api in {
+        contract api(@"open", r) = { @issuer!("open", *r) } |
+        contract api(@"mintInto", @p, @a, r) = { @mint!(p, a, *r) } |
+        contract api(@"balance", @p, r) = { @issuer!("balance", p, *r) } |
+        contract api(@"withdraw", @p, @a, r) = { @issuer!("withdraw", p, a, *r) } |
+        contract api(@"deposit", @p, @q, r) = { @issuer!("deposit", p, q, *r) } |
+        contract api(@"isLive", @q, r) = { @issuer!("isLive", q, *r) } |
+        ret!(bundle+{*api})
+      }
+    } |
+    wrap!(mi, mm, *ma) |
+    wrap!(wi, wm, *wa) |
+    for (@money <- ma; @widget <- wa) {
+      @"comparison-adapters"!((money, widget))
+    }
+  }
+}

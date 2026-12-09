@@ -1,0 +1,19 @@
+// Identical workload on both representations.
+for (@(money, widget) <- @"comparison-adapters") {
+  new a, b, c, d in {
+    @money!("open", *a) |
+    @money!("open", *b) |
+    @widget!("open", *c) |
+    @widget!("open", *d) |
+    for (@(true, wallet) <- a; @(true, proceeds) <- b; @(true, closet) <- c; @(true, stock) <- d) {
+      new m, w in {
+        @money!("mintInto", wallet, 10, *m) |
+        @widget!("mintInto", stock, 1, *w) |
+        for (@(true, _) <- m; @(true, _) <- w) {
+          @"comparison-shop"!((money, widget, wallet, proceeds, closet, stock)) |
+          @"comparison-setup"!(true)
+        }
+      }
+    }
+  }
+}

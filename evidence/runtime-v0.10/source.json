@@ -1,0 +1,10 @@
+{
+  "probe_commit": "83b0c393f214f70015f3d79cea08ad79e8878555",
+  "sha256": {
+    "runtime/issuer_refinement/deposit_discard_reply.rho": "6a101e7d292bd7ae0bcda9ec7df22814cdeb382f74b6bfdca49bf63036d552cf",
+    "runtime/issuer_refinement/observe_spent.rho": "945e2d15ec24c7ca40b7c38fe04d2efe85509e335417024f8de20cb38f4bf92b",
+    "runtime/issuer_refinement/withdraw.rho": "a8be1026657d9a84019fc2c98db68ef4d82d370b8f1fd6be8c9a0eb516247814",
+    "runtime/rev_issuer_refinement_probe.rs": "7a6ceea874ec559b22e3f0eae6dfe070168bd95ebe7b1f0848d535e5c728b13e"
+  },
+  "upstream_commit": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e"
+}

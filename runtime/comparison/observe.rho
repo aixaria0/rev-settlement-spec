@@ -1,0 +1,15 @@
+for (@(money, widget, wallet, proceeds, closet, stock) <- @"comparison-shop") {
+  new a, b, c, d in {
+    @money!("balance", wallet, *a) |
+    @money!("balance", proceeds, *b) |
+    @widget!("balance", closet, *c) |
+    @widget!("balance", stock, *d) |
+    for (@(true, av) <- a; @(true, bv) <- b; @(true, cv) <- c; @(true, dv) <- d) {
+      @"comparison-wallet"!(av) |
+      @"comparison-proceeds"!(bv) |
+      @"comparison-closet"!(cv) |
+      @"comparison-stock"!(dv) |
+      @"comparison-shop"!((money, widget, wallet, proceeds, closet, stock))
+    }
+  }
+}
