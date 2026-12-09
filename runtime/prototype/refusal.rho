@@ -1,0 +1,30 @@
+for (@(issuer, mint, a, b) <- @"prototype-fixture") {
+  new w, foreign in {
+    @issuer!("withdraw", a, 3, *w) |
+    for (@(true, q) <- w) {
+      new r in {
+        @issuer!("deposit", *foreign, q, *r) |
+        for (@(ok, _) <- r) {
+          @"refused"!(ok) |
+          new l, d in {
+            @issuer!("isLive", q, *l) |
+            for (@(true, live) <- l) {
+              @"still-live"!(live) |
+              @issuer!("deposit", b, q, *d) |
+              for (@(accepted, _) <- d) {
+                @"valid-deposit"!(accepted) |
+                new x, y in {
+                  @issuer!("balance", a, *x) |
+                  @issuer!("balance", b, *y) |
+                  for (@(true, av) <- x; @(true, bv) <- y) {
+                    @"source"!(av) | @"dest"!(bv)
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

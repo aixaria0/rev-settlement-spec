@@ -1,0 +1,17 @@
+for (@(issuer, mint, a, b) <- @"prototype-fixture") {
+  new r1, r2 in {
+    @mint!(a, 9223372036854775797, *r1) |
+    @mint!(b, 9223372036854775797, *r2) |
+    for (@(ok1, _) <- r1; @(ok2, _) <- r2) {
+      @"bound-one-winner"!(ok1 != ok2) |
+      new x, y, t in {
+        @issuer!("balance", a, *x) |
+        @issuer!("balance", b, *y) |
+        @issuer!("supply", *t) |
+        for (@(true, av) <- x; @(true, bv) <- y; @(true, supply) <- t) {
+          @"bound-total"!(av + bv) | @"bound-supply"!(supply)
+        }
+      }
+    }
+  }
+}

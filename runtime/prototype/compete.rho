@@ -1,0 +1,26 @@
+for (@(issuer, mint, a, b) <- @"prototype-fixture") {
+  new w in {
+    @issuer!("withdraw", a, 3, *w) |
+    for (@(true, q) <- w) {
+      new r1, r2 in {
+        @issuer!("deposit", a, q, *r1) |
+        @issuer!("deposit", b, q, *r2) |
+        for (@(ok1, _) <- r1; @(ok2, _) <- r2) {
+          @"one-winner"!(ok1 != ok2) |
+          new x, y, l, t in {
+            @issuer!("balance", a, *x) |
+            @issuer!("balance", b, *y) |
+            @issuer!("isLive", q, *l) |
+            @issuer!("supply", *t) |
+            for (@(true, av) <- x; @(true, bv) <- y; @(true, live) <- l; @(true, supply) <- t) {
+              @"total"!(av + bv) |
+              @"live"!(live) |
+              @"supply"!(supply) |
+              @"prototype-spent"!((issuer, a, b, q))
+            }
+          }
+        }
+      }
+    }
+  }
+}

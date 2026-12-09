@@ -17,7 +17,11 @@ print("Pinned source hashes verified")
 PY
 test ! -e rholang/tests/rev_genesis_probe.rs
 test ! -e rholang/tests/rev_refinement_probe.rs
-trap 'rm -f rholang/tests/rev_genesis_probe.rs rholang/tests/rev_refinement_probe.rs' EXIT
+test ! -e rholang/tests/rev_prototype_probe.rs
+test ! -e rholang/tests/rev_prototype
+trap 'rm -f rholang/tests/rev_genesis_probe.rs rholang/tests/rev_refinement_probe.rs rholang/tests/rev_prototype_probe.rs; rm -rf rholang/tests/rev_prototype' EXIT
 cp "$root/runtime/rev_genesis_probe.rs" rholang/tests/rev_genesis_probe.rs
 cp "$root/runtime/rev_refinement_probe.rs" rholang/tests/rev_refinement_probe.rs
-cargo test --locked -p rchain-rholang --test rev_genesis_probe --test rev_refinement_probe -- --nocapture
+cp "$root/runtime/rev_prototype_probe.rs" rholang/tests/rev_prototype_probe.rs
+cp -r "$root/runtime/prototype" rholang/tests/rev_prototype
+cargo test --locked -p rchain-rholang --test rev_genesis_probe --test rev_refinement_probe --test rev_prototype_probe -- --nocapture

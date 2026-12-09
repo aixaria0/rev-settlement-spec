@@ -1,0 +1,15 @@
+for (@(issuer, mint) <- @"prototype-kit") {
+  new aCh, bCh in {
+    @issuer!("open", *aCh) |
+    @issuer!("open", *bCh) |
+    for (@(true, a) <- aCh; @(true, b) <- bCh) {
+      new mCh in {
+        @mint!(a, 10, *mCh) |
+        for (@(true, 10) <- mCh) {
+          @"prototype-fixture"!((issuer, mint, a, b)) |
+          @"setup-ok"!(true)
+        }
+      }
+    }
+  }
+}

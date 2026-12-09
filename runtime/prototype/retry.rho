@@ -1,0 +1,14 @@
+for (@(issuer, a, b, q) <- @"prototype-spent") {
+  new r, l, x, y in {
+    @issuer!("deposit", b, q, *r) |
+    for (@(ok, _) <- r) {
+      @"retry-ok"!(ok) |
+      @issuer!("isLive", q, *l) |
+      @issuer!("balance", a, *x) |
+      @issuer!("balance", b, *y) |
+      for (@(true, live) <- l; @(true, av) <- x; @(true, bv) <- y) {
+        @"retry-live"!(live) | @"retry-total"!(av + bv)
+      }
+    }
+  }
+}
