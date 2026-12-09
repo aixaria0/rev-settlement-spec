@@ -19,5 +19,13 @@ jobs:
           git init /tmp/rholo-probe
           git -C /tmp/rholo-probe fetch --depth=1 https://github.com/rhovision-org/rholo.git c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
           git -C /tmp/rholo-probe checkout --detach FETCH_HEAD
+      - name: Prepare pinned upstream build dependencies
+        working-directory: /tmp/rholo-probe
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          sudo tools/ci-apt-install.sh protobuf-compiler libprotobuf-dev
+          rustc --version
+          cargo --version
+          protoc --version
       - name: Compile and run isolated tests
         run: bash runtime/run_probe.sh /tmp/rholo-probe
