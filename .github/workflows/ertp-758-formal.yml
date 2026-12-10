@@ -1,0 +1,61 @@
+name: ERTP 758 abstract refinement evidence
+on:
+  push:
+    branches: ['ci/ertp-758-runtime']
+    paths:
+      - 'ci-candidate/formal/**'
+      - 'ci-candidate/FORMAL-REFINEMENT-SCOPE.md'
+      - '.github/workflows/ertp-758-formal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean version
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 2 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.12.0/lean-4.12.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.12.0-linux/bin >> "$GITHUB_PATH"
+      - name: Compile abstract obligations and audit dependencies
+        working-directory: ci-candidate/formal
+        run: |
+          set -euxo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/formal-evidence"
+          export LEAN_PATH=.
+          lean --version | tee "$GITHUB_WORKSPACE/formal-evidence/toolchain.txt"
+          sha256sum *.lean | tee "$GITHUB_WORKSPACE/formal-evidence/sources.txt"
+          {
+            lean -o AmountSpikeExtended.olean AmountSpikeExtended.lean &&
+            lean PaymentSpike.lean &&
+            lean SettlementSpike.lean &&
+            lean RevBoundary.lean &&
+            lean BucketRefinement.lean
+          } | tee "$GITHUB_WORKSPACE/formal-evidence/lean.log"
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          s=(Path(os.environ["GITHUB_WORKSPACE"])/"formal-evidence/lean.log").read_text()
+          rows=[l for l in s.splitlines() if "axioms" in l]
+          assert len(rows)==31, len(rows)
+          assert "sorryAx" not in s and "warning:" not in s and "error:" not in s
+          for line in rows:
+              m=re.search(r"depends on axioms: \[(.*)\]",line)
+              if m:
+                  assert set(m.group(1).split(", ")) <= {"propext","Quot.sound","Classical.choice"}, line
+              else:
+                  assert "does not depend on any axioms" in line, line
+          print("FORMAL_AUDIT 31/31")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ertp-758-formal-evidence
+          path: formal-evidence/
+          if-no-files-found: warn
