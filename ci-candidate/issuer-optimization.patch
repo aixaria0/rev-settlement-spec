@@ -1,0 +1,55 @@
+diff --git a/casper/src/genesis/resources/ERTP.rho b/casper/src/genesis/resources/ERTP.rho
+--- a/casper/src/genesis/resources/ERTP.rho
++++ b/casper/src/genesis/resources/ERTP.rho
+@@ -982,13 +982,17 @@
+                 new payment in {
+                   for (@(s, ps, qs, spent) <- state) {
+                     if (ps.contains(purse)) {
+-                      if (value <= ps.get(purse)) {
+-                        state!((s, ps.set(purse, ps.get(purse) - value),
+-                                qs.set(*payment, value), spent)) |
+-                        reply!((true, *payment))
+-                      } else {
+-                        state!((s, ps, qs, spent)) |
+-                        reply!((false, "insufficient funds"))
++                      match ps.get(purse) {
++                        balance => {
++                          if (value <= balance) {
++                            state!((s, ps.set(purse, balance - value),
++                                    qs.set(*payment, value), spent)) |
++                            reply!((true, *payment))
++                          } else {
++                            state!((s, ps, qs, spent)) |
++                            reply!((false, "insufficient funds"))
++                          }
++                        }
+                       }
+                     } else {
+                       state!((s, ps, qs, spent)) |
+@@ -1008,14 +1012,18 @@
+             if (qs.contains(payment)) {
+               if (ps.contains(purse)) {
+                 match (ps.get(purse) + qs.get(payment)) {
+-                  Int => {
+-                    state!((s, ps.set(purse, ps.get(purse) + qs.get(payment)),
+-                            qs.delete(payment), spent.set(payment, true))) |
+-                    reply!((true, ps.get(purse) + qs.get(payment)))
+-                  }
+-                  _ => {
+-                    state!((s, ps, qs, spent)) |
+-                    reply!((false, "the sum is larger than an amount can hold"))
++                  total => {
++                    match total {
++                      Int => {
++                        state!((s, ps.set(purse, total),
++                                qs.delete(payment), spent.set(payment, true))) |
++                        reply!((true, total))
++                      }
++                      _ => {
++                        state!((s, ps, qs, spent)) |
++                        reply!((false, "the sum is larger than an amount can hold"))
++                      }
++                    }
+                   }
+                 }
+               } else {

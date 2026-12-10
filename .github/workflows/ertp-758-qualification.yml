@@ -65,6 +65,15 @@ jobs:
           git apply "$GITHUB_WORKSPACE/ci-candidate/native-narrowing.patch"
           git diff --check
           sha256sum "$GITHUB_WORKSPACE/ci-candidate/native-narrowing.patch" | tee "$GITHUB_WORKSPACE/evidence-ci/narrowing-sha256.txt"
+      - name: Apply isolated issuer arithmetic optimization
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          cp casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_unoptimized.rho
+          git apply --check "$GITHUB_WORKSPACE/ci-candidate/issuer-optimization.patch"
+          git apply "$GITHUB_WORKSPACE/ci-candidate/issuer-optimization.patch"
+          git diff --check
+          sha256sum "$GITHUB_WORKSPACE/ci-candidate/issuer-optimization.patch" | tee "$GITHUB_WORKSPACE/evidence-ci/optimization-sha256.txt"
       - name: Qualify narrowed genesis and preserved Nat and REV behavior
         working-directory: /tmp/rholo-758
         run: |
@@ -109,7 +118,7 @@ jobs:
           sha256sum rholang/src/system_processes.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-shared-dispatch.txt"
           git show HEAD:casper/src/genesis/resources/ERTP.rho > rholang/tests/ertp_758_baseline.rho
           cp "$GITHUB_WORKSPACE/ci-candidate/ertp-benchmark.rs" rholang/tests/ertp_758_benchmark.rs
-          sha256sum rholang/tests/ertp_758_baseline.rho casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_benchmark.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-inputs.txt"
+          sha256sum rholang/tests/ertp_758_baseline.rho rholang/tests/ertp_758_unoptimized.rho casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_benchmark.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-inputs.txt"
           cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_benchmark -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           python3 "$GITHUB_WORKSPACE/ci-candidate/benchmark-summary.py" "$GITHUB_WORKSPACE/evidence-ci/benchmark.log" "$GITHUB_WORKSPACE/evidence-ci"

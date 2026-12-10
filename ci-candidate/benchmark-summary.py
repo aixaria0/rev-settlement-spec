@@ -27,7 +27,7 @@ for line in Path(sys.argv[1]).read_text().splitlines():
         assert active
         rows[active]["store"].append((parts[1],*map(int,parts[2:])))
 assert active is None
-assert set(rows)=={(b,t) for b in ("native","rholang") for t in range(8)}
+assert set(rows)=={(b,t) for b in ("native","rholang","optimized") for t in range(8)}
 samples=[]
 for (backend,trial),r in sorted(rows.items()):
     assert set(r["eval"])==set(range(1,7))
@@ -47,10 +47,13 @@ summary={}
 for op in ("install","setup","mint","deposit","withdraw","observe"):
     summary[op]={}
     for metric in ("phlo","eval_ns","checkpoint_ns","reset_ns","retained_serialized_bytes"):
-        groups={b:[x[metric] for x in samples if x["backend"]==b and x["trial"]>0 and x["operation"]==op] for b in ("native","rholang")}
+        groups={b:[x[metric] for x in samples if x["backend"]==b and x["trial"]>0 and x["operation"]==op] for b in ("native","rholang","optimized")}
         assert all(len(v)==7 for v in groups.values())
-        n,r=(statistics.median(groups[b]) for b in ("native","rholang"))
+        n,r,o=(statistics.median(groups[b]) for b in ("native","rholang","optimized"))
         summary[op][metric]={"native_median":n,"rholang_median":r,"delta_percent":(r-n)/n*100 if n else None,
-                             "native_samples":groups["native"],"rholang_samples":groups["rholang"]}
+                             "optimized_median":o,
+                             "optimized_vs_rholang_percent":(o-r)/r*100 if r else None,
+                             "optimized_vs_native_percent":(o-n)/n*100 if n else None,
+                             "native_samples":groups["native"],"rholang_samples":groups["rholang"],"optimized_samples":groups["optimized"]}
 (out/"benchmark-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 print(json.dumps({op:summary[op]["phlo"] for op in ("mint","deposit","withdraw")},indent=2))

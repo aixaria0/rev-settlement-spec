@@ -17,6 +17,7 @@ use rchain_rholang::runtime::{RhoRuntime, ReplayRhoRuntime};
 
 
 const NATIVE: &str = include_str!("ertp_758_baseline.rho");
+const ORIGINAL: &str = include_str!("ertp_758_unoptimized.rho");
 const CANDIDATE: &str = include_str!("../../casper/src/genesis/resources/ERTP.rho");
 async fn measured_runtime(manager: &InMemoryStoreManager) -> (RhoRuntime, ReplayRhoRuntime) {
     let history = create_history_repository::<SortedProc, BindPattern,
@@ -154,12 +155,11 @@ for (@(issuer, purse, spent, payment) <- @"bench-withdrawn") {
 }
 "#;
 
-async fn campaign(native: bool, trial: usize) {
+async fn campaign(label: &str, source: &str, trial: usize) {
     let manager = InMemoryStoreManager::default();
     let (rt, _replay) = measured_runtime(&manager).await;
-    let label = if native {"native"} else {"rholang"};
     println!("BENCH_BEGIN {label} {trial}");
-    run(&rt, &fixture(if native {NATIVE} else {CANDIDATE}), 1).await;
+    run(&rt, &fixture(source), 1).await;
     checkpoint(&rt, &manager).await;
     run(&rt, SETUP, 2).await;
     check(&rt, "bench-setup-ok", Expr::GBool(true)).await;
@@ -189,13 +189,11 @@ fn paired_nat_public_api_benchmark() {
         tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2).thread_stack_size(STACK).enable_all().build().unwrap()
             .block_on(async {
+                let variants = [("native", NATIVE), ("rholang", ORIGINAL), ("optimized", CANDIDATE)];
                 for trial in 0..=7 {
-                    if trial % 2 == 0 {
-                        campaign(true, trial).await;
-                        campaign(false, trial).await;
-                    } else {
-                        campaign(false, trial).await;
-                        campaign(true, trial).await;
+                    for i in 0..3 {
+                        let (label, source) = variants[(trial+i)%3];
+                        campaign(label, source, trial).await;
                     }
                 }
             });

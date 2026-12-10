@@ -18,3 +18,16 @@ mainnet throughput or release-build latency. Retained serialized key/value
 bytes in the three named in-memory RSpace stores include history and are
 not live-root footprint, RSS, or disk usage. Raw samples include warm-up;
 medians exclude it. A slower candidate is a valid result.
+
+## Optimization experiment
+
+Run the original native, narrowed unoptimized, and narrowed optimized
+contracts on the same runner and shared upstream dispatch. Rotate the
+three execution positions over eight trials (trial zero warm-up); 24
+campaigns and 144 operation samples. The optimized variant binds the
+withdraw balance and deposit sum once rather than recomputing them.
+It preserves the existing Int check, authority checks, liveness checks,
+state restoration on refusal, aggregate supply and tombstone representation.
+Additional pattern matching may offset the savings; this experiment is
+not an assertion of improvement. The narrowed qualification and replay
+gates run against the optimized variant before benchmarking.
