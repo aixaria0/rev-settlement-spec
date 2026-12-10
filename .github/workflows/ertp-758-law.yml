@@ -1,0 +1,82 @@
+name: ERTP 758 proposed law build and emission
+on:
+  push:
+    branches: ['ci/ertp-758-law']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  law:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare pinned proposal worktree
+        run: |
+          set -euxo pipefail
+          mkdir -p law-evidence/baseline law-evidence/generated
+          git init /tmp/rholo-758
+          git -C /tmp/rholo-758 fetch --depth=1 https://github.com/rhovision-org/rholo.git c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
+          git -C /tmp/rholo-758 checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/rholo-758 rev-parse HEAD)" = c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
+          for f in laws.tsv LAWS.md progress-vocabulary.tsv progress-crosswalk.tsv PROGRESS-CROSSWALK.md; do
+            cp "/tmp/rholo-758/spec/$f" "law-evidence/baseline/$f"
+          done
+          for p in ertp-758 rev-isolation native-narrowing issuer-optimization payment-buckets ertp-replay law129/law129-proposed; do
+            git -C /tmp/rholo-758 apply --check "$GITHUB_WORKSPACE/ci-candidate/$p.patch"
+            git -C /tmp/rholo-758 apply "$GITHUB_WORKSPACE/ci-candidate/$p.patch"
+          done
+          git -C /tmp/rholo-758 diff --check
+          sha256sum ci-candidate/law129/law129-proposed.patch /tmp/rholo-758/spec/Rchain/Amount.lean /tmp/rholo-758/spec/Rchain/Laws/Chunk09.lean /tmp/rholo-758/spec/lean-toolchain /tmp/rholo-758/spec/lake-manifest.json | tee law-evidence/inputs.txt
+      - name: Install Lean 4.12.0 and pinned mathlib cache
+        working-directory: /tmp/rholo-758/spec
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 2 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.12.0/lean-4.12.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.12.0-linux/bin >> "$GITHUB_PATH"
+          export PATH="/tmp/lean-4.12.0-linux/bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/law-evidence/toolchain.txt"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/law-evidence/mathlib-cache.log"
+      - name: Build register and complete imported Lean library
+        working-directory: /tmp/rholo-758/spec
+        run: |
+          set -euxo pipefail
+          ulimit -s 65536
+          {
+            lake build Rchain.Laws.Base
+            for t in $(grep -oE '^import Rchain\.Laws\.Chunk[0-9]+' Rchain/Laws.lean | sed 's/^import //'); do
+              lake build "$t"
+            done
+            lake build Rchain.Laws
+            lake build Rchain.LawsMain
+            lake build rchain-laws
+          } 2>&1 | tee "$GITHUB_WORKSPACE/law-evidence/build.log"
+      - name: Emit all five register artifacts and verify stable regeneration
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          tools/emit-lean-laws.sh 2>&1 | tee "$GITHUB_WORKSPACE/law-evidence/emission.log"
+          files=(laws.tsv LAWS.md progress-vocabulary.tsv progress-crosswalk.tsv PROGRESS-CROSSWALK.md)
+          for f in "${files[@]}"; do
+            cp "spec/$f" "$GITHUB_WORKSPACE/law-evidence/generated/$f"
+            diff -u "$GITHUB_WORKSPACE/law-evidence/baseline/$f" "spec/$f" > "$GITHUB_WORKSPACE/law-evidence/$f.diff" || test "$?" = 1
+          done
+          # A temporary LOCAL snapshot only, so the upstream --check gate sees
+          # the proposed generated files as tracked. No remote writes.
+          git add spec/laws.tsv spec/LAWS.md spec/progress-vocabulary.tsv spec/progress-crosswalk.tsv spec/PROGRESS-CROSSWALK.md
+          git -c user.name='Qualification Fixture' -c user.email='fixture@example.invalid' commit -m 'temporary local emission snapshot' --allow-empty
+          tools/emit-lean-laws.sh --check 2>&1 | tee "$GITHUB_WORKSPACE/law-evidence/emission-check.log"
+          for f in "${files[@]}"; do
+            cmp "spec/$f" "$GITHUB_WORKSPACE/law-evidence/generated/$f"
+          done
+          python3 "$GITHUB_WORKSPACE/ci-candidate/law129/check-emission.py" "$GITHUB_WORKSPACE/law-evidence/baseline/laws.tsv" "$GITHUB_WORKSPACE/law-evidence/generated/laws.tsv" "$GITHUB_WORKSPACE/law-evidence" | tee "$GITHUB_WORKSPACE/law-evidence/scope-check.log"
+          (cd "$GITHUB_WORKSPACE/law-evidence/generated" && sha256sum *) | tee "$GITHUB_WORKSPACE/law-evidence/generated-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ertp-758-proposed-law-evidence
+          path: law-evidence/
+          if-no-files-found: warn

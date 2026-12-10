@@ -29,3 +29,14 @@ The full Rchain.LawsMain build, declaration/anchor checks, emission, and
 comparison to baseline are a separate next gate. The generated TSV and
 Markdown have deliberately not been edited by hand. No maintainer decision,
 production change, or final registry acceptance is claimed.
+
+## Full imported library and emission gate
+
+Independent branch ci/ertp-758-law applies the proposal only to an isolated
+checkout, builds Rchain.LawsMain and rchain-laws with pinned Lean/mathlib,
+emits all five outputs with the upstream script, and repeats its --check
+against a temporary local snapshot. It compares against the committed pinned
+baseline, not a separately rebuilt baseline. Any non-129 TSV row drift fails
+closed and is recorded, including pre-existing baseline drift. The Markdown
+and progress output diffs are retained for review. No Rust benchmark or
+unrelated corpus consumer is run here. This is not official law acceptance.
