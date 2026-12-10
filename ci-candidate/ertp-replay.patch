@@ -1,0 +1,109 @@
+diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
+--- a/casper/tests/ertp.rs
++++ b/casper/tests/ertp.rs
+@@ -2417,3 +2417,105 @@
+         }
+     });
+ }
++
++/// #758: independently initialized runtimes agree on the committed roots,
++/// and play/replay plus resets preserve the observed Nat lifecycle.
++#[test]
++fn nat_issuer_roots_and_observations_survive_replay_and_reset() {
++    with_big_stack(async {
++        use std::collections::BTreeMap;
++        let terms = [
++            r#"
++new k in {
++  @ERTP!("makeIssuerKit", *k) |
++  for (@(brand, mint, issuer) <- k) {
++    new p, q in {
++      @mint!("mintPayment", (brand, 7), *p) |
++      @issuer!("makeEmptyPurse", *q) |
++      for (@(true, payment) <- p & @(true, purse) <- q) {
++        @"replay-fixture-1"!((purse, payment, issuer)) |
++        @"replay-created"!(true)
++      }
++    }
++  }
++}
++"#,
++            r#"
++for (@(purse, payment, issuer) <- @"replay-fixture-1") {
++  new d in {
++    @purse!("deposit", payment, *d) |
++    for (@r <- d) {
++      @"replay-deposit"!(r) |
++      @"replay-fixture-2"!((purse, payment, issuer))
++    }
++  }
++}
++"#,
++            r#"
++for (@(purse, payment, issuer) <- @"replay-fixture-2") {
++  new balance, live in {
++    @purse!("getCurrentAmount", *balance) |
++    @issuer!("isLive", payment, *live) |
++    for (@b <- balance) { @"replay-balance"!(b) } |
++    for (@l <- live) { @"replay-live"!(l) }
++  }
++}
++"#,
++        ];
++        let mut histories = Vec::new();
++        for replica in 0..2 {
++            let (rm, genesis, verdicts) = play_and_report(
++                &[deploy_signed_by(ERTP_RHO, ERTP_SEED)],
++                &[],
++            ).await;
++            assert_eq!(verdicts, vec![None]);
++            let mut pre = genesis;
++            let mut roots = vec![pre.clone()];
++            for (i, term) in terms.iter().enumerate() {
++                rm.runtime().reset(pre.clone()).await.expect("reset to committed pre-state");
++                let rand = Blake2b512Random::from_init(&[31 + i as u8; 32]);
++                let fringe = common::fringe_state(1);
++                let (post, users, systems) = rm.compute_state(
++                    &pre,
++                    &[driver(&ertp_uri(), term)],
++                    &[],
++                    &rand,
++                    BlockData::empty(),
++                    &fringe,
++                ).await.expect("play");
++                assert_eq!(users.len(), 1);
++                assert!(users[0].eval_result.succeeded(), "{:?}", users[0].eval_result.errors);
++                let processed: Vec<_> = users.into_iter().map(|r| r.deploy).collect();
++                let processed_sys: Vec<_> = systems.into_iter().map(|r| r.deploy).collect();
++                let (replayed, _) = rm.replay_compute_state(
++                    &pre,
++                    &processed,
++                    &processed_sys,
++                    &rand,
++                    BlockData::empty(),
++                    &fringe,
++                    &BTreeMap::new(),
++                    true,
++                    &PosGenesis::default(),
++                    &[],
++                ).await.expect("replay");
++                assert_eq!(post, replayed, "replica {replica} step {i}");
++                println!("ERTP_REPLAY_ROOT replica={replica} step={i} root={}", post.to_hex());
++                rm.runtime().reset(post.clone()).await.expect("reset to committed post-state");
++                match i {
++                    0 => assert!(boolean(&rm, "replay-created").await),
++                    1 => assert_eq!(answered_number(&rm, "replay-deposit").await, 7),
++                    2 => {
++                        assert_eq!(answered_number(&rm, "replay-balance").await, 7);
++                        assert!(!answered_boolean(&rm, "replay-live").await);
++                    }
++                    _ => unreachable!(),
++                }
++                roots.push(post.clone());
++                pre = post;
++            }
++            histories.push(roots);
++        }
++        assert_eq!(histories[0], histories[1], "independent runtime root histories");
++    });
++}

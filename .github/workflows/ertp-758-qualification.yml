@@ -80,6 +80,22 @@ jobs:
             --skip a_rev_mint_whose_authority_is_not_a_name_is_refused \
             2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/narrowed-ertp.log"
           grep -q '17 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out' "$GITHUB_WORKSPACE/evidence-ci/narrowed-ertp.log"
+      - name: Qualify candidate replay and checkpoint reset
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          git apply --check "$GITHUB_WORKSPACE/ci-candidate/ertp-replay.patch"
+          git apply "$GITHUB_WORKSPACE/ci-candidate/ertp-replay.patch"
+          git diff --check
+          sha256sum "$GITHUB_WORKSPACE/ci-candidate/ertp-replay.patch" | tee "$GITHUB_WORKSPACE/evidence-ci/replay-sha256.txt"
+          cargo +1.95.0 test --locked -p rchain-casper --test ertp nat_issuer_roots_and_observations_survive_replay_and_reset -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/ertp-replay.log"
+          grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/ertp-replay.log"
+          test "$(grep -c '^ERTP_REPLAY_ROOT' "$GITHUB_WORKSPACE/evidence-ci/ertp-replay.log")" -eq 6
+      - name: Existing merge and recovery regression gates
+        working-directory: /tmp/rholo-758
+        run: |
+          set -o pipefail
+          cargo +1.95.0 test --locked -p rchain-casper --test merge_determinism --test recovery_replay -- --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/merge-recovery.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
