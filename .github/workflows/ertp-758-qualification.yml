@@ -30,6 +30,9 @@ jobs:
           sha256sum ci-candidate/ertp-758.patch | tee evidence-ci/patch-sha256.txt
           git -C /tmp/rholo-758 apply --check "$GITHUB_WORKSPACE/ci-candidate/ertp-758.patch"
           git -C /tmp/rholo-758 apply "$GITHUB_WORKSPACE/ci-candidate/ertp-758.patch"
+          git -C /tmp/rholo-758 apply --check "$GITHUB_WORKSPACE/ci-candidate/rev-isolation.patch"
+          git -C /tmp/rholo-758 apply "$GITHUB_WORKSPACE/ci-candidate/rev-isolation.patch"
+          sha256sum ci-candidate/rev-isolation.patch | tee evidence-ci/rev-isolation-sha256.txt
           git -C /tmp/rholo-758 diff --check
           git -C /tmp/rholo-758 diff --stat | tee evidence-ci/diff-stat.txt
       - name: Install reference build dependencies
@@ -46,6 +49,12 @@ jobs:
         run: |
           set -o pipefail
           cargo +1.95.0 test --locked -p rchain-casper --test ertp -- --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/ertp.log"
+      - name: Run native REV conservation witness
+        working-directory: /tmp/rholo-758
+        run: |
+          set -o pipefail
+          cargo +1.95.0 test --locked -p rchain-rholang --lib rev_supply_is_conserved_and_the_float_is_backed -- --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/rev-supply.log"
+          grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/rev-supply.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

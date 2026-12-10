@@ -1,0 +1,62 @@
+diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
+--- a/casper/tests/ertp.rs
++++ b/casper/tests/ertp.rs
+@@ -2320,3 +2320,58 @@
+         assert_eq!(refused(&rm, "zero-second").await, "that payment has already been deposited");
+     });
+ }
++
++/// #758 comparison: an ordinary Nat issuer changes its own holdings without
++/// changing the REV reserve or the aggregate native vault supply.
++#[test]
++fn rho_nat_issuer_is_independent_of_native_rev_backing() {
++    with_big_stack(async {
++        let fund = r#"
++new deployerId(`rho:rchain:deployerId`), r in {
++  @ERTP!("getRevIssuer", *r) |
++  for (@(brand, issuer) <- r) {
++    new p in {
++      @issuer!("makeEmptyPurse", *p) |
++      for (@(true, purse) <- p) {
++        new f in {
++          @purse!("revFund", *deployerId, 10, *f) |
++          for (@x <- f) { @"boundary-funded"!(x) }
++        }
++      }
++    }
++  }
++}
++"#.to_string();
++        let nat = r#"
++new k in {
++  @ERTP!("makeIssuerKit", *k) |
++  for (@(brand, mint, issuer) <- k) {
++    new p, q in {
++      @mint!("mintPayment", (brand, 7), *p) |
++      @issuer!("makeEmptyPurse", *q) |
++      for (@(true, payment) <- p & @(true, purse) <- q) {
++        new d in {
++          @purse!("deposit", payment, *d) |
++          for (@x <- d) { @"boundary-nat"!(x) }
++        }
++      }
++    }
++  }
++}
++"#.to_string();
++        let (rm, verdicts) = play_rev_block(&[fund, nat]).await;
++        for (i, verdict) in verdicts.iter().enumerate() {
++            assert!(verdict.is_none(), "deploy #{i} failed: {verdict:?}");
++        }
++        assert_eq!(answered_number(&rm, "boundary-funded").await, 10);
++        assert_eq!(answered_number(&rm, "boundary-nat").await, 7);
++        let native = rchain_rholang::native_state::NativeSystemState::new(
++            rm.runtime().native_store(),
++        );
++        let brand = rchain_rholang::system_processes::rev_brand();
++        let claims = native.ertp_total_value(&brand).await.unwrap();
++        assert_eq!(claims, 10);
++        assert_eq!(reserve_balance(&rm).await, 10);
++        assert_eq!(native.total_value().await.unwrap(), 100);
++    });
++}
