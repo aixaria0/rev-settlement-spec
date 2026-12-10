@@ -74,6 +74,11 @@ jobs:
           git apply "$GITHUB_WORKSPACE/ci-candidate/issuer-optimization.patch"
           git diff --check
           sha256sum "$GITHUB_WORKSPACE/ci-candidate/issuer-optimization.patch" | tee "$GITHUB_WORKSPACE/evidence-ci/optimization-sha256.txt"
+      - name: Audit provisional native method inventory
+        working-directory: /tmp/rholo-758
+        run: |
+          set -o pipefail
+          python3 "$GITHUB_WORKSPACE/ci-candidate/audit-native-boundary.py" . | tee "$GITHUB_WORKSPACE/evidence-ci/native-boundary-inventory.json"
       - name: Qualify narrowed genesis and preserved Nat and REV behavior
         working-directory: /tmp/rholo-758
         run: |
