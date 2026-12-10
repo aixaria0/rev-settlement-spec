@@ -1,7 +1,7 @@
 diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 --- a/casper/tests/ertp.rs
 +++ b/casper/tests/ertp.rs
-@@ -2417,3 +2417,105 @@
+@@ -2417,3 +2417,108 @@
          }
      });
  }
@@ -54,7 +54,7 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +        for replica in 0..2 {
 +            let (rm, genesis, verdicts) = play_and_report(
 +                &[deploy_signed_by(ERTP_RHO, ERTP_SEED)],
-+                &[],
++                &[rev_deployer_vault()],
 +            ).await;
 +            assert_eq!(verdicts, vec![None]);
 +            let mut pre = genesis;
@@ -65,7 +65,7 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +                let fringe = common::fringe_state(1);
 +                let (post, users, systems) = rm.compute_state(
 +                    &pre,
-+                    &[driver(&ertp_uri(), term)],
++                    &[deploy_signed_by_at(&driver_by(&ertp_uri(), term, REV_SEED).data.term, REV_SEED, 0)],
 +                    &[],
 +                    &rand,
 +                    BlockData::empty(),
@@ -73,6 +73,9 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +                ).await.expect("play");
 +                assert_eq!(users.len(), 1);
 +                assert!(users[0].eval_result.succeeded(), "{:?}", users[0].eval_result.errors);
++                assert!(!users[0].deploy.is_failed, "replica {replica} step {i}: {:?}", users[0].deploy.system_deploy_error);
++                assert!(users[0].deploy.system_deploy_error.is_none());
++                assert_ne!(post, pre, "each fixture block must change the state");
 +                let processed: Vec<_> = users.into_iter().map(|r| r.deploy).collect();
 +                let processed_sys: Vec<_> = systems.into_iter().map(|r| r.deploy).collect();
 +                let (replayed, _) = rm.replay_compute_state(
