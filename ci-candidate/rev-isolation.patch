@@ -1,13 +1,14 @@
 diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 --- a/casper/tests/ertp.rs
 +++ b/casper/tests/ertp.rs
-@@ -2320,3 +2320,58 @@
+@@ -2320,3 +2320,79 @@
          assert_eq!(refused(&rm, "zero-second").await, "that payment has already been deposited");
      });
  }
 +
 +/// #758 comparison: an ordinary Nat issuer changes its own holdings without
-+/// changing the REV reserve or the aggregate native vault supply.
++/// changing the observed REV purse, reserve, or funded vault.
++/// Full enumeration is intentionally tested separately on an uncheckpointed store.
 +#[test]
 +fn rho_nat_issuer_is_independent_of_native_rev_backing() {
 +    with_big_stack(async {
@@ -20,7 +21,10 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +      for (@(true, purse) <- p) {
 +        new f in {
 +          @purse!("revFund", *deployerId, 10, *f) |
-+          for (@x <- f) { @"boundary-funded"!(x) }
++          for (@x <- f) {
++            @"boundary-funded"!(x) |
++            @"boundary-rev-purse"!(purse)
++          }
 +        }
 +      }
 +    }
@@ -44,7 +48,15 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +  }
 +}
 +"#.to_string();
-+        let (rm, verdicts) = play_rev_block(&[fund, nat]).await;
++        let observe = r#"
++for (@purse <- @"boundary-rev-purse") {
++  new balance in {
++    @purse!("getCurrentAmount", *balance) |
++    for (@x <- balance) { @"boundary-rev-after-nat"!(x) }
++  }
++}
++"#.to_string();
++        let (rm, verdicts) = play_rev_block(&[fund, nat, observe]).await;
 +        for (i, verdict) in verdicts.iter().enumerate() {
 +            assert!(verdict.is_none(), "deploy #{i} failed: {verdict:?}");
 +        }
@@ -54,9 +66,18 @@ diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
 +            rm.runtime().native_store(),
 +        );
 +        let brand = rchain_rholang::system_processes::rev_brand();
-+        let claims = native.ertp_total_value(&brand).await.unwrap();
-+        assert_eq!(claims, 10);
++        assert_eq!(answered_number(&rm, "boundary-rev-after-nat").await, 10);
 +        assert_eq!(reserve_balance(&rm).await, 10);
-+        assert_eq!(native.total_value().await.unwrap(), 100);
++        assert_eq!(
++            vault_balance(&rm, &rev_deployer_vault().rev_address.to_base58()).await,
++            90
++        );
++
++        // A history-backed store supports keyed reads, not complete enumeration.
++        // Both instruments must fail closed; do not turn a partial sum into evidence.
++        let claim_error = native.ertp_total_value(&brand).await.unwrap_err();
++        assert!(claim_error.contains("base history"), "{claim_error}");
++        let vault_error = native.total_value().await.unwrap_err();
++        assert!(vault_error.contains("base history"), "{vault_error}");
 +    });
 +}

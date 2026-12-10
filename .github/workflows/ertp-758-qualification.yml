@@ -36,6 +36,7 @@ jobs:
           git -C /tmp/rholo-758 diff --check
           git -C /tmp/rholo-758 diff --stat | tee evidence-ci/diff-stat.txt
       - name: Install reference build dependencies
+        id: build_deps
         working-directory: /tmp/rholo-758
         run: |
           set -euxo pipefail
@@ -50,6 +51,7 @@ jobs:
           set -o pipefail
           cargo +1.95.0 test --locked -p rchain-casper --test ertp -- --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/ertp.log"
       - name: Run native REV conservation witness
+        if: ${{ !cancelled() && steps.build_deps.outcome == 'success' }}
         working-directory: /tmp/rholo-758
         run: |
           set -o pipefail
