@@ -127,6 +127,30 @@ jobs:
           cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_benchmark -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           python3 "$GITHUB_WORKSPACE/ci-candidate/benchmark-summary.py" "$GITHUB_WORKSPACE/evidence-ci/benchmark.log" "$GITHUB_WORKSPACE/evidence-ci"
+      - name: Apply experimental private payment buckets
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          cp casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_pre_buckets.rho
+          git apply --check "$GITHUB_WORKSPACE/ci-candidate/payment-buckets.patch"
+          git apply "$GITHUB_WORKSPACE/ci-candidate/payment-buckets.patch"
+          git diff --check
+          sha256sum "$GITHUB_WORKSPACE/ci-candidate/payment-buckets.patch" | tee "$GITHUB_WORKSPACE/evidence-ci/payment-buckets-sha256.txt"
+      - name: Qualify experimental bucketed Nat candidate
+        working-directory: /tmp/rholo-758
+        run: |
+          set -o pipefail
+          cargo +1.95.0 test --locked -p rchain-casper --test ertp -- --test-threads=1 \
+            --skip a_set_kit_adds_disjointly_refuses_an_overlap_and_refuses_an_incomparable_minimum \
+            --skip a_set_purse_refuses_an_overlapping_deposit_and_keeps_the_payment_live \
+            --skip a_set_purse_deposits_withdraws_and_reports_a_consumed_payment \
+            --skip a_copybag_kit_answers_its_kind_name_and_math \
+            --skip a_copybag_kit_adds_counts_subtracts_and_refuses_an_incomparable_minimum \
+            --skip a_copybag_purse_deposits_withdraws_and_reports_a_consumed_payment \
+            --skip rev_is_a_standard_brand_whose_mint_cannot_be_forged \
+            --skip a_rev_mint_whose_authority_is_not_a_name_is_refused \
+            2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/bucketed-ertp.log"
+          grep -q '18 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out' "$GITHUB_WORKSPACE/evidence-ci/bucketed-ertp.log"
       - name: Characterize bounded issuer state growth
         working-directory: /tmp/rholo-758
         timeout-minutes: 20
@@ -137,7 +161,7 @@ jobs:
           trap 'cp "$saved_dispatch" rholang/src/system_processes.rs; rm -f "$saved_dispatch"' EXIT
           git show HEAD:rholang/src/system_processes.rs > rholang/src/system_processes.rs
           cp "$GITHUB_WORKSPACE/ci-candidate/ertp-state-growth.rs" rholang/tests/ertp_758_state_growth.rs
-          sha256sum rholang/tests/ertp_758_baseline.rho casper/src/genesis/resources/ERTP.rho rholang/src/system_processes.rs rholang/tests/ertp_758_state_growth.rs | tee "$GITHUB_WORKSPACE/evidence-ci/state-growth-inputs.txt"
+          sha256sum rholang/tests/ertp_758_baseline.rho rholang/tests/ertp_758_pre_buckets.rho casper/src/genesis/resources/ERTP.rho rholang/src/system_processes.rs rholang/tests/ertp_758_state_growth.rs | tee "$GITHUB_WORKSPACE/evidence-ci/state-growth-inputs.txt"
           cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_state_growth -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/state-growth.log"
           grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/state-growth.log"
           python3 "$GITHUB_WORKSPACE/ci-candidate/state-growth-summary.py" "$GITHUB_WORKSPACE/evidence-ci/state-growth.log" "$GITHUB_WORKSPACE/evidence-ci"

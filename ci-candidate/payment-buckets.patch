@@ -1,0 +1,284 @@
+diff --git a/casper/src/genesis/resources/ERTP.rho b/casper/src/genesis/resources/ERTP.rho
+--- a/casper/src/genesis/resources/ERTP.rho
++++ b/casper/src/genesis/resources/ERTP.rho
+@@ -921,17 +921,39 @@
+     }
+   } |
+ 
+-  // Candidate #758: a private, single-brand Nat ledger. The channel and its
+-  // state are lexical names, not registry entries or returned facets.
+-  // State: aggregate live supply, purse balances, live payments, spent ids.
++  // Experimental #758: retain one serializing issuer state cell and partition
++  // payment records into sixteen private buckets. Native REV is unchanged.
+   contract internalNatBackend(@brand, @auth, ret) = {
+-    new backend, state, burnPayment in {
+-      state!((0, {}, {}, {})) |
++    new backend, state, buckets, route, burnPayment,
++        hash(`rho:crypto:blake2b256Hash`) in {
++      state!((0, {})) |
++      @(*buckets, 0)!(({}, {})) |
++      @(*buckets, 1)!(({}, {})) |
++      @(*buckets, 2)!(({}, {})) |
++      @(*buckets, 3)!(({}, {})) |
++      @(*buckets, 4)!(({}, {})) |
++      @(*buckets, 5)!(({}, {})) |
++      @(*buckets, 6)!(({}, {})) |
++      @(*buckets, 7)!(({}, {})) |
++      @(*buckets, 8)!(({}, {})) |
++      @(*buckets, 9)!(({}, {})) |
++      @(*buckets, 10)!(({}, {})) |
++      @(*buckets, 11)!(({}, {})) |
++      @(*buckets, 12)!(({}, {})) |
++      @(*buckets, 13)!(({}, {})) |
++      @(*buckets, 14)!(({}, {})) |
++      @(*buckets, 15)!(({}, {})) |
++      contract route(@holder, reply) = {
++        new h in {
++          hash!(holder.toByteArray(), *h) |
++          for (@digest <- h) { reply!(digest.nth(0) % 16) }
++        }
++      } |
+       contract backend(@"makePurse", @b, reply) = {
+         if (b == brand) {
+           new purse in {
+-            for (@(s, ps, qs, spent) <- state) {
+-              state!((s, ps.set(*purse, 0), qs, spent)) |
++            for (@(s, ps) <- state) {
++              state!((s, ps.set(*purse, 0))) |
+               reply!((true, *purse))
+             }
+           }
+@@ -939,14 +961,19 @@
+       } |
+       contract backend(@"balance", @b, @holder, reply) = {
+         if (b == brand) {
+-          for (@(s, ps, qs, spent) <- state) {
+-            state!((s, ps, qs, spent)) |
+-            if (ps.contains(holder)) { reply!((true, ps.get(holder))) }
+-            else {
+-              if (qs.contains(holder)) { reply!((true, qs.get(holder))) }
+-              else {
+-                if (spent.contains(holder)) { reply!((true, 0)) }
+-                else { reply!((false, "no such holding")) }
++          new r in {
++            route!(holder, *r) |
++            for (@idx <- r) {
++              for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                if (ps.contains(holder)) { reply!((true, ps.get(holder))) }
++                else {
++                  if (qs.contains(holder)) { reply!((true, qs.get(holder))) }
++                  else {
++                    if (spent.contains(holder)) { reply!((true, 0)) }
++                    else { reply!((false, "no such holding")) }
++                  }
++                }
+               }
+             }
+           }
+@@ -957,14 +984,18 @@
+           match value {
+             Int => {
+               if (value >= 0) {
+-                new payment in {
+-                  for (@(s, ps, qs, spent) <- state) {
+-                    if (value <= 9223372036854775807 - s) {
+-                      state!((s + value, ps, qs.set(*payment, value), spent)) |
+-                      reply!((true, *payment))
+-                    } else {
+-                      state!((s, ps, qs, spent)) |
+-                      reply!((false, "aggregate supply limit exceeded"))
++                new payment, r in {
++                  route!(*payment, *r) |
++                  for (@idx <- r) {
++                    for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                      if (value <= 9223372036854775807 - s) {
++                        state!((s + value, ps)) |
++                        @(*buckets, idx)!((qs.set(*payment, value), spent)) |
++                        reply!((true, *payment))
++                      } else {
++                        state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                        reply!((false, "aggregate supply limit exceeded"))
++                      }
+                     }
+                   }
+                 }
+@@ -979,71 +1010,80 @@
+           match value {
+             Int => {
+               if (value >= 0) {
+-                new payment in {
+-                  for (@(s, ps, qs, spent) <- state) {
+-                    if (ps.contains(purse)) {
+-                      match ps.get(purse) {
+-                        balance => {
+-                          if (value <= balance) {
+-                            state!((s, ps.set(purse, balance - value),
+-                                    qs.set(*payment, value), spent)) |
+-                            reply!((true, *payment))
+-                          } else {
+-                            state!((s, ps, qs, spent)) |
+-                            reply!((false, "insufficient funds"))
++                new payment, r in {
++                  route!(*payment, *r) |
++                  for (@idx <- r) {
++                    for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                      if (ps.contains(purse)) {
++                        if (value <= ps.get(purse)) {
++                          state!((s, ps.set(purse, ps.get(purse) - value))) |
++                          @(*buckets, idx)!((qs.set(*payment, value), spent)) |
++                          reply!((true, *payment))
++                        } else {
++                          state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                          reply!((false, "insufficient funds"))
++                        }
++                      } else {
++                        state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                        reply!((false, "no such holding"))
++                      }
++                    }
++                  }
++                }
++              } else { reply!((false, "an amount is not negative")) }
++            }
++            _ => reply!((false, "an amount's value is an Int"))
++          }
++        } else { reply!((false, "unknown brand or authority")) }
++      } |
++      contract backend(@"deposit", @b, @purse, @payment, reply) = {
++        if (b == brand) {
++          new r in {
++            route!(payment, *r) |
++            for (@idx <- r) {
++              for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                if (qs.contains(payment)) {
++                  if (ps.contains(purse)) {
++                    match (ps.get(purse) + qs.get(payment)) {
++                      total => {
++                        match total {
++                          Int => {
++                            state!((s, ps.set(purse, total))) |
++                            @(*buckets, idx)!((qs.delete(payment), spent.set(payment, true))) |
++                            reply!((true, total))
++                          }
++                          _ => {
++                            state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                            reply!((false, "the sum is larger than an amount can hold"))
+                           }
+                         }
+                       }
+-                    } else {
+-                      state!((s, ps, qs, spent)) |
+-                      reply!((false, "no such holding"))
+-                    }
+-                  }
+-                }
+-              } else { reply!((false, "an amount is not negative")) }
+-            }
+-            _ => reply!((false, "an amount's value is an Int"))
+-          }
+-        } else { reply!((false, "unknown brand or authority")) }
+-      } |
+-      contract backend(@"deposit", @b, @purse, @payment, reply) = {
+-        if (b == brand) {
+-          for (@(s, ps, qs, spent) <- state) {
+-            if (qs.contains(payment)) {
+-              if (ps.contains(purse)) {
+-                match (ps.get(purse) + qs.get(payment)) {
+-                  total => {
+-                    match total {
+-                      Int => {
+-                        state!((s, ps.set(purse, total),
+-                                qs.delete(payment), spent.set(payment, true))) |
+-                        reply!((true, total))
+-                      }
+-                      _ => {
+-                        state!((s, ps, qs, spent)) |
+-                        reply!((false, "the sum is larger than an amount can hold"))
+-                      }
+-                    }
+-                  }
+-                }
+-              } else {
+-                state!((s, ps, qs, spent)) |
+-                reply!((false, "no such holding"))
+-              }
+-            } else {
+-              state!((s, ps, qs, spent)) |
+-              if (spent.contains(payment)) {
+-                reply!((false, "that payment has already been deposited"))
+-              } else { reply!((false, "no such payment")) }
++                    }
++                  } else {
++                    state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                    reply!((false, "no such holding"))
++                  }
++                } else {
++                  state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                  if (spent.contains(payment)) {
++                    reply!((false, "that payment has already been deposited"))
++                  } else { reply!((false, "no such payment")) }
++                }
++              }
+             }
+           }
+         } else { reply!((false, "unknown brand")) }
+       } |
+       contract backend(@"isLive", @b, @payment, reply) = {
+         if (b == brand) {
+-          for (@(s, ps, qs, spent) <- state) {
+-            state!((s, ps, qs, spent)) |
+-            reply!((true, qs.contains(payment)))
++          new r in {
++            route!(payment, *r) |
++            for (@idx <- r) {
++              for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                reply!((true, qs.contains(payment)))
++              }
++            }
+           }
+         } else { reply!((true, false)) }
+       } |
+@@ -1055,21 +1095,26 @@
+       } |
+       contract burnPayment(@b, @a, @payment, @expected, reply) = {
+         if (b == brand && a == auth) {
+-          for (@(s, ps, qs, spent) <- state) {
+-            if (qs.contains(payment)) {
+-              if (expected == Nil || expected == qs.get(payment)) {
+-                state!((s - qs.get(payment), ps, qs.delete(payment),
+-                        spent.set(payment, true))) |
+-                reply!((true, qs.get(payment)))
+-              } else {
+-                state!((s, ps, qs, spent)) |
+-                reply!((false, "the payment does not hold the expected amount"))
+-              }
+-            } else {
+-              state!((s, ps, qs, spent)) |
+-              if (spent.contains(payment)) {
+-                reply!((false, "that payment has already been consumed"))
+-              } else { reply!((false, "no such payment")) }
++          new r in {
++            route!(payment, *r) |
++            for (@idx <- r) {
++              for (@(s, ps) <- state & @(qs, spent) <- @(*buckets, idx)) {
++                if (qs.contains(payment)) {
++                  if (expected == Nil || expected == qs.get(payment)) {
++                    state!((s - qs.get(payment), ps)) |
++                    @(*buckets, idx)!((qs.delete(payment), spent.set(payment, true))) |
++                    reply!((true, qs.get(payment)))
++                  } else {
++                    state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                    reply!((false, "the payment does not hold the expected amount"))
++                  }
++                } else {
++                  state!((s, ps)) | @(*buckets, idx)!((qs, spent)) |
++                  if (spent.contains(payment)) {
++                    reply!((false, "that payment has already been consumed"))
++                  } else { reply!((false, "no such payment")) }
++                }
++              }
+             }
+           }
+         } else { reply!((false, "unknown brand or authority")) }

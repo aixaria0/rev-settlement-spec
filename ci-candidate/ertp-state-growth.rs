@@ -17,7 +17,8 @@ use rchain_rholang::runtime::{RhoRuntime, ReplayRhoRuntime};
 
 
 const NATIVE: &str = include_str!("ertp_758_baseline.rho");
-const CANDIDATE: &str = include_str!("../../casper/src/genesis/resources/ERTP.rho");
+const CANDIDATE: &str = include_str!("ertp_758_pre_buckets.rho");
+const BUCKETED: &str = include_str!("../../casper/src/genesis/resources/ERTP.rho");
 async fn measured_runtime(manager: &InMemoryStoreManager) -> (RhoRuntime, ReplayRhoRuntime) {
     let history = create_history_repository::<SortedProc, BindPattern,
         ListParWithRandom, TaggedContinuation>(manager, "rspace").await.unwrap();
@@ -195,6 +196,8 @@ fn characterize_nat_issuer_state_growth() {
             .block_on(async {
                 growth_campaign("native", NATIVE, false).await;
                 growth_campaign("optimized", CANDIDATE, false).await;
+                growth_campaign("bucketed", BUCKETED, false).await;
+                growth_campaign("bucketed", BUCKETED, true).await;
                 growth_campaign("optimized", CANDIDATE, true).await;
                 growth_campaign("native", NATIVE, true).await;
             });

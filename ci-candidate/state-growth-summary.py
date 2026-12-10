@@ -34,7 +34,7 @@ for line in Path(sys.argv[1]).read_text().splitlines():
         assert active==tuple(p[1:3])
         active=None;point=None
 assert active is None
-assert set(campaigns)=={(b,m) for b in ("native","optimized") for m in ("live","spent")}
+assert set(campaigns)=={(b,m) for b in ("native","optimized","bucketed") for m in ("live","spent")}
 rows=[]; raw=[]
 for (backend,mode),c in sorted(campaigns.items()):
     assert set(c["ops"])==set(range(1,1001))
