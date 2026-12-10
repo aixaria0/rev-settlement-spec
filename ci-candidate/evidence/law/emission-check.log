@@ -1,0 +1,1961 @@
+⚠ [496/4889] Replayed Rchain.Cmp
+warning: ././././Rchain/Cmp.lean:184:5: unused variable `h_eq_h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [498/4889] Replayed Rchain.Sort
+warning: ././././Rchain/Sort.lean:140:4: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:146:8: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:140:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:146:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:276:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:340:2: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:340:12: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:958:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:965:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:1147:6: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:1147:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:2536:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2746:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2745:6: unused variable `g`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [499/4889] Replayed Rchain.Ty
+warning: ././././Rchain/Ty.lean:285:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Ty.lean:757:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [500/4889] Replayed Rchain.Surface
+warning: ././././Rchain/Surface.lean:1073:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1094:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1101:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1231:21: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:35: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:40: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:28: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:33: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:31: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:37: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:38: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:43: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:32: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:37: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:19: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:15: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:18: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:21: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:6: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:11: unused variable `ns`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:20: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:23: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:26: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1522:22: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:10: unused variable `body`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:19: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:33: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:39: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:42: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:45: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:45: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:48: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [503/4889] Replayed Rchain.Subst
+warning: ././././Rchain/Subst.lean:747:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Subst.lean:736:38: unused variable `σ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:736:54: unused variable `d`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:828:5: unused variable `hσ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [506/4889] Replayed Rchain.Match
+warning: ././././Rchain/Match.lean:1586:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1586:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:21: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1924:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1946:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1969:17: unused variable `hk1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1974:17: unused variable `hk2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [532/4889] Replayed Rchain.Amount
+info: ././././Rchain/Amount.lean:224:0: 'Rchain.Amount.law129' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:225:0: 'Rchain.Amount.law129_falsifier' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:226:0: 'Rchain.Amount.foreign_brand_negative_control' does not depend on any axioms
+info: ././././Rchain/Amount.lean:228:0: 'Rchain.Amount.ge_refl' does not depend on any axioms
+info: ././././Rchain/Amount.lean:229:0: 'Rchain.Amount.ge_trans' does not depend on any axioms
+info: ././././Rchain/Amount.lean:230:0: 'Rchain.Amount.zero_le' does not depend on any axioms
+info: ././././Rchain/Amount.lean:231:0: 'Rchain.Amount.natAlgebra' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:232:0: 'Rchain.Amount.brandedAlgebra' does not depend on any axioms
+info: ././././Rchain/Amount.lean:233:0: 'Rchain.Amount.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:234:0: 'Rchain.Amount.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:235:0: 'Rchain.Amount.ge_antisymm' does not depend on any axioms
+info: ././././Rchain/Amount.lean:236:0: 'Rchain.Amount.difference_unique' does not depend on any axioms
+info: ././././Rchain/Amount.lean:237:0: 'Rchain.Amount.nat_order' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:238:0: 'Rchain.Amount.foreign_brand_refusal' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:239:0: 'Rchain.Amount.checked_add_exact' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:240:0: 'Rchain.Amount.checked_add_overflow' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:241:0: 'Rchain.Amount.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:242:0: 'Rchain.Amount.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [543/4889] Replayed Rchain.Concurrent
+warning: ././././Rchain/Concurrent.lean:69:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:69:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:87:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:87:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:263:41: unused variable `hq_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:62: unused variable `hq_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:82: unused variable `hq_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:11: unused variable `hp_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:32: unused variable `hp_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:53: unused variable `hp_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:295:15: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././Rchain/Concurrent.lean:289:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [544/4889] Replayed Rchain.Progress
+warning: ././././Rchain/Progress.lean:181:9: unused variable `hprev`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [546/4889] Replayed Rchain.Tree
+warning: ././././Rchain/Tree.lean:105:49: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:109:44: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:133:12: unused variable `hpl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:134:13: unused variable `hpr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:140:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:163:51: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:186:46: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [560/4889] Replayed Rchain.RSpace.Merge
+warning: ././././Rchain/RSpace/Merge.lean:96:16: 'funext c' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: 'simp [x, y]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:16: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [581/4889] Replayed Rchain.Sync.Join
+warning: ././././Rchain/Sync/Join.lean:347:0: automatically included section variable(s) unused in theorem 'Rchain.Sync.Join.doneCount_le_card':
+  [DecidableEq Key]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Key] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././Rchain/Sync/Join.lean:481:11: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2375/4889] Replayed Rchain.Sync.Availability
+warning: ././././Rchain/Sync/Availability.lean:66:10: The namespace 'Availability' is duplicated in the declaration 'Rchain.Sync.Availability.Availability'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2382/4889] Replayed Rchain.Sync.Service
+warning: ././././Rchain/Sync/Service.lean:44:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2383/4889] Replayed Rchain.Sync.Settlement
+warning: ././././Rchain/Sync/Settlement.lean:38:10: The namespace 'Settlement' is duplicated in the declaration 'Rchain.Sync.Settlement.Settlement'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././Rchain/Sync/Settlement.lean:66:45: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2384/4889] Replayed Rchain.Sync.Claim
+warning: ././././Rchain/Sync/Claim.lean:31:10: The namespace 'Claim' is duplicated in the declaration 'Rchain.Sync.Claim.Claim'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2393/4889] Replayed Rchain.Casper.Liveness
+warning: ././././Rchain/Casper/Liveness.lean:513:5: unused variable `supp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:25: unused variable `partition`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:35: unused variable `quorum`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2404/4889] Replayed Rchain.Durability
+warning: ././././Rchain/Durability.lean:276:47: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2407/4889] Replayed Rchain.Attempts
+warning: ././././Rchain/Attempts.lean:74:5: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2408/4889] Replayed Rchain.Stop
+warning: ././././Rchain/Stop.lean:60:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2419/4889] Replayed Rchain.OwnSeq
+warning: ././././Rchain/OwnSeq.lean:87:12: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2437/4889] Replayed Rchain.RecoveryPreservation
+warning: ././././Rchain/RecoveryPreservation.lean:90:2: try 'simp at this' instead of 'simpa using this'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2450/4889] Replayed Rchain.LawsMain
+info: ././././Rchain/LawsMain.lean:523:0: rchain-laws: the register is consistent — 129 laws, 189 entries, 10 axioms in the tree, all cited; of the 2051 declarations the rows name, 0 rest on the compiler (`native_decide`) and 1067 on Lean's logic
+emitted  /tmp/rholo-758/spec/laws.tsv (189 rows, plus a header)
+⚠ [496/4889] Replayed Rchain.Cmp
+warning: ././././Rchain/Cmp.lean:184:5: unused variable `h_eq_h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [498/4889] Replayed Rchain.Sort
+warning: ././././Rchain/Sort.lean:140:4: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:146:8: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:140:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:146:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:276:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:340:2: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:340:12: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:958:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:965:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:1147:6: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:1147:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:2536:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2746:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2745:6: unused variable `g`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [499/4889] Replayed Rchain.Ty
+warning: ././././Rchain/Ty.lean:285:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Ty.lean:757:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [500/4889] Replayed Rchain.Surface
+warning: ././././Rchain/Surface.lean:1073:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1094:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1101:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1231:21: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:35: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:40: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:28: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:33: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:31: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:37: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:38: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:43: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:32: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:37: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:19: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:15: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:18: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:21: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:6: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:11: unused variable `ns`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:20: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:23: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:26: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1522:22: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:10: unused variable `body`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:19: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:33: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:39: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:42: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:45: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:45: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:48: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [503/4889] Replayed Rchain.Subst
+warning: ././././Rchain/Subst.lean:747:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Subst.lean:736:38: unused variable `σ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:736:54: unused variable `d`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:828:5: unused variable `hσ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [506/4889] Replayed Rchain.Match
+warning: ././././Rchain/Match.lean:1586:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1586:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:21: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1924:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1946:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1969:17: unused variable `hk1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1974:17: unused variable `hk2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [532/4889] Replayed Rchain.Amount
+info: ././././Rchain/Amount.lean:224:0: 'Rchain.Amount.law129' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:225:0: 'Rchain.Amount.law129_falsifier' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:226:0: 'Rchain.Amount.foreign_brand_negative_control' does not depend on any axioms
+info: ././././Rchain/Amount.lean:228:0: 'Rchain.Amount.ge_refl' does not depend on any axioms
+info: ././././Rchain/Amount.lean:229:0: 'Rchain.Amount.ge_trans' does not depend on any axioms
+info: ././././Rchain/Amount.lean:230:0: 'Rchain.Amount.zero_le' does not depend on any axioms
+info: ././././Rchain/Amount.lean:231:0: 'Rchain.Amount.natAlgebra' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:232:0: 'Rchain.Amount.brandedAlgebra' does not depend on any axioms
+info: ././././Rchain/Amount.lean:233:0: 'Rchain.Amount.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:234:0: 'Rchain.Amount.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:235:0: 'Rchain.Amount.ge_antisymm' does not depend on any axioms
+info: ././././Rchain/Amount.lean:236:0: 'Rchain.Amount.difference_unique' does not depend on any axioms
+info: ././././Rchain/Amount.lean:237:0: 'Rchain.Amount.nat_order' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:238:0: 'Rchain.Amount.foreign_brand_refusal' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:239:0: 'Rchain.Amount.checked_add_exact' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:240:0: 'Rchain.Amount.checked_add_overflow' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:241:0: 'Rchain.Amount.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:242:0: 'Rchain.Amount.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [543/4889] Replayed Rchain.Concurrent
+warning: ././././Rchain/Concurrent.lean:69:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:69:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:87:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:87:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:263:41: unused variable `hq_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:62: unused variable `hq_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:82: unused variable `hq_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:11: unused variable `hp_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:32: unused variable `hp_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:53: unused variable `hp_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:295:15: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././Rchain/Concurrent.lean:289:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [544/4889] Replayed Rchain.Progress
+warning: ././././Rchain/Progress.lean:181:9: unused variable `hprev`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [546/4889] Replayed Rchain.Tree
+warning: ././././Rchain/Tree.lean:105:49: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:109:44: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:133:12: unused variable `hpl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:134:13: unused variable `hpr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:140:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:163:51: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:186:46: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [560/4889] Replayed Rchain.RSpace.Merge
+warning: ././././Rchain/RSpace/Merge.lean:96:16: 'funext c' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: 'simp [x, y]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:16: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [581/4889] Replayed Rchain.Sync.Join
+warning: ././././Rchain/Sync/Join.lean:347:0: automatically included section variable(s) unused in theorem 'Rchain.Sync.Join.doneCount_le_card':
+  [DecidableEq Key]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Key] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././Rchain/Sync/Join.lean:481:11: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2375/4889] Replayed Rchain.Sync.Availability
+warning: ././././Rchain/Sync/Availability.lean:66:10: The namespace 'Availability' is duplicated in the declaration 'Rchain.Sync.Availability.Availability'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2382/4889] Replayed Rchain.Sync.Service
+warning: ././././Rchain/Sync/Service.lean:44:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2383/4889] Replayed Rchain.Sync.Settlement
+warning: ././././Rchain/Sync/Settlement.lean:38:10: The namespace 'Settlement' is duplicated in the declaration 'Rchain.Sync.Settlement.Settlement'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././Rchain/Sync/Settlement.lean:66:45: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2384/4889] Replayed Rchain.Sync.Claim
+warning: ././././Rchain/Sync/Claim.lean:31:10: The namespace 'Claim' is duplicated in the declaration 'Rchain.Sync.Claim.Claim'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2393/4889] Replayed Rchain.Casper.Liveness
+warning: ././././Rchain/Casper/Liveness.lean:513:5: unused variable `supp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:25: unused variable `partition`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:35: unused variable `quorum`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2404/4889] Replayed Rchain.Durability
+warning: ././././Rchain/Durability.lean:276:47: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2407/4889] Replayed Rchain.Attempts
+warning: ././././Rchain/Attempts.lean:74:5: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2408/4889] Replayed Rchain.Stop
+warning: ././././Rchain/Stop.lean:60:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2419/4889] Replayed Rchain.OwnSeq
+warning: ././././Rchain/OwnSeq.lean:87:12: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2437/4889] Replayed Rchain.RecoveryPreservation
+warning: ././././Rchain/RecoveryPreservation.lean:90:2: try 'simp at this' instead of 'simpa using this'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2450/4889] Replayed Rchain.LawsMain
+info: ././././Rchain/LawsMain.lean:523:0: rchain-laws: the register is consistent — 129 laws, 189 entries, 10 axioms in the tree, all cited; of the 2051 declarations the rows name, 0 rest on the compiler (`native_decide`) and 1067 on Lean's logic
+emitted  /tmp/rholo-758/spec/LAWS.md (280 lines)
+⚠ [496/4889] Replayed Rchain.Cmp
+warning: ././././Rchain/Cmp.lean:184:5: unused variable `h_eq_h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [498/4889] Replayed Rchain.Sort
+warning: ././././Rchain/Sort.lean:140:4: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:146:8: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:140:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:146:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:276:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:340:2: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:340:12: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:958:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:965:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:1147:6: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:1147:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:2536:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2746:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2745:6: unused variable `g`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [499/4889] Replayed Rchain.Ty
+warning: ././././Rchain/Ty.lean:285:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Ty.lean:757:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [500/4889] Replayed Rchain.Surface
+warning: ././././Rchain/Surface.lean:1073:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1094:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1101:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1231:21: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:35: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:40: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:28: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:33: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:31: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:37: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:38: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:43: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:32: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:37: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:19: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:15: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:18: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:21: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:6: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:11: unused variable `ns`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:20: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:23: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:26: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1522:22: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:10: unused variable `body`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:19: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:33: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:39: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:42: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:45: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:45: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:48: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [503/4889] Replayed Rchain.Subst
+warning: ././././Rchain/Subst.lean:747:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Subst.lean:736:38: unused variable `σ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:736:54: unused variable `d`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:828:5: unused variable `hσ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [506/4889] Replayed Rchain.Match
+warning: ././././Rchain/Match.lean:1586:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1586:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:21: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1924:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1946:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1969:17: unused variable `hk1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1974:17: unused variable `hk2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [532/4889] Replayed Rchain.Amount
+info: ././././Rchain/Amount.lean:224:0: 'Rchain.Amount.law129' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:225:0: 'Rchain.Amount.law129_falsifier' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:226:0: 'Rchain.Amount.foreign_brand_negative_control' does not depend on any axioms
+info: ././././Rchain/Amount.lean:228:0: 'Rchain.Amount.ge_refl' does not depend on any axioms
+info: ././././Rchain/Amount.lean:229:0: 'Rchain.Amount.ge_trans' does not depend on any axioms
+info: ././././Rchain/Amount.lean:230:0: 'Rchain.Amount.zero_le' does not depend on any axioms
+info: ././././Rchain/Amount.lean:231:0: 'Rchain.Amount.natAlgebra' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:232:0: 'Rchain.Amount.brandedAlgebra' does not depend on any axioms
+info: ././././Rchain/Amount.lean:233:0: 'Rchain.Amount.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:234:0: 'Rchain.Amount.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:235:0: 'Rchain.Amount.ge_antisymm' does not depend on any axioms
+info: ././././Rchain/Amount.lean:236:0: 'Rchain.Amount.difference_unique' does not depend on any axioms
+info: ././././Rchain/Amount.lean:237:0: 'Rchain.Amount.nat_order' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:238:0: 'Rchain.Amount.foreign_brand_refusal' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:239:0: 'Rchain.Amount.checked_add_exact' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:240:0: 'Rchain.Amount.checked_add_overflow' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:241:0: 'Rchain.Amount.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:242:0: 'Rchain.Amount.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [543/4889] Replayed Rchain.Concurrent
+warning: ././././Rchain/Concurrent.lean:69:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:69:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:87:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:87:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:263:41: unused variable `hq_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:62: unused variable `hq_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:82: unused variable `hq_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:11: unused variable `hp_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:32: unused variable `hp_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:53: unused variable `hp_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:295:15: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././Rchain/Concurrent.lean:289:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [544/4889] Replayed Rchain.Progress
+warning: ././././Rchain/Progress.lean:181:9: unused variable `hprev`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [546/4889] Replayed Rchain.Tree
+warning: ././././Rchain/Tree.lean:105:49: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:109:44: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:133:12: unused variable `hpl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:134:13: unused variable `hpr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:140:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:163:51: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:186:46: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [560/4889] Replayed Rchain.RSpace.Merge
+warning: ././././Rchain/RSpace/Merge.lean:96:16: 'funext c' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: 'simp [x, y]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:16: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [581/4889] Replayed Rchain.Sync.Join
+warning: ././././Rchain/Sync/Join.lean:347:0: automatically included section variable(s) unused in theorem 'Rchain.Sync.Join.doneCount_le_card':
+  [DecidableEq Key]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Key] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././Rchain/Sync/Join.lean:481:11: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2375/4889] Replayed Rchain.Sync.Availability
+warning: ././././Rchain/Sync/Availability.lean:66:10: The namespace 'Availability' is duplicated in the declaration 'Rchain.Sync.Availability.Availability'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2382/4889] Replayed Rchain.Sync.Service
+warning: ././././Rchain/Sync/Service.lean:44:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2383/4889] Replayed Rchain.Sync.Settlement
+warning: ././././Rchain/Sync/Settlement.lean:38:10: The namespace 'Settlement' is duplicated in the declaration 'Rchain.Sync.Settlement.Settlement'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././Rchain/Sync/Settlement.lean:66:45: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2384/4889] Replayed Rchain.Sync.Claim
+warning: ././././Rchain/Sync/Claim.lean:31:10: The namespace 'Claim' is duplicated in the declaration 'Rchain.Sync.Claim.Claim'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2393/4889] Replayed Rchain.Casper.Liveness
+warning: ././././Rchain/Casper/Liveness.lean:513:5: unused variable `supp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:25: unused variable `partition`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:35: unused variable `quorum`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2404/4889] Replayed Rchain.Durability
+warning: ././././Rchain/Durability.lean:276:47: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2407/4889] Replayed Rchain.Attempts
+warning: ././././Rchain/Attempts.lean:74:5: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2408/4889] Replayed Rchain.Stop
+warning: ././././Rchain/Stop.lean:60:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2419/4889] Replayed Rchain.OwnSeq
+warning: ././././Rchain/OwnSeq.lean:87:12: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2437/4889] Replayed Rchain.RecoveryPreservation
+warning: ././././Rchain/RecoveryPreservation.lean:90:2: try 'simp at this' instead of 'simpa using this'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2450/4889] Replayed Rchain.LawsMain
+info: ././././Rchain/LawsMain.lean:523:0: rchain-laws: the register is consistent — 129 laws, 189 entries, 10 axioms in the tree, all cited; of the 2051 declarations the rows name, 0 rest on the compiler (`native_decide`) and 1067 on Lean's logic
+emitted  /tmp/rholo-758/spec/progress-vocabulary.tsv (31 rows, plus a header)
+⚠ [496/4889] Replayed Rchain.Cmp
+warning: ././././Rchain/Cmp.lean:184:5: unused variable `h_eq_h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [498/4889] Replayed Rchain.Sort
+warning: ././././Rchain/Sort.lean:140:4: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:146:8: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:140:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:146:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:276:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:340:2: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:340:12: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:958:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:965:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:1147:6: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:1147:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:2536:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2746:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2745:6: unused variable `g`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [499/4889] Replayed Rchain.Ty
+warning: ././././Rchain/Ty.lean:285:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Ty.lean:757:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [500/4889] Replayed Rchain.Surface
+warning: ././././Rchain/Surface.lean:1073:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1094:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1101:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1231:21: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:35: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:40: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:28: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:33: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:31: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:37: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:38: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:43: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:32: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:37: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:19: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:15: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:18: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:21: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:6: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:11: unused variable `ns`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:20: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:23: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:26: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1522:22: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:10: unused variable `body`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:19: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:33: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:39: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:42: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:45: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:45: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:48: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [503/4889] Replayed Rchain.Subst
+warning: ././././Rchain/Subst.lean:747:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Subst.lean:736:38: unused variable `σ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:736:54: unused variable `d`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:828:5: unused variable `hσ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [506/4889] Replayed Rchain.Match
+warning: ././././Rchain/Match.lean:1586:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1586:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:21: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1924:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1946:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1969:17: unused variable `hk1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1974:17: unused variable `hk2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [532/4889] Replayed Rchain.Amount
+info: ././././Rchain/Amount.lean:224:0: 'Rchain.Amount.law129' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:225:0: 'Rchain.Amount.law129_falsifier' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:226:0: 'Rchain.Amount.foreign_brand_negative_control' does not depend on any axioms
+info: ././././Rchain/Amount.lean:228:0: 'Rchain.Amount.ge_refl' does not depend on any axioms
+info: ././././Rchain/Amount.lean:229:0: 'Rchain.Amount.ge_trans' does not depend on any axioms
+info: ././././Rchain/Amount.lean:230:0: 'Rchain.Amount.zero_le' does not depend on any axioms
+info: ././././Rchain/Amount.lean:231:0: 'Rchain.Amount.natAlgebra' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:232:0: 'Rchain.Amount.brandedAlgebra' does not depend on any axioms
+info: ././././Rchain/Amount.lean:233:0: 'Rchain.Amount.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:234:0: 'Rchain.Amount.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:235:0: 'Rchain.Amount.ge_antisymm' does not depend on any axioms
+info: ././././Rchain/Amount.lean:236:0: 'Rchain.Amount.difference_unique' does not depend on any axioms
+info: ././././Rchain/Amount.lean:237:0: 'Rchain.Amount.nat_order' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:238:0: 'Rchain.Amount.foreign_brand_refusal' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:239:0: 'Rchain.Amount.checked_add_exact' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:240:0: 'Rchain.Amount.checked_add_overflow' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:241:0: 'Rchain.Amount.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:242:0: 'Rchain.Amount.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [543/4889] Replayed Rchain.Concurrent
+warning: ././././Rchain/Concurrent.lean:69:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:69:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:87:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:87:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:263:41: unused variable `hq_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:62: unused variable `hq_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:82: unused variable `hq_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:11: unused variable `hp_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:32: unused variable `hp_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:53: unused variable `hp_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:295:15: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././Rchain/Concurrent.lean:289:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [544/4889] Replayed Rchain.Progress
+warning: ././././Rchain/Progress.lean:181:9: unused variable `hprev`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [546/4889] Replayed Rchain.Tree
+warning: ././././Rchain/Tree.lean:105:49: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:109:44: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:133:12: unused variable `hpl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:134:13: unused variable `hpr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:140:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:163:51: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:186:46: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [560/4889] Replayed Rchain.RSpace.Merge
+warning: ././././Rchain/RSpace/Merge.lean:96:16: 'funext c' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: 'simp [x, y]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:16: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [581/4889] Replayed Rchain.Sync.Join
+warning: ././././Rchain/Sync/Join.lean:347:0: automatically included section variable(s) unused in theorem 'Rchain.Sync.Join.doneCount_le_card':
+  [DecidableEq Key]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Key] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././Rchain/Sync/Join.lean:481:11: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2375/4889] Replayed Rchain.Sync.Availability
+warning: ././././Rchain/Sync/Availability.lean:66:10: The namespace 'Availability' is duplicated in the declaration 'Rchain.Sync.Availability.Availability'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2382/4889] Replayed Rchain.Sync.Service
+warning: ././././Rchain/Sync/Service.lean:44:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2383/4889] Replayed Rchain.Sync.Settlement
+warning: ././././Rchain/Sync/Settlement.lean:38:10: The namespace 'Settlement' is duplicated in the declaration 'Rchain.Sync.Settlement.Settlement'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././Rchain/Sync/Settlement.lean:66:45: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2384/4889] Replayed Rchain.Sync.Claim
+warning: ././././Rchain/Sync/Claim.lean:31:10: The namespace 'Claim' is duplicated in the declaration 'Rchain.Sync.Claim.Claim'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2393/4889] Replayed Rchain.Casper.Liveness
+warning: ././././Rchain/Casper/Liveness.lean:513:5: unused variable `supp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:25: unused variable `partition`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:35: unused variable `quorum`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2404/4889] Replayed Rchain.Durability
+warning: ././././Rchain/Durability.lean:276:47: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2407/4889] Replayed Rchain.Attempts
+warning: ././././Rchain/Attempts.lean:74:5: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2408/4889] Replayed Rchain.Stop
+warning: ././././Rchain/Stop.lean:60:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2419/4889] Replayed Rchain.OwnSeq
+warning: ././././Rchain/OwnSeq.lean:87:12: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2437/4889] Replayed Rchain.RecoveryPreservation
+warning: ././././Rchain/RecoveryPreservation.lean:90:2: try 'simp at this' instead of 'simpa using this'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2450/4889] Replayed Rchain.LawsMain
+info: ././././Rchain/LawsMain.lean:523:0: rchain-laws: the register is consistent — 129 laws, 189 entries, 10 axioms in the tree, all cited; of the 2051 declarations the rows name, 0 rest on the compiler (`native_decide`) and 1067 on Lean's logic
+emitted  /tmp/rholo-758/spec/progress-crosswalk.tsv (189 rows, plus a header)
+⚠ [496/4889] Replayed Rchain.Cmp
+warning: ././././Rchain/Cmp.lean:184:5: unused variable `h_eq_h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [498/4889] Replayed Rchain.Sort
+warning: ././././Rchain/Sort.lean:140:4: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:146:8: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:140:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:146:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:276:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:340:2: 'all_goals exact cmp_eq_eq_iff' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:340:12: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:958:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:965:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Sort.lean:1147:6: 'exact (linearOrderComparator Nat).swap' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/Sort.lean:1147:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/Sort.lean:2536:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2746:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Sort.lean:2745:6: unused variable `g`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [499/4889] Replayed Rchain.Ty
+warning: ././././Rchain/Ty.lean:285:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Ty.lean:757:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [500/4889] Replayed Rchain.Surface
+warning: ././././Rchain/Surface.lean:1073:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1094:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1101:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1231:21: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:35: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1237:40: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:28: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1250:33: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:31: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1251:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:37: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1252:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:38: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1253:43: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:32: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1254:37: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1255:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:30: unused variable `hacc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1256:35: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1488:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1502:19: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:15: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:18: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1504:21: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:6: unused variable `n`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:11: unused variable `ns`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:20: unused variable `r`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:23: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1506:26: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1522:22: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1583:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1598:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:10: unused variable `body`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:16: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:19: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1615:23: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:33: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1646:36: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:10: unused variable `Γ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1651:13: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:39: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:42: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1676:45: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:42: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:45: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Surface.lean:1677:48: unused variable `hbs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [503/4889] Replayed Rchain.Subst
+warning: ././././Rchain/Subst.lean:747:2: unused `termination_by`, function is not recursive
+warning: ././././Rchain/Subst.lean:736:38: unused variable `σ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:736:54: unused variable `d`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Subst.lean:828:5: unused variable `hσ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [506/4889] Replayed Rchain.Match
+warning: ././././Rchain/Match.lean:1586:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1586:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1587:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1588:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1589:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1590:21: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1591:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1592:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1593:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:10: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1594:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1595:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1596:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1597:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1598:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1599:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1600:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1601:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1602:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1603:18: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1604:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1605:17: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:9: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1606:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1607:20: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1608:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1609:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:11: unused variable `x`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1610:19: unused variable `x'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1924:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1946:15: unused variable `hpp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1969:17: unused variable `hk1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Match.lean:1974:17: unused variable `hk2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [532/4889] Replayed Rchain.Amount
+info: ././././Rchain/Amount.lean:224:0: 'Rchain.Amount.law129' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:225:0: 'Rchain.Amount.law129_falsifier' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:226:0: 'Rchain.Amount.foreign_brand_negative_control' does not depend on any axioms
+info: ././././Rchain/Amount.lean:228:0: 'Rchain.Amount.ge_refl' does not depend on any axioms
+info: ././././Rchain/Amount.lean:229:0: 'Rchain.Amount.ge_trans' does not depend on any axioms
+info: ././././Rchain/Amount.lean:230:0: 'Rchain.Amount.zero_le' does not depend on any axioms
+info: ././././Rchain/Amount.lean:231:0: 'Rchain.Amount.natAlgebra' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:232:0: 'Rchain.Amount.brandedAlgebra' does not depend on any axioms
+info: ././././Rchain/Amount.lean:233:0: 'Rchain.Amount.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:234:0: 'Rchain.Amount.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:235:0: 'Rchain.Amount.ge_antisymm' does not depend on any axioms
+info: ././././Rchain/Amount.lean:236:0: 'Rchain.Amount.difference_unique' does not depend on any axioms
+info: ././././Rchain/Amount.lean:237:0: 'Rchain.Amount.nat_order' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:238:0: 'Rchain.Amount.foreign_brand_refusal' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:239:0: 'Rchain.Amount.checked_add_exact' depends on axioms: [propext, Quot.sound]
+info: ././././Rchain/Amount.lean:240:0: 'Rchain.Amount.checked_add_overflow' depends on axioms: [propext]
+info: ././././Rchain/Amount.lean:241:0: 'Rchain.Amount.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Rchain/Amount.lean:242:0: 'Rchain.Amount.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [543/4889] Replayed Rchain.Concurrent
+warning: ././././Rchain/Concurrent.lean:69:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:69:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:87:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:87:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:94:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:103:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././Rchain/Concurrent.lean:263:41: unused variable `hq_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:62: unused variable `hq_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:263:82: unused variable `hq_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:11: unused variable `hp_redex`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:32: unused variable `hp_send`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:274:53: unused variable `hp_recv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:295:15: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././Rchain/Concurrent.lean:289:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Concurrent.lean:290:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [544/4889] Replayed Rchain.Progress
+warning: ././././Rchain/Progress.lean:181:9: unused variable `hprev`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [546/4889] Replayed Rchain.Tree
+warning: ././././Rchain/Tree.lean:105:49: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:109:44: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:133:12: unused variable `hpl`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:134:13: unused variable `hpr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:140:9: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:10: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:141:13: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:8: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:145:11: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:163:51: unused variable `hp2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Tree.lean:186:46: unused variable `hp1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [560/4889] Replayed Rchain.RSpace.Merge
+warning: ././././Rchain/RSpace/Merge.lean:96:16: 'funext c' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: 'simp [x, y]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:16: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././Rchain/RSpace/Merge.lean:96:29: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [581/4889] Replayed Rchain.Sync.Join
+warning: ././././Rchain/Sync/Join.lean:347:0: automatically included section variable(s) unused in theorem 'Rchain.Sync.Join.doneCount_le_card':
+  [DecidableEq Key]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Key] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././Rchain/Sync/Join.lean:481:11: unused variable `hab`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2375/4889] Replayed Rchain.Sync.Availability
+warning: ././././Rchain/Sync/Availability.lean:66:10: The namespace 'Availability' is duplicated in the declaration 'Rchain.Sync.Availability.Availability'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2382/4889] Replayed Rchain.Sync.Service
+warning: ././././Rchain/Sync/Service.lean:44:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2383/4889] Replayed Rchain.Sync.Settlement
+warning: ././././Rchain/Sync/Settlement.lean:38:10: The namespace 'Settlement' is duplicated in the declaration 'Rchain.Sync.Settlement.Settlement'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+warning: ././././Rchain/Sync/Settlement.lean:66:45: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2384/4889] Replayed Rchain.Sync.Claim
+warning: ././././Rchain/Sync/Claim.lean:31:10: The namespace 'Claim' is duplicated in the declaration 'Rchain.Sync.Claim.Claim'
+note: this linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [2393/4889] Replayed Rchain.Casper.Liveness
+warning: ././././Rchain/Casper/Liveness.lean:513:5: unused variable `supp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:25: unused variable `partition`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././Rchain/Casper/Liveness.lean:513:35: unused variable `quorum`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2404/4889] Replayed Rchain.Durability
+warning: ././././Rchain/Durability.lean:276:47: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2407/4889] Replayed Rchain.Attempts
+warning: ././././Rchain/Attempts.lean:74:5: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2408/4889] Replayed Rchain.Stop
+warning: ././././Rchain/Stop.lean:60:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2419/4889] Replayed Rchain.OwnSeq
+warning: ././././Rchain/OwnSeq.lean:87:12: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2437/4889] Replayed Rchain.RecoveryPreservation
+warning: ././././Rchain/RecoveryPreservation.lean:90:2: try 'simp at this' instead of 'simpa using this'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+ℹ [2450/4889] Replayed Rchain.LawsMain
+info: ././././Rchain/LawsMain.lean:523:0: rchain-laws: the register is consistent — 129 laws, 189 entries, 10 axioms in the tree, all cited; of the 2051 declarations the rows name, 0 rest on the compiler (`native_decide`) and 1067 on Lean's logic
+emitted  /tmp/rholo-758/spec/PROGRESS-CROSSWALK.md (191 lines)
+ok    the committed law register matches the Lean

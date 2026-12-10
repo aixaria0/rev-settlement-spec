@@ -1,0 +1,31 @@
+'ERTP758.ge_refl' does not depend on any axioms
+'ERTP758.ge_trans' does not depend on any axioms
+'ERTP758.zero_le' does not depend on any axioms
+'ERTP758.natAlgebra' depends on axioms: [propext, Quot.sound]
+'ERTP758.brandedAlgebra' does not depend on any axioms
+'ERTP758.step_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERTP758.reachable_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERTP758.ge_antisymm' does not depend on any axioms
+'ERTP758.difference_unique' does not depend on any axioms
+'ERTP758.nat_order' depends on axioms: [propext, Quot.sound]
+'ERTP758.foreign_brand_refusal' depends on axioms: [propext]
+'ERTP758.checked_add_exact' depends on axioms: [propext, Quot.sound]
+'ERTP758.checked_add_overflow' depends on axioms: [propext]
+'ERTP758.reachable_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERTP758.disjoint_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevPayment.at_most_one_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevPayment.spent_absorbing' depends on axioms: [propext]
+'RevPayment.no_double_settlement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevPayment.paid_path_cannot_restore' depends on axioms: [propext]
+'RevSettlement.reachable_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevSettlement.reachable_margin' depends on axioms: [propext, Quot.sound]
+'RevSettlement.payout_first_negative' depends on axioms: [propext, Quot.sound]
+'RevBoundary.step_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevBoundary.reachable_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevBoundary.claims_le_genesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevBoundary.disjoint_rev_add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevBoundary.conditional_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketRefinement.project_step' depends on axioms: [propext, Quot.sound]
+'BucketRefinement.step_preserves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketRefinement.history_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketRefinement.history_holdings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
