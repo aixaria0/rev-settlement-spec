@@ -1,0 +1,54 @@
+name: ERTP 758 sibling merge qualification
+on:
+  push:
+    branches: ['ci/ertp-758-merge']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_BUILD_JOBS: 2
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare pinned bucketed candidate
+        run: |
+          set -euxo pipefail
+          mkdir -p merge-evidence
+          git init /tmp/rholo-758
+          git -C /tmp/rholo-758 fetch --depth=1 https://github.com/rhovision-org/rholo.git c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
+          git -C /tmp/rholo-758 checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/rholo-758 rev-parse HEAD)" = c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e
+          for p in ertp-758 rev-isolation native-narrowing issuer-optimization payment-buckets; do
+            git -C /tmp/rholo-758 apply --check "$GITHUB_WORKSPACE/ci-candidate/$p.patch"
+            git -C /tmp/rholo-758 apply "$GITHUB_WORKSPACE/ci-candidate/$p.patch"
+          done
+          git -C /tmp/rholo-758 diff --check
+          python3 ci-candidate/merge/build-fixture.py /tmp/rholo-758
+          sha256sum ci-candidate/*.patch /tmp/rholo-758/casper/tests/ertp_merge_758.rs /tmp/rholo-758/casper/src/genesis/resources/ERTP.rho | tee merge-evidence/inputs.txt
+      - name: Install reference build dependencies
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          sudo tools/ci-apt-install.sh protobuf-compiler libprotobuf-dev
+      - name: Qualify ERTP sibling merge on independent stores
+        working-directory: /tmp/rholo-758
+        run: |
+          set -o pipefail
+          cargo +1.95.0 test --locked -p rchain-casper --test ertp_merge_758 -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/merge-evidence/merge.log"
+          grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/merge-evidence/merge.log"
+          test "$(grep -c 'ERTP_MERGE reverse=' "$GITHUB_WORKSPACE/merge-evidence/merge.log")" -eq 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ertp-758-merge-evidence
+          path: merge-evidence/
+          if-no-files-found: warn
