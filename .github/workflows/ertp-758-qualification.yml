@@ -127,6 +127,20 @@ jobs:
           cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_benchmark -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
           python3 "$GITHUB_WORKSPACE/ci-candidate/benchmark-summary.py" "$GITHUB_WORKSPACE/evidence-ci/benchmark.log" "$GITHUB_WORKSPACE/evidence-ci"
+      - name: Characterize bounded issuer state growth
+        working-directory: /tmp/rholo-758
+        timeout-minutes: 20
+        run: |
+          set -euxo pipefail
+          saved_dispatch=$(mktemp)
+          cp rholang/src/system_processes.rs "$saved_dispatch"
+          trap 'cp "$saved_dispatch" rholang/src/system_processes.rs; rm -f "$saved_dispatch"' EXIT
+          git show HEAD:rholang/src/system_processes.rs > rholang/src/system_processes.rs
+          cp "$GITHUB_WORKSPACE/ci-candidate/ertp-state-growth.rs" rholang/tests/ertp_758_state_growth.rs
+          sha256sum rholang/tests/ertp_758_baseline.rho casper/src/genesis/resources/ERTP.rho rholang/src/system_processes.rs rholang/tests/ertp_758_state_growth.rs | tee "$GITHUB_WORKSPACE/evidence-ci/state-growth-inputs.txt"
+          cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_state_growth -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/state-growth.log"
+          grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/state-growth.log"
+          python3 "$GITHUB_WORKSPACE/ci-candidate/state-growth-summary.py" "$GITHUB_WORKSPACE/evidence-ci/state-growth.log" "$GITHUB_WORKSPACE/evidence-ci"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
