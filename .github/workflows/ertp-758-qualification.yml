@@ -100,6 +100,13 @@ jobs:
         working-directory: /tmp/rholo-758
         run: |
           set -euxo pipefail
+          # Same binary and upstream dispatch for both contracts: native makeKit
+          # is required by the baseline. Narrowed dispatch was qualified above.
+          saved_dispatch=$(mktemp)
+          cp rholang/src/system_processes.rs "$saved_dispatch"
+          trap 'cp "$saved_dispatch" rholang/src/system_processes.rs; rm -f "$saved_dispatch"' EXIT
+          git show HEAD:rholang/src/system_processes.rs > rholang/src/system_processes.rs
+          sha256sum rholang/src/system_processes.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-shared-dispatch.txt"
           git show HEAD:casper/src/genesis/resources/ERTP.rho > rholang/tests/ertp_758_baseline.rho
           cp "$GITHUB_WORKSPACE/ci-candidate/ertp-benchmark.rs" rholang/tests/ertp_758_benchmark.rs
           sha256sum rholang/tests/ertp_758_baseline.rho casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_benchmark.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-inputs.txt"

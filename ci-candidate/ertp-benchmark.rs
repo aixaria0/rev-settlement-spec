@@ -1,5 +1,5 @@
 //! #758 paired microbenchmark: exact baseline and narrowed Nat candidate.
- //! The only contract edit is fixture publication. Both execute the same public API.
+//! The only contract edit is fixture publication. Both execute the same public API.
 use std::sync::Arc;
 use std::time::Instant;
 use rchain_models::runtime::{BindPattern, ListParWithRandom, TaggedContinuation};
