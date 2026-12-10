@@ -1,0 +1,95 @@
+diff --git a/casper/src/genesis/resources/ERTP.rho b/casper/src/genesis/resources/ERTP.rho
+--- a/casper/src/genesis/resources/ERTP.rho
++++ b/casper/src/genesis/resources/ERTP.rho
+@@ -762,8 +762,7 @@
+     }
+   } |
+ 
+-  /// `makeIssuerKit(name, kind)`: the Agoric-shaped form. `kind` is `"nat"`, `"set"` or
+-  /// `"copyBag"`; any other spelling is a named refusal before a ledger write or a name is drawn.
++  /// Nat-only genesis decision candidate. Other kinds receive a named refusal.
+   contract ERTP(@"makeIssuerKit", @name, @kind, ret) = {
+     match name {
+       String => { internalMakeKit!(name, kind, *ret) }
+@@ -774,24 +773,15 @@
+   contract internalMakeKit(@name, @kind, ret) = {
+     match kind {
+       "nat" => { internalKit!(name, kind, *ret) }
+-      "set" => { internalKit!(name, kind, *ret) }
+-      "copyBag" => { internalKit!(name, kind, *ret) }
+-      _ => { ret!((false, "unsupported asset kind (supported: nat, set, copyBag)")) }
++      _ => { ret!((false, "unsupported asset kind (supported: nat)")) }
+     }
+   } |
+ 
+   contract internalKit(@name, @kind, ret) = {
+     new kitCh in {
+-      if (kind == "nat") {
+-        new brand, auth, ready in {
+-          internalNatBackend!(*brand, *auth, *ready) |
+-          for (@backend <- ready) { kitCh!((*brand, *auth, backend)) }
+-        }
+-      } else {
+-        new nativeCh in {
+-          Ledger!("makeKit", kind, *nativeCh) |
+-          for (@(brand, auth) <- nativeCh) { kitCh!((brand, auth, *Ledger)) }
+-        }
++      new brand, auth, ready in {
++        internalNatBackend!(*brand, *auth, *ready) |
++        for (@backend <- ready) { kitCh!((*brand, *auth, backend)) }
+       } |
+       for (@(brand, auth, backend) <- kitCh) {
+         new kitMint, kitIssuer, kitWithdraw in {
+diff --git a/rholang/src/system_processes.rs b/rholang/src/system_processes.rs
+--- a/rholang/src/system_processes.rs
++++ b/rholang/src/system_processes.rs
+@@ -3023,6 +3023,21 @@
+                     .ok_or_else(|| illegal_arg("ertp method must be a string"))?;
+                 let rest = RhoList::unapply(rest_par)
+                     .ok_or_else(|| illegal_arg("ertp arguments must be a list"))?;
++                // #758 decision spike: the four settlement methods and four
++                // REV-only object support methods are the provisional native surface.
++                // Reject retired methods before charging or touching ledger state.
++                match op {
++                    "revBrand" | "revFund" | "revRedeem" | "revWithdraw" => {}
++                    "makePurse" | "balance" | "deposit" | "isLive" => {
++                        let brand = rest.first().ok_or_else(|| {
++                            illegal_arg("ERTP REV support expects a brand")
++                        })?;
++                        if ertp_name(brand)? != rev_brand() {
++                            return Err(illegal_arg("native ERTP supports REV only"));
++                        }
++                    }
++                    _ => return Err(illegal_arg("unsupported native ERTP method")),
++                }
+                 // **Price the ledger leaf the arm will write or decode** (C301's contract-layer
+                 // review): the body runs outside phlo accounting, so without this every kit, purse,
+                 // mint, withdrawal, deposit and redemption is permanent free state. The price is one
+diff --git a/casper/tests/ertp.rs b/casper/tests/ertp.rs
+--- a/casper/tests/ertp.rs
++++ b/casper/tests/ertp.rs
+@@ -2396,3 +2396,24 @@
+         assert!(vault_error.contains("base history"), "{vault_error}");
+     });
+ }
++
++
++/// The narrowed genesis explicitly refuses the asset kinds deferred by #758.
++#[test]
++fn narrowed_genesis_refuses_deferred_asset_kinds() {
++    with_big_stack(async {
++        let rm = play(&[r#"
++new s, b, c in {
++  @ERTP!("makeIssuerKit", "Tickets", "set", *s) |
++  for (@x <- s) { @"narrow-set"!(x) } |
++  @ERTP!("makeIssuerKit", "Tickets", "copyBag", *b) |
++  for (@x <- b) { @"narrow-bag"!(x) } |
++  @ERTP!("makeIssuerKit", "Tickets", "copySet", *c) |
++  for (@x <- c) { @"narrow-copyset"!(x) }
++}
++"#]).await;
++        for tag in ["narrow-set", "narrow-bag", "narrow-copyset"] {
++            assert_eq!(refused(&rm, tag).await, "unsupported asset kind (supported: nat)");
++        }
++    });
++}
