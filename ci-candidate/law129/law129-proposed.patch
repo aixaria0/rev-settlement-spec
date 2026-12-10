@@ -1,0 +1,1056 @@
+diff --git a/spec/Rchain/Amount.lean b/spec/Rchain/Amount.lean
+--- a/spec/Rchain/Amount.lean
++++ b/spec/Rchain/Amount.lean
+@@ -1,688 +1,244 @@
+-import Mathlib.Data.Finset.Basic
+-import Mathlib.Data.Finsupp.Order
+-import Mathlib.Tactic
+-
+-/-!
+-# The ERTP amount algebra (Law 129)
+-
+-**Why this module exists.** `rho:rchain:ertp` has an `amountMath` object whose laws were prose in
+-Agoric's `amountProperties.test.js` and in `docs/src/developer/ertp.md`, and the Rust implementation
+-(`rholang/src/native_state.rs`, `casper/src/genesis/resources/ERTP.rho`) was the only thing checking
+-them, case by case. Issue #735 made the algebra a first-class surface: `nat`, `set` and `copyBag`
+-brands, `add`/`subtract`/`isGTE`/`min`/`max`, and canonical representations. This module states the
+-algebra once and proves it for all three kinds.
+-
+-**What is modelled.** A `Brand` carries its asset kind; an `Amount` is a `(brand, value)` pair; a
+-`Value` is a `Nat`, a `Finset Ground`, or a `Ground →₀ ℕ` multiset (the copy-bag's counts). The
+-operations are partial exactly where the algebra is: `add` is defined only for equal brands of the
+-same kind; a set's `add` is a **disjoint** union, so an overlapping pair is refused; `subtract` is
+-defined only when the subtrahend is `≤` the minuend; and `min`/`max` refuse two incomparable
+-amounts.
+-
+-**What is not modelled.** The aggregate mint-supply bound and the `BigInt` promotion refusal (the
+-model's `Nat` is unbounded; `checkedNatAdd` below models only the per-amount `i64` boundary); the
+-canonical `ParSet`/`ParMap` ordering and its wire encoding; the copy-bag label domain and its
+-size/depth bounds; gas; reducer dispatch; `copySet`; `displayInfo` (the brand has no display
+-metadata, deliberately); and the 32-byte `GPrivate` brand identity (the model's `Brand.id` is an
+-abstract `Nat`). The tie to the node is the `rustWitness` mapping in the law register, not a
+-conformance corpus: the Rust cases are in `casper/tests/ertp.rs` and
+-`rholang/src/native_state.rs`'s ERTP tests.
+-
+-The Agoric test this follows uses `copyBag` amounts to exercise `(x + y) - y = x`. A set's addition
+-is disjoint union: it is **not** idempotent (an overlapping add is refused), and where it is defined
+-`(x + y) - y = x` holds (`set_subtract_add_of_disjoint`). The copy-bag identity is
+-`copyBag_subtract_add`, and `copyBag_add_not_idempotent` records that a bag adds multiplicities
+-instead. The law says which identity holds for which kind rather than claiming one identity for
+-every kind.
+--/
+-
++import Lean
++
++/- Local decision spike for #758. Not a replacement for the law register.
++   Proposed in-place Law 129 amendment, pending recorded decision.
++   The algebra is total; the public machine interface is partial.
++   No runtime refinement, canonical encoding or capability theorem is claimed. -/
+ set_option autoImplicit false
+-
+ namespace Rchain
+ namespace Amount
+ 
+-/-- The three asset kinds this node implements. `copySet` is refused by name. -/
+-inductive AssetKind where
+-  | nat
+-  | set
+-  | copyBag
+-  deriving DecidableEq
+-
+-/-- A set element: a ground scalar. Names, URIs and nested collections are not amount values.
+-Byte arrays are modelled as lists of bytes (`ByteArray` itself has no usable `DecidableEq`/`Repr`
+-in Lean 4.12). -/
+-inductive Ground where
+-  | int (n : Int)
+-  | bool (b : Bool)
+-  | str (s : String)
+-  | bytes (b : List UInt8)
+-  deriving DecidableEq
+-
+-/-- A brand's identity and its algebra. The real node's identity is a `GPrivate`; the model uses
+-an abstract id, and the kind is part of the brand because a registration fixes it. -/
+-structure Brand where
+-  id : Nat
+-  kind : AssetKind
+-  deriving DecidableEq
+-
+-/-- An amount's value. A copy-bag is a finitely supported map from a label to a count. -/
+-inductive Value where
+-  | nat (n : Nat)
+-  | set (s : Finset Ground)
+-  | copyBag (m : Ground →₀ ℕ)
+-  deriving DecidableEq
+-
+-/-- An amount: a brand and a value. -/
++class AmountAlgebra (V : Type) where
++  zero : V
++  add : V → V → V
++  assoc : ∀ a b c, add (add a b) c = add a (add b c)
++  comm : ∀ a b, add a b = add b a
++  identity : ∀ a, add a zero = a
++  cancel : ∀ a b c, add a b = add a c → b = c
++  conical : ∀ a b, add a b = zero → a = zero ∧ b = zero
++
++def ge {V : Type} (A : AmountAlgebra V) (x y : V) : Prop :=
++  ∃ d, x = A.add y d
++
++theorem ge_refl {V : Type} (A : AmountAlgebra V) (x : V) : ge A x x :=
++  ⟨A.zero, (A.identity x).symm⟩
++
++theorem ge_trans {V : Type} (A : AmountAlgebra V) {x y z : V}
++    (hxy : ge A x y) (hyz : ge A y z) : ge A x z := by
++  obtain ⟨d, hd⟩ := hxy
++  obtain ⟨e, he⟩ := hyz
++  exact ⟨A.add e d, by rw [hd, he, A.assoc]⟩
++
++theorem ge_antisymm {V : Type} (A : AmountAlgebra V) {x y : V}
++    (hxy : ge A x y) (hyx : ge A y x) : x = y := by
++  obtain ⟨d, hd⟩ := hxy
++  obtain ⟨e, he⟩ := hyx
++  have h : A.add y A.zero = A.add y (A.add d e) := by
++    calc
++      A.add y A.zero = y := A.identity y
++      _ = A.add x e := he
++      _ = A.add (A.add y d) e := by rw [hd]
++      _ = A.add y (A.add d e) := A.assoc y d e
++  have hz := A.cancel y A.zero (A.add d e) h
++  have hd0 := (A.conical d e hz.symm).1
++  rw [hd, hd0, A.identity]
++
++theorem difference_unique {V : Type} (A : AmountAlgebra V) {x y d e : V}
++    (hd : x = A.add y d) (he : x = A.add y e) : d = e :=
++  A.cancel y d e (hd.symm.trans he)
++
++instance natAlgebra : AmountAlgebra Nat where
++  zero := 0
++  add := Nat.add
++  assoc := Nat.add_assoc
++  comm := Nat.add_comm
++  identity := Nat.add_zero
++  cancel := by
++    intro a b c h
++    change a + b = a + c at h
++    omega
++  conical := by
++    intro a b h
++    change a + b = 0 at h
++    change a = 0 ∧ b = 0
++    constructor <;> omega
++
++theorem nat_order (x y : Nat) : ge natAlgebra x y ↔ y ≤ x := by
++  constructor
++  · rintro ⟨d, hd⟩
++    change x = y + d at hd
++    omega
++  · intro h
++    exact ⟨x-y, by change x = y + (x-y); omega⟩
++
++theorem zero_le {V : Type} (A : AmountAlgebra V) (x : V) :
++    ge A x A.zero := by
++  refine ⟨x, ?_⟩
++  rw [A.comm A.zero x, A.identity]
++
++-- One fixed brand is a type index. Cross-brand requests are checked at ingress,
++-- not made into a partial addition on the algebra.
++structure Branded (B V : Type) (b : B) where
++  value : V
++
++def brandedAlgebra {B V : Type} (b : B) (A : AmountAlgebra V) :
++    AmountAlgebra (Branded B V b) where
++  zero := ⟨A.zero⟩
++  add := fun a c => ⟨A.add a.value c.value⟩
++  assoc := by
++    intro a c d
++    cases a; cases c; cases d
++    simp only
++    rw [A.assoc]
++  comm := by
++    intro a c
++    cases a; cases c
++    simp only
++    rw [A.comm]
++  identity := by
++    intro a
++    cases a
++    simp only
++    rw [A.identity]
++  cancel := by
++    intro a c d h
++    cases c; cases d
++    have hv := congrArg Branded.value h
++    congr
++    exact A.cancel a.value _ _ hv
++  conical := by
++    intro a c h
++    have hv := congrArg Branded.value h
++    obtain ⟨ha, hc⟩ := A.conical a.value c.value hv
++    constructor
++    · cases a
++      congr
++    · cases c
++      congr
++
++def maxI64 : Nat := 9223372036854775807
++
+ structure Amount where
+-  brand : Brand
+-  value : Value
+-  deriving DecidableEq
+-
+-namespace Value
+-
+-/-- The asset kind of a value. -/
+-def kind : Value → AssetKind
+-  | .nat _ => .nat
+-  | .set _ => .set
+-  | .copyBag _ => .copyBag
+-
+-/-- The order: numerical `≤`, set inclusion, or the pointwise count order. -/
+-def le : Value → Value → Prop
+-  | .nat x, .nat y => x ≤ y
+-  | .set x, .set y => x ⊆ y
+-  | .copyBag x, .copyBag y => x ≤ y
+-  | _, _ => False
+-
+-instance (a b : Value) : Decidable (le a b) := by
+-  cases a <;> cases b <;> simp [le] <;> infer_instance
+-
+-/-- Addition: `Nat` addition, **disjoint** set union, or pointwise count addition.
+-
+-A set's addition is partial: an overlapping `add` is `none`, because a set cannot record that an
+-element arrived twice. Agoric's ERTP `set` kind behaves the same way (`elementsDisjointUnion`). -/
+-noncomputable def add : Value → Value → Option Value
+-  | .nat x, .nat y => some (.nat (x + y))
+-  | .set x, .set y => if Disjoint x y then some (.set (x ∪ y)) else none
+-  | .copyBag x, .copyBag y => some (.copyBag (x + y))
+-  | _, _ => none
+-
+-/-- Subtraction: numerical difference when defined, set difference when the subtrahend is a
+-subset, or pointwise count subtraction when every count suffices. -/
+-noncomputable def subtract : Value → Value → Option Value
+-  | .nat x, .nat y => if y ≤ x then some (.nat (x - y)) else none
+-  | .set x, .set y => if y ⊆ x then some (.set (x \ y)) else none
+-  | .copyBag x, .copyBag y => if y ≤ x then some (.copyBag (x - y)) else none
+-  | _, _ => none
+-
+-/-- `isEmpty`: zero, the empty set, or the zero bag. -/
+-def isEmpty : Value → Bool
+-  | .nat n => n == 0
+-  | .set s => decide (s = ∅)
+-  | .copyBag m => decide (m = 0)
+-
+-end Value
+-
+-namespace Amount
+-
+-/-- The empty amount of a brand's kind. -/
+-noncomputable def empty (brand : Brand) : Amount :=
+-  { brand := brand, value := match brand.kind with
+-      | .nat => .nat 0
+-      | .set => .set ∅
+-      | .copyBag => .copyBag 0 }
+-
+-/-- A well-formed amount's value has the brand's kind. The Rust ledger enforces this at ingress; the
+-model states it as a predicate so the algebra's totality is honest. -/
+-def wf (a : Amount) : Prop := a.value.kind = a.brand.kind
+-
+-/-- The order: equal brands and the value order. -/
+-def le (a b : Amount) : Prop := a.brand = b.brand ∧ a.value.le b.value
+-
+-instance (a b : Amount) : Decidable (le a b) := by
+-  unfold le
+-  infer_instance
+-
+-/-- Agoric's `isGTE a b`: `a` is at least `b`. -/
+-def isGTE (a b : Amount) : Prop := b.le a
+-
+-/-- The amount equality: the pair is equal. -/
+-def isEqual (a b : Amount) : Prop := a = b
+-
+-/-- Addition, only across one brand. -/
+-noncomputable def add (a b : Amount) : Option Amount :=
+-  if h : a.brand = b.brand then
+-    (a.value.add b.value).map (fun v => { brand := a.brand, value := v })
+-  else none
+-
+-/-- Subtraction, only across one brand and only when the subtrahend is `≤` the minuend. -/
+-noncomputable def subtract (a b : Amount) : Option Amount :=
+-  if h : a.brand = b.brand then
+-    match a.value.subtract b.value with
+-    | some v => some { brand := a.brand, value := v }
+-    | none => none
+-  else none
+-
+-/-- The minimum, agreeing with the order; two incomparable sets have no minimum. -/
+-def min (a b : Amount) : Option Amount :=
+-  if a.brand ≠ b.brand then none
+-  else if a.le b then some a
+-  else if b.le a then some b
+-  else none
+-
+-/-- The maximum, the dual of `min`. -/
+-def max (a b : Amount) : Option Amount :=
+-  if a.brand ≠ b.brand then none
+-  else if a.le b then some b
+-  else if b.le a then some a
+-  else none
+-
+-end Amount
+-
+-open Amount
+-
+-/-! ## The equivalence and the order -/
+-
+-theorem isEqual_refl (a : Amount) : a.isEqual a := rfl
+-
+-theorem isEqual_symm {a b : Amount} (h : a.isEqual b) : b.isEqual a := Eq.symm h
+-
+-theorem isEqual_trans {a b c : Amount} (h1 : a.isEqual b) (h2 : b.isEqual c) :
+-    a.isEqual c := Eq.trans h1 h2
+-
+-/-- **`isGTE` is a partial order with `empty` as minimum.** The order is reflexive. -/
+-theorem le_refl (a : Amount) : a.le a := by
+-  constructor
+-  · rfl
+-  · cases a.value <;> simp [Value.le]
+-
+-/-- The order is antisymmetric. -/
+-theorem le_antisymm (a b : Amount) (hab : a.le b) (hba : b.le a) : a = b := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  rcases hab with ⟨hb, hv⟩
+-  rcases hba with ⟨_, hv'⟩
+-  subst hb
+-  cases av with
+-  | nat n =>
+-      cases bv with
+-      | nat m =>
+-          simp only [Value.le] at hv hv'
+-          have hnm : n = m := Nat.le_antisymm hv hv'
+-          subst hnm
+-          rfl
+-      | set s =>
+-          simp only [Value.le] at hv
+-      | copyBag m =>
+-          simp only [Value.le] at hv
+-  | set s =>
+-      cases bv with
+-      | nat m =>
+-          simp only [Value.le] at hv
+-      | set t =>
+-          simp only [Value.le] at hv hv'
+-          have hst : s = t := Finset.Subset.antisymm hv hv'
+-          subst hst
+-          rfl
+-      | copyBag m =>
+-          simp only [Value.le] at hv
+-  | copyBag m =>
+-      cases bv with
+-      | nat n =>
+-          simp only [Value.le] at hv
+-      | set t =>
+-          simp only [Value.le] at hv
+-      | copyBag n =>
+-          simp only [Value.le] at hv hv'
+-          have hmn : m = n := _root_.le_antisymm hv hv'
+-          subst hmn
+-          rfl
+-
+-/-- The order is transitive. -/
+-theorem le_trans (a b c : Amount) (hab : a.le b) (hbc : b.le c) : a.le c := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  rcases c with ⟨cb, cv⟩
+-  rcases hab with ⟨h1, hv1⟩
+-  rcases hbc with ⟨h2, hv2⟩
+-  subst h1
+-  subst h2
+-  constructor
+-  · rfl
+-  · cases av <;> cases bv <;> cases cv <;> simp [Value.le] at hv1 hv2 ⊢
+-    · omega
+-    · exact Finset.Subset.trans hv1 hv2
+-    · exact _root_.le_trans hv1 hv2
+-
+-/-- `empty` is the minimum of its brand's kind. -/
+-theorem empty_le (brand : Brand) (a : Amount) (hb : a.brand = brand)
+-    (hk : a.value.kind = brand.kind) : (Amount.empty brand).le a := by
+-  rcases a with ⟨ab, av⟩
+-  cases av <;> simp [Value.kind] at hk
+-  · unfold Amount.empty
+-    rw [← hk]
+-    exact ⟨hb.symm, by simp [Value.le]⟩
+-  · unfold Amount.empty
+-    rw [← hk]
+-    exact ⟨hb.symm, by simp [Value.le]⟩
+-  · unfold Amount.empty
+-    rw [← hk]
+-    exact ⟨hb.symm, by simp [Value.le]⟩
+-
+-/-- `isEmpty` on the empty amount. -/
+-theorem isEmpty_empty (brand : Brand) : (Amount.empty brand).value.isEmpty = true := by
+-  cases h : brand.kind <;> simp [Amount.empty, Value.isEmpty, h]
+-
+-/-! ## Addition -/
+-
+-/-- Addition is commutative. -/
+-theorem add_comm (a b : Amount) (h : a.brand = b.brand) : a.add b = b.add a := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  subst h
+-  cases av <;> cases bv <;>
+-    simp [Amount.add, Value.add, Nat.add_comm, Finset.union_comm, _root_.disjoint_comm,
+-      _root_.add_comm]
+-
+-/-- `map` distributes over the set-add guard, so a mixed-kind case can see that the wrapped
+-computation is `none` without deciding the guard first. -/
+-private theorem option_map_guarded {α β : Type} (c : Prop) [Decidable c] (a : α)
+-    (f : α → β) :
+-    Option.map f (if c then some a else none) = if c then some (f a) else none := by
+-  by_cases h : c <;> simp [h]
+-
+-/-- `bind` distributes over the set-add guard, so a mixed-kind case can see that the bound
+-computation is `none` without deciding the guard first. -/
+-private theorem option_bind_guarded {α β : Type} (c : Prop) [Decidable c] (a : α)
+-    (f : α → Option β) :
+-    (if c then some a else none).bind f = if c then f a else none := by
+-  by_cases h : c <;> simp [h]
+-
+-/-- The two bracketings of three set adds agree: both are defined exactly when the three sets are
+-pairwise disjoint. This is the guarded form `simp` leaves after distributing the `map`/`bind`. -/
+-private theorem set_guard_assoc {p q r : Prop} [Decidable p] [Decidable q] [Decidable r]
+-    {α : Type} (x : α) :
+-    (if p then (if r ∧ q then some x else none) else none) =
+-      (if q then (if p ∧ r then some x else none) else none) := by
+-  by_cases hp : p <;> by_cases hq : q <;> by_cases hr : r <;> simp [hp, hq, hr]
+-
+-/-- Addition is associative (as a partial operation: the two bracketings agree whenever both are
+-defined). -/
+-theorem add_assoc (a b c : Amount) (h1 : a.brand = b.brand) (h2 : b.brand = c.brand) :
+-    (a.add b).bind (fun x => x.add c) = (b.add c).bind (fun x => a.add x) := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  rcases c with ⟨cb, cv⟩
+-  subst h1
+-  subst h2
+-  cases av <;> cases bv <;> cases cv <;>
+-    simp [Amount.add, Value.add, Nat.add_assoc, Finset.union_assoc, option_map_guarded,
+-      option_bind_guarded, set_guard_assoc, _root_.add_assoc]
+-
+-/-- The empty amount is the identity of addition, for a well-formed amount. -/
+-theorem add_empty (a : Amount) (h : a.wf) : a.add (Amount.empty a.brand) = some a := by
+-  rcases a with ⟨ab, av⟩
+-  cases av with
+-  | nat n =>
+-      cases hk : ab.kind with
+-      | nat => simp [Amount.empty, Amount.add, Value.add, hk]
+-      | set =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-      | copyBag =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-  | set s =>
+-      cases hk : ab.kind with
+-      | nat =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-      | set => simp [Amount.empty, Amount.add, Value.add, hk]
+-      | copyBag =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-  | copyBag m =>
+-      cases hk : ab.kind with
+-      | nat =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-      | set =>
+-          simp [Amount.wf, Value.kind, hk] at h
+-      | copyBag => simp [Amount.empty, Amount.add, Value.add, hk]
+-
+-/-- Addition is monotone on the left: an addend is at most the sum, when the sum exists. -/
+-theorem le_add_left (a b c : Amount) (h : a.add b = some c) : a.le c := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  rcases c with ⟨cb, cv⟩
+-  by_cases hb : ab = bb
+-  · subst hb
+-    cases av with
+-    | nat n =>
+-        cases bv with
+-        | nat m =>
+-            simp [Amount.add, Value.add] at h
+-            rcases h with ⟨hbrand, hval⟩
+-            subst hbrand
+-            subst hval
+-            constructor
+-            · rfl
+-            · simp [Value.le]
+-        | set _ => simp [Amount.add, Value.add] at h
+-        | copyBag _ => simp [Amount.add, Value.add] at h
+-    | set s =>
+-        cases bv with
+-        | nat _ => simp [Amount.add, Value.add] at h
+-        | set t =>
+-            simp only [Amount.add, Value.add, eq_self_iff_true, if_true] at h
+-            by_cases hdisj : Disjoint s t
+-            · simp only [if_pos hdisj] at h
+-              injection h with hpair
+-              injection hpair with hbrand hval
+-              subst hbrand
+-              subst hval
+-              constructor
+-              · rfl
+-              · simp [Value.le]
+-                exact Finset.subset_union_left
+-            · simp only [if_neg hdisj] at h
+-              cases h
+-        | copyBag _ => simp [Amount.add, Value.add] at h
+-    | copyBag m =>
+-        cases bv with
+-        | nat _ => simp [Amount.add, Value.add] at h
+-        | set _ => simp [Amount.add, Value.add] at h
+-        | copyBag n =>
+-            simp [Amount.add, Value.add] at h
+-            rcases h with ⟨hbrand, hval⟩
+-            subst hbrand
+-            subst hval
+-            constructor
+-            · rfl
+-            · simpa [Value.le] using le_self_add m n
+-  · simp [Amount.add, hb] at h
+-
+-/-- Addition is monotone on the right. -/
+-theorem le_add_right (a b c : Amount) (h : a.add b = some c) : b.le c := by
+-  by_cases hb : a.brand = b.brand
+-  · rw [add_comm a b hb] at h
+-    exact le_add_left b a c h
+-  · simp [Amount.add, hb] at h
+-
+-/-! ## Subtraction -/
+-
+-/-- **Subtraction is the order's partial inverse.** The inverse identity: `(a - b) + b = a`
+-whenever `a - b` is defined. -/
+-theorem subtract_add (a b c : Amount) (h : a.subtract b = some c) : c.add b = some a := by
+-  rcases a with ⟨ab, av⟩
+-  rcases b with ⟨bb, bv⟩
+-  rcases c with ⟨cb, cv⟩
+-  by_cases hb : ab = bb
+-  · subst hb
+-    cases av <;> cases bv <;> simp [Amount.subtract, Value.subtract] at h
+-    · rename_i x y
+-      by_cases hyx : y ≤ x
+-      · simp [hyx] at h
+-        rcases h with ⟨hbrand, hval⟩
+-        subst hbrand
+-        subst hval
+-        simp [Amount.add, Value.add, Nat.sub_add_cancel hyx]
+-      · simp [hyx] at h
+-    · rename_i x y
+-      by_cases hyx : y ⊆ x
+-      · simp [hyx] at h
+-        rcases h with ⟨hbrand, hval⟩
+-        subst hbrand
+-        subst hval
+-        simp [Amount.add, Value.add, Finset.sdiff_disjoint,
+-          Finset.sdiff_union_of_subset hyx]
+-      · simp [hyx] at h
+-    · rename_i x y
+-      by_cases hyx : y ≤ x
+-      · simp [hyx] at h
+-        rcases h with ⟨hbrand, hval⟩
+-        subst hbrand
+-        subst hval
+-        simp [Amount.add, Value.add, tsub_add_cancel_of_le hyx]
+-      · simp [hyx] at h
+-  · simp [Amount.subtract, hb] at h
+-
+-/-- A set's addition is a disjoint union: it is `some` exactly when the two sets are disjoint. -/
+-theorem set_add_of_disjoint (x y : Finset Ground) (h : Disjoint x y) :
+-    Value.add (.set x) (.set y) = some (.set (x ∪ y)) := by
+-  simp [Value.add, h]
+-
+-/-- An overlapping set add is **refused**: a set cannot record that an element arrived twice. This
+-is the witness that set addition is not idempotent. -/
+-theorem set_add_overlap_refused (x y : Finset Ground) (h : ¬ Disjoint x y) :
+-    Value.add (.set x) (.set y) = none := by
+-  simp [Value.add, h]
+-
+-/-- The exact condition for a set add: union **iff** disjoint. -/
+-theorem set_add_eq_some_union_iff_disjoint (x y : Finset Ground) :
+-    Value.add (.set x) (.set y) = some (.set (x ∪ y)) ↔ Disjoint x y := by
+-  constructor
+-  · intro h
+-    by_contra hd
+-    rw [set_add_overlap_refused x y hd] at h
+-    cases h
+-  · intro h
+-    exact set_add_of_disjoint x y h
+-
+-/-- **The set identity on its domain**: when `x` and `y` are disjoint, `(x + y) - y = x`. Outside
+-that domain the add is refused, which is why the set's addition is partial. -/
+-theorem set_subtract_add_of_disjoint (x y : Finset Ground) (h : Disjoint x y) :
+-    (Value.add (.set x) (.set y)).bind (fun v => v.subtract (.set y)) = some (.set x) := by
+-  rw [set_add_of_disjoint x y h]
+-  simp [Value.subtract, Finset.subset_union_right, Finset.union_sdiff_cancel_right h]
+-
+-/-- Adding a set to itself is defined only for the empty set: every nonempty set overlaps itself. -/
+-theorem set_add_self_eq_some_iff_empty (s : Finset Ground) :
+-    Value.add (.set s) (.set s) = some (.set s) ↔ s = ∅ := by
+-  have h := set_add_eq_some_union_iff_disjoint s s
+-  simpa [Finset.union_self, Finset.disjoint_self_iff_empty] using h
+-
+-/-- The nat identity the Agoric test checks: `(x + y) - y = x`. -/
+-theorem nat_subtract_add (x y : Nat) :
+-    (Value.subtract (.nat (x + y)) (.nat y)) = some (.nat x) := by
+-  simp [Value.subtract, Nat.add_sub_cancel]
+-
+-/-- The plain-union identity: `(x ∪ y) \ y = x \ y`. The amount identity on the disjoint domain is
+-`set_subtract_add_of_disjoint`; this is the weaker statement that needs no disjointness assumption. -/
+-theorem set_subtract_add (x y : Finset Ground) :
+-    (Value.subtract (.set (x ∪ y)) (.set y)) = some (.set (x \ y)) := by
+-  simp [Value.subtract, Finset.subset_union_right, Finset.union_sdiff_distrib,
+-    Finset.sdiff_self]
+-
+-/-- **The copy-bag identity the Agoric test checks**: `(x + y) - y = x`. Counts add, so subtracting
+-the same bag recovers the original exactly — a bag's addition is total, unlike a set's disjoint
+-union, and it is not idempotent. -/
+-theorem copyBag_subtract_add (x y : Ground →₀ ℕ) :
+-    (Value.subtract (.copyBag (x + y)) (.copyBag y)) = some (.copyBag x) := by
+-  have h : y ≤ x + y := by simpa [_root_.add_comm] using le_self_add y x
+-  simp [Value.subtract, h, add_tsub_cancel_right]
+-
+-/-- A copy-bag's addition is **not** idempotent: two copies of one label make count 2. This is the
+-witness that a bag counts multiplicities where a set refuses an overlap. -/
+-theorem copyBag_add_not_idempotent :
+-    ∃ b : Ground →₀ ℕ, Value.add (.copyBag b) (.copyBag b) ≠ some (.copyBag b) := by
+-  refine ⟨Finsupp.single (.int 0) 1, ?_⟩
+-  intro h
+-  simp [Value.add, Finsupp.single_add] at h
+-
+-/-! ## Minimum and maximum -/
+-
+-theorem min_le_left (a b m : Amount) (h : a.min b = some m) : m.le a := by
+-  by_cases hb : a.brand = b.brand
+-  · by_cases hab : a.le b
+-    · have hmin : a.min b = some a := by simp [Amount.min, hb, hab]
+-      rw [hmin] at h
+-      cases h
+-      exact le_refl a
+-    · by_cases hba : b.le a
+-      · have hmin : a.min b = some b := by simp [Amount.min, hb, hab, hba]
+-        rw [hmin] at h
+-        cases h
+-        exact hba
+-      · have hmin : a.min b = none := by simp [Amount.min, hb, hab, hba]
+-        rw [hmin] at h
+-        cases h
+-  · have hmin : a.min b = none := by simp [Amount.min, hb]
+-    rw [hmin] at h
+-    cases h
+-
+-theorem min_le_right (a b m : Amount) (h : a.min b = some m) : m.le b := by
+-  by_cases hb : a.brand = b.brand
+-  · by_cases hab : a.le b
+-    · have hmin : a.min b = some a := by simp [Amount.min, hb, hab]
+-      rw [hmin] at h
+-      cases h
+-      exact hab
+-    · by_cases hba : b.le a
+-      · have hmin : a.min b = some b := by simp [Amount.min, hb, hab, hba]
+-        rw [hmin] at h
+-        cases h
+-        exact le_refl b
+-      · have hmin : a.min b = none := by simp [Amount.min, hb, hab, hba]
+-        rw [hmin] at h
+-        cases h
+-  · have hmin : a.min b = none := by simp [Amount.min, hb]
+-    rw [hmin] at h
+-    cases h
+-
+-theorem le_max_left (a b m : Amount) (h : a.max b = some m) : a.le m := by
+-  by_cases hb : a.brand = b.brand
+-  · by_cases hab : a.le b
+-    · have hmax : a.max b = some b := by simp [Amount.max, hb, hab]
+-      rw [hmax] at h
+-      cases h
+-      exact hab
+-    · by_cases hba : b.le a
+-      · have hmax : a.max b = some a := by simp [Amount.max, hb, hab, hba]
+-        rw [hmax] at h
+-        cases h
+-        exact le_refl a
+-      · have hmax : a.max b = none := by simp [Amount.max, hb, hab, hba]
+-        rw [hmax] at h
+-        cases h
+-  · have hmax : a.max b = none := by simp [Amount.max, hb]
+-    rw [hmax] at h
+-    cases h
+-
+-theorem le_max_right (a b m : Amount) (h : a.max b = some m) : b.le m := by
+-  by_cases hb : a.brand = b.brand
+-  · by_cases hab : a.le b
+-    · have hmax : a.max b = some b := by simp [Amount.max, hb, hab]
+-      rw [hmax] at h
+-      cases h
+-      exact le_refl b
+-    · by_cases hba : b.le a
+-      · have hmax : a.max b = some a := by simp [Amount.max, hb, hab, hba]
+-        rw [hmax] at h
+-        cases h
+-        exact hba
+-      · have hmax : a.max b = none := by simp [Amount.max, hb, hab, hba]
+-        rw [hmax] at h
+-        cases h
+-  · have hmax : a.max b = none := by simp [Amount.max, hb]
+-    rw [hmax] at h
+-    cases h
+-
+-/-- Two incomparable sets have no minimum: the refusal is the law, not a missing case. -/
+-theorem incomparable_set_min_none (a b : Amount) (hbrand : a.brand = b.brand)
+-    (hab : ¬ a.le b) (hba : ¬ b.le a) : a.min b = none := by
+-  simp [Amount.min, hbrand, hab, hba]
+-
+-/-- Two incomparable sets have no maximum either. -/
+-theorem incomparable_set_max_none (a b : Amount) (hbrand : a.brand = b.brand)
+-    (hab : ¬ a.le b) (hba : ¬ b.le a) : a.max b = none := by
+-  simp [Amount.max, hbrand, hab, hba]
+-
+-/-! ## Brand mismatch -/
+-
+-theorem brand_mismatch_add_none (a b : Amount) (h : a.brand ≠ b.brand) :
+-    a.add b = none := by
+-  simp [Amount.add, h]
+-
+-theorem brand_mismatch_subtract_none (a b : Amount) (h : a.brand ≠ b.brand) :
+-    a.subtract b = none := by
+-  simp [Amount.subtract, h]
+-
+-theorem brand_mismatch_le_false (a b : Amount) (h : a.brand ≠ b.brand) : ¬ a.le b := by
+-  rintro ⟨hb, _⟩
+-  exact h hb
+-
+-/-! ## Movement: deposit is union, withdrawal is a subset split, burn empties -/
+-
+-/-- A deposit credits the purse with the payment's value: both are at most the resulting holding,
+-which is the sum. -/
+-theorem deposit_preserves_union (purse payment credited : Amount)
+-    (h : purse.add payment = some credited) : purse.le credited ∧ payment.le credited :=
+-  ⟨le_add_left purse payment credited h, le_add_right purse payment credited h⟩
+-
+-/-- A withdrawal is a subset split: the withdrawn amount plus what remains is the original. -/
+-theorem withdraw_is_a_subset_split (purse amount left : Amount)
+-    (h : purse.subtract amount = some left) : left.add amount = some purse :=
+-  subtract_add purse amount left h
+-
+-/-- A burn consumes a holding: the burned amount's holding is the empty amount. -/
+-theorem burn_removes_a_holding (brand : Brand) :
+-    (Amount.empty brand).value.isEmpty = true :=
+-  isEmpty_empty brand
+-
+-/-! ## The node's checked nat boundary -/
+-
+-/-- `i64::MAX` as a natural. -/
+-def i64Max : Nat := 2 ^ 63 - 1
+-
+-/-- The node's checked nat addition: the sum when it fits the ledger's `NonNegI64`, else `none`.
+-
+-This models the **per-amount** boundary only. The ledger has no aggregate mint-supply counter, so
+-the model does not claim that the sum of every live holding fits an `i64`. -/
+-def checkedNatAdd (x y : Nat) : Option Nat :=
+-  if x + y ≤ i64Max then some (x + y) else none
+-
+-theorem checkedNatAdd_eq_add {x y : Nat} (h : x + y ≤ i64Max) :
+-    checkedNatAdd x y = some (x + y) := by
+-  simp [checkedNatAdd, h]
+-
+-theorem checkedNatAdd_refuses {x y : Nat} (h : i64Max < x + y) :
+-    checkedNatAdd x y = none := by
+-  simp [checkedNatAdd, Nat.not_le.mpr h]
+-
+-/-! ## The law's statement -/
+-
++  brand : Nat
++  value : Nat
++
++def checkedAdd (brand : Nat) (a b : Amount) : Option Nat :=
++  if a.brand = brand ∧ b.brand = brand ∧ a.value ≤ maxI64 ∧
++      b.value ≤ maxI64 ∧ a.value + b.value ≤ maxI64
++  then some (a.value + b.value) else none
++
++theorem foreign_brand_refusal (brand : Nat) (a b : Amount)
++    (h : a.brand ≠ brand ∨ b.brand ≠ brand) :
++    checkedAdd brand a b = none := by
++  rcases h with h | h <;> simp [checkedAdd, h]
++
++theorem checked_add_exact (brand : Nat) (a b : Amount)
++    (ha : a.brand = brand) (hb : b.brand = brand)
++    (h : a.value + b.value ≤ maxI64) :
++    checkedAdd brand a b = some (a.value + b.value) := by
++  have h1 : a.value ≤ maxI64 := by omega
++  have h2 : b.value ≤ maxI64 := by omega
++  simp [checkedAdd, ha, hb, h1, h2, h]
++
++theorem checked_add_overflow (brand : Nat) (a b : Amount)
++    (h : maxI64 < a.value + b.value) : checkedAdd brand a b = none := by
++  simp [checkedAdd, Nat.not_le.mpr h]
++
++-- Aggregate accounting projection only; individual identity/liveness is separate.
++structure Totals where
++  supply : Nat
++  purse : Nat
++  payment : Nat
++
++def Valid (s : Totals) : Prop :=
++  s.supply = s.purse + s.payment ∧ s.supply ≤ maxI64
++
++inductive Step : Totals → Totals → Prop where
++  | mint (s : Totals) (a : Nat) (h : s.supply + a ≤ maxI64) :
++      Step s ⟨s.supply+a,s.purse,s.payment+a⟩
++  | burn (s : Totals) (a : Nat) (h : a ≤ s.payment) :
++      Step s ⟨s.supply-a,s.purse,s.payment-a⟩
++  | deposit (s : Totals) (a : Nat) (h : a ≤ s.payment) :
++      Step s ⟨s.supply,s.purse+a,s.payment-a⟩
++  | withdraw (s : Totals) (a : Nat) (h : a ≤ s.purse) :
++      Step s ⟨s.supply,s.purse-a,s.payment+a⟩
++  | stutter (s : Totals) : Step s s
++
++theorem step_valid {s t : Totals} (h : Step s t) (hs : Valid s) : Valid t := by
++  cases h <;> simp [Valid] at * <;> omega
++
++inductive Reachable : Totals → Prop where
++  | initial : Reachable ⟨0,0,0⟩
++  | next {s t : Totals} : Reachable s → Step s t → Reachable t
++
++theorem reachable_valid {s : Totals} (h : Reachable s) : Valid s := by
++  induction h with
++  | initial => simp [Valid, maxI64]
++  | next _ step ih => exact step_valid step ih
++
++theorem reachable_holdings_bound {s : Totals} (h : Reachable s) :
++    s.purse + s.payment ≤ maxI64 := by
++  obtain ⟨he, hb⟩ := reachable_valid h
++  omega
++
++-- A pair of disjoint holdings is bounded by the total; disjointness is a
++-- refinement premise, not implied merely by both amounts having a brand.
++theorem disjoint_sum_bound {s : Totals} (h : Reachable s) (a b : Nat)
++    (disjointBound : a + b ≤ s.purse + s.payment) :
++    a+b ≤ maxI64 :=
++  Nat.le_trans disjointBound (reachable_holdings_bound h)
++
++
++/-- The claim is inhabitation, the fixed-brand lift, and the interface boundary;
++    the class definition by itself is not a theorem. -/
+ def law129_statement : Prop :=
+-  (∀ a : Amount, a.le a) ∧
+-  (∀ a b : Amount, a.le b → b.le a → a = b) ∧
+-  (∀ a b c : Amount, a.le b → b.le c → a.le c) ∧
+-  (∀ (brand : Brand) (a : Amount), a.brand = brand → a.wf → (Amount.empty brand).le a) ∧
+-  (∀ (a b : Amount), a.brand = b.brand → a.add b = b.add a) ∧
+-  (∀ (a : Amount), a.wf → a.add (Amount.empty a.brand) = some a) ∧
+-  (∀ (a b c : Amount), a.add b = some c → a.le c) ∧
+-  (∀ (a b c : Amount), a.subtract b = some c → c.add b = some a) ∧
+-  (∀ x y : Finset Ground,
+-    Value.add (.set x) (.set y) = some (.set (x ∪ y)) ↔ Disjoint x y) ∧
+-  (∀ x y : Finset Ground, ¬ Disjoint x y → Value.add (.set x) (.set y) = none) ∧
+-  (∀ x y : Finset Ground, Disjoint x y →
+-    (Value.add (.set x) (.set y)).bind (fun v => v.subtract (.set y)) = some (.set x)) ∧
+-  (∀ x y : Ground →₀ ℕ,
+-    Value.subtract (.copyBag (x + y)) (.copyBag y) = some (.copyBag x)) ∧
+-  (∃ b : Ground →₀ ℕ, Value.add (.copyBag b) (.copyBag b) ≠ some (.copyBag b)) ∧
+-  (∀ (a b : Amount), a.brand ≠ b.brand → a.add b = none) ∧
+-  (∀ (a b : Amount), a.brand ≠ b.brand → ¬ a.le b)
+-
+-/-- The cheap mutant the law refutes: drop the brand guard, so a foreign-brand pair adds. -/
++  Nonempty (AmountAlgebra Nat) ∧
++  (∀ b : Nat, Nonempty (AmountAlgebra (Branded Nat Nat b))) ∧
++  (∀ x y : Nat, ge natAlgebra x y ↔ y ≤ x) ∧
++  (∀ (brand : Nat) (a b : Amount),
++    (a.brand ≠ brand ∨ b.brand ≠ brand) → checkedAdd brand a b = none) ∧
++  (∀ s : Totals, Reachable s → Valid s)
++
+ def law129_mutant : Prop :=
+-  ∃ a b : Amount, a.brand ≠ b.brand ∧ a.add b ≠ none
+-
+-/-- The falsifier: the brand-mismatch clause proves the mutant's witness adds to `none`, which is
+-exactly what the mutant denies. -/
++  ∃ (brand : Nat) (a b : Amount),
++    (a.brand ≠ brand ∨ b.brand ≠ brand) ∧ checkedAdd brand a b ≠ none
++
+ theorem law129_falsifier : ¬ law129_mutant := by
+-  rintro ⟨a, b, hb, hne⟩
+-  exact hne (brand_mismatch_add_none a b hb)
++  rintro ⟨brand,a,b,h,hn⟩
++  exact hn (foreign_brand_refusal brand a b h)
+ 
+ theorem law129 : law129_statement := by
+-  refine ⟨le_refl, le_antisymm, le_trans, ?_, add_comm, add_empty, le_add_left,
+-    subtract_add, set_add_eq_some_union_iff_disjoint, set_add_overlap_refused,
+-    set_subtract_add_of_disjoint, copyBag_subtract_add, copyBag_add_not_idempotent,
+-    brand_mismatch_add_none, brand_mismatch_le_false⟩
+-  intro brand a hb hwf
+-  exact empty_le brand a hb (by simpa [Amount.wf, hb] using hwf)
+-
++  refine ⟨⟨natAlgebra⟩, ?_, nat_order, foreign_brand_refusal, ?_⟩
++  · intro b
++    exact ⟨brandedAlgebra b natAlgebra⟩
++  · intro s h
++    exact reachable_valid h
++
++/-- A deliberately guard-free interface on the same two Nat values. -/
++def uncheckedAdd (a b : Amount) : Option Nat := some (a.value+b.value)
++
++theorem foreign_brand_negative_control :
++    checkedAdd 0 ⟨0,1⟩ ⟨1,1⟩ = none ∧
++    uncheckedAdd ⟨0,1⟩ ⟨1,1⟩ = some 2 := by decide
++
++#print axioms law129
++#print axioms law129_falsifier
++#print axioms foreign_brand_negative_control
++
++#print axioms ge_refl
++#print axioms ge_trans
++#print axioms zero_le
++#print axioms natAlgebra
++#print axioms brandedAlgebra
++#print axioms step_valid
++#print axioms reachable_holdings_bound
++#print axioms ge_antisymm
++#print axioms difference_unique
++#print axioms nat_order
++#print axioms foreign_brand_refusal
++#print axioms checked_add_exact
++#print axioms checked_add_overflow
++#print axioms reachable_valid
++#print axioms disjoint_sum_bound
+ end Amount
+ end Rchain
+diff --git a/spec/Rchain/Laws/Chunk09.lean b/spec/Rchain/Laws/Chunk09.lean
+--- a/spec/Rchain/Laws/Chunk09.lean
++++ b/spec/Rchain/Laws/Chunk09.lean
+@@ -1037,104 +1037,39 @@
+       public arm, not this law, measures the live stop and rejoin." },
+ 
+   { number := 129, layer := "Rholang",
+-    statement := "**The ERTP amount algebra is an ordered commutative monoid per brand, with the \
+-      order's partial inverse as subtraction.** For a `nat`, `set` or `copyBag` brand: `isEqual` is \
+-      an equivalence; `isGTE` is a partial order with the empty amount as minimum; `add` is \
+-      commutative and associative, has the empty amount as identity, and is monotone; `subtract` is \
+-      defined exactly when the subtrahend is at most the minuend and inverts `add`; a set's addition \
+-      is a disjoint union — `add x y = x ∪ y` exactly when `x` and `y` are disjoint, and an overlap \
+-      is refused; on that domain `(x + y) - y = x`; a copy-bag's addition adds multiplicities, is \
+-      total and not idempotent, and also satisfies `(x + y) - y = x`; `min`/`max` agree with the \
+-      order and refuse two incomparable amounts; and an amount of a foreign brand is refused rather \
+-      than added.",
++    statement := "**Every well-behaved issuer's amount math is a cancellative, conical commutative monoid per brand.** The algebraic order is defined by an additive difference, unique by cancellation. Genesis nat values inhabit the algebra; a fixed-brand copy inherits it. Foreign brands and unrepresentable machine amounts are refused at the interface. The abstract Nat issuer preserves aggregate supply and its i64 bound.",
+     status := .provedModel,
+     formal := `Rchain.Amount.law129_statement,
+     mutant := `Rchain.Amount.law129_mutant,
+     falsifier := `Rchain.Amount.law129_falsifier,
+-    declarations := [`Rchain.Amount.AssetKind, `Rchain.Amount.AssetKind.copyBag,
+-      `Rchain.Amount.Ground, `Rchain.Amount.Brand,
+-      `Rchain.Amount.Value, `Rchain.Amount.Value.copyBag, `Rchain.Amount.Value.kind,
+-      `Rchain.Amount.Value.le, `Rchain.Amount.Value.add, `Rchain.Amount.Value.subtract,
+-      `Rchain.Amount.Amount, `Rchain.Amount.Amount.empty, `Rchain.Amount.Amount.wf,
+-      `Rchain.Amount.Amount.le, `Rchain.Amount.Amount.add, `Rchain.Amount.Amount.subtract,
+-      `Rchain.Amount.Amount.min, `Rchain.Amount.Amount.max,
+-      `Rchain.Amount.isEqual_refl, `Rchain.Amount.isEqual_symm, `Rchain.Amount.isEqual_trans,
+-      `Rchain.Amount.le_refl, `Rchain.Amount.le_antisymm, `Rchain.Amount.le_trans,
+-      `Rchain.Amount.empty_le, `Rchain.Amount.add_comm, `Rchain.Amount.add_assoc,
+-      `Rchain.Amount.add_empty, `Rchain.Amount.le_add_left, `Rchain.Amount.subtract_add,
+-      `Rchain.Amount.set_add_of_disjoint, `Rchain.Amount.set_add_overlap_refused,
+-      `Rchain.Amount.set_add_eq_some_union_iff_disjoint,
+-      `Rchain.Amount.set_subtract_add_of_disjoint,
+-      `Rchain.Amount.set_add_self_eq_some_iff_empty, `Rchain.Amount.nat_subtract_add,
+-      `Rchain.Amount.set_subtract_add, `Rchain.Amount.copyBag_subtract_add,
+-      `Rchain.Amount.copyBag_add_not_idempotent, `Rchain.Amount.i64Max,
+-      `Rchain.Amount.checkedNatAdd, `Rchain.Amount.checkedNatAdd_eq_add,
+-      `Rchain.Amount.checkedNatAdd_refuses, `Rchain.Amount.min_le_left,
+-      `Rchain.Amount.min_le_right, `Rchain.Amount.le_max_left, `Rchain.Amount.le_max_right,
+-      `Rchain.Amount.incomparable_set_min_none,
+-      `Rchain.Amount.incomparable_set_max_none,
+-      `Rchain.Amount.brand_mismatch_add_none,
+-      `Rchain.Amount.brand_mismatch_subtract_none,
+-      `Rchain.Amount.brand_mismatch_le_false,
+-      `Rchain.Amount.deposit_preserves_union,
+-      `Rchain.Amount.withdraw_is_a_subset_split,
+-      `Rchain.Amount.burn_removes_a_holding,
++    declarations := [`Rchain.Amount.AmountAlgebra, `Rchain.Amount.ge,
++      `Rchain.Amount.ge_refl, `Rchain.Amount.ge_trans, `Rchain.Amount.ge_antisymm,
++      `Rchain.Amount.zero_le, `Rchain.Amount.difference_unique,
++      `Rchain.Amount.natAlgebra, `Rchain.Amount.nat_order,
++      `Rchain.Amount.Branded, `Rchain.Amount.brandedAlgebra,
++      `Rchain.Amount.checkedAdd, `Rchain.Amount.foreign_brand_refusal,
++      `Rchain.Amount.checked_add_exact, `Rchain.Amount.checked_add_overflow,
++      `Rchain.Amount.Valid, `Rchain.Amount.Step, `Rchain.Amount.Reachable,
++      `Rchain.Amount.step_valid, `Rchain.Amount.reachable_valid,
++      `Rchain.Amount.reachable_holdings_bound, `Rchain.Amount.disjoint_sum_bound,
+       `Rchain.Amount.law129_statement, `Rchain.Amount.law129_mutant,
+-      `Rchain.Amount.law129_falsifier, `Rchain.Amount.law129],
+-    axioms := [],
+-    rust := ["rholang/src/native_state.rs", "rholang/src/system_processes.rs",
+-      "casper/src/genesis/resources/ERTP.rho"],
+-    rustWitness := [
+-      "casper/tests/ertp.rs:a_set_kit_adds_disjointly_refuses_an_overlap_and_refuses_an_incomparable_minimum",
+-      "casper/tests/ertp.rs:a_set_purse_refuses_an_overlapping_deposit_and_keeps_the_payment_live",
+-      "casper/tests/ertp.rs:a_set_purse_deposits_withdraws_and_reports_a_consumed_payment",
+-      "casper/tests/ertp.rs:a_copybag_kit_adds_counts_subtracts_and_refuses_an_incomparable_minimum",
+-      "casper/tests/ertp.rs:a_copybag_purse_deposits_withdraws_and_reports_a_consumed_payment",
+-      "casper/tests/ertp.rs:a_copybag_kit_answers_its_kind_name_and_math",
++      `Rchain.Amount.law129_falsifier, `Rchain.Amount.law129,
++      `Rchain.Amount.foreign_brand_negative_control],
++    axioms := [],
++    rust := ["casper/src/genesis/resources/ERTP.rho"],
++    rustWitness := [
+       "casper/tests/ertp.rs:an_issuer_burns_a_payment_and_is_live_follows_the_ledger",
+       "casper/tests/ertp.rs:a_named_kit_answers_its_name_kind_issuer_brand_and_receive_facet",
+       "casper/tests/ertp.rs:an_unsupported_asset_kind_is_refused_by_name",
+-      "rholang/src/native_state.rs:a_set_deposit_adds_disjointly_and_a_withdraw_requires_a_subset",
+-      "rholang/src/native_state.rs:canonical_set_disjoint_union_and_plain_union_are_distinct",
+-      "rholang/src/native_state.rs:a_nat_deposit_that_would_overflow_is_refused_and_leaves_the_payment_live",
+-      "rholang/src/native_state.rs:a_copybag_deposit_adds_counts_and_a_withdraw_requires_them",
+-      "rholang/src/native_state.rs:the_set_total_is_the_union_of_live_holdings",
+-      "rholang/src/native_state.rs:the_copybag_total_is_the_sum_of_live_holdings"],
++      "casper/tests/ertp.rs:a_payment_of_one_brand_is_refused_by_another_brands_purse_and_survives_it",
++      "casper/tests/ertp.rs:amount_math_refuses_what_the_ledger_could_not_hold",
++      "casper/tests/ertp.rs:nat_kit_caps_total_supply_and_releases_capacity_only_after_burn"],
+     witness := [`Rchain.Amount.law129, `Rchain.Amount.law129_falsifier,
+-      `Rchain.Amount.brand_mismatch_add_none,
+-      `Rchain.Amount.incomparable_set_min_none,
+-      `Rchain.Amount.set_add_overlap_refused,
+-      `Rchain.Amount.set_subtract_add_of_disjoint,
+-      `Rchain.Amount.set_add_self_eq_some_iff_empty,
+-      `Rchain.Amount.copyBag_subtract_add,
+-      `Rchain.Amount.copyBag_add_not_idempotent],
+-    falsifiable := "**An overlapping set add, two incomparable amounts, a foreign brand, and a \
+-      non-idempotent bag.** A model that returned the old idempotent union fails \
+-      `set_add_overlap_refused`; `set_subtract_add_of_disjoint` is the positive case on the domain. \
+-      `incomparable_set_min_none` is the negative case for the order: two sets neither containing \
+-      the other have no minimum, and a model that invented one would satisfy `min_le_left` only by \
+-      choosing an order the amounts do not have. `law129_mutant` drops the brand guard (a \
+-      foreign-brand pair adds); `brand_mismatch_add_none` refutes it, and `brand_mismatch_le_false` \
+-      is the same refusal on the order. `copyBag_add_not_idempotent` is the witness that a bag adds \
+-      multiplicities.",
+-    note := "**The algebra issue #735 made a surface, proved once instead of case by case.** Agoric's \
+-      `amountProperties.test.js` is the source: equivalence, partial order with empty minimum, the \
+-      commutative monoid, the subtraction inverse, and min/max. Its arbitrary uses `copyBag`, where \
+-      `(x + y) - y = x` holds because multiplicities add; that is `copyBag_subtract_add` here. A \
+-      set's addition is Agoric's disjoint union: `set_add_eq_some_union_iff_disjoint` states the \
+-      exact domain, `set_add_overlap_refused` is the refusal, and `set_subtract_add_of_disjoint` is \
+-      the same inverse on that domain; `set_subtract_add` keeps the weaker plain-union identity for \
+-      the informational total, and `copyBag_add_not_idempotent` records that a bag adds \
+-      multiplicities. **The nat bound is modelled at the per-amount boundary:** `checkedNatAdd` \
+-      equals nat addition when the sum fits `i64::MAX` and refuses above it. **What the model does \
+-      not reach:** the aggregate mint-supply bound (the ledger has no mint counter and does not \
+-      claim that the sum of live holdings fits an `i64`); the `BigInt` promotion refusal; the \
+-      canonical `ParSet`/`ParMap` ordering and wire encoding; the copy-bag label domain and its \
+-      size/depth bounds; the count normalisation and overflow rules; gas; reducer dispatch; \
+-      `copySet`; `displayInfo`; and the 32-byte `GPrivate` brand identity (the model's id is \
+-      abstract). The tie is the `rustWitness` map, not a corpus; the Rust cases are the \
+-      nat/set/copyBag algebra, the overlapping-deposit refusals and the incomparable-min refusal in \
+-      `casper/tests/ertp.rs`, and the native ledger's set and bag unit tests." },
++      `Rchain.Amount.foreign_brand_negative_control, `Rchain.Amount.ge_antisymm,
++      `Rchain.Amount.difference_unique, `Rchain.Amount.reachable_valid,
++      `Rchain.Amount.checked_add_exact, `Rchain.Amount.checked_add_overflow],
++    falsifiable := "A foreign-brand pair must be refused. The guard-free negative control adds it instead; law129_falsifier excludes any such accepted pair in the checked interface.",
++    note := "Proposed #758 amendment, pending the recorded Agoric-exception decision. Nat is the genesis instance; set and copyBag are deferred to later issuer kits. Total mathematical addition is distinct from partial machine operations. The supply invariant is proved over abstract transitions. The runtime witness map is not a conformance corpus or a proof of canonical encoding, unique capability identity, committed-state projection, distributed merge or REV backing. The eight-method provisional native boundary remains an open decision." },
+ ]
+ 
+ end Laws
