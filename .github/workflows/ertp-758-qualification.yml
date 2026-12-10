@@ -96,6 +96,16 @@ jobs:
         run: |
           set -o pipefail
           cargo +1.95.0 test --locked -p rchain-casper --test merge_determinism --test recovery_replay -- --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/merge-recovery.log"
+      - name: Paired baseline versus candidate performance benchmark
+        working-directory: /tmp/rholo-758
+        run: |
+          set -euxo pipefail
+          git show HEAD:casper/src/genesis/resources/ERTP.rho > rholang/tests/ertp_758_baseline.rho
+          cp "$GITHUB_WORKSPACE/ci-candidate/ertp-benchmark.rs" rholang/tests/ertp_758_benchmark.rs
+          sha256sum rholang/tests/ertp_758_baseline.rho casper/src/genesis/resources/ERTP.rho rholang/tests/ertp_758_benchmark.rs | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark-inputs.txt"
+          cargo +1.95.0 test --locked -p rchain-rholang --test ertp_758_benchmark -- --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
+          grep -q '1 passed; 0 failed' "$GITHUB_WORKSPACE/evidence-ci/benchmark.log"
+          python3 "$GITHUB_WORKSPACE/ci-candidate/benchmark-summary.py" "$GITHUB_WORKSPACE/evidence-ci/benchmark.log" "$GITHUB_WORKSPACE/evidence-ci"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
