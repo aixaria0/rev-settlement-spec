@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "draft_pin": "d3d27d7892ff6c26710f1d34342431f37cc6cbfe",
+  "status": "decision_required",
+  "target_public_names": ["revBrand", "revFund", "revRedeem", "revWithdraw"],
+  "options": [
+    {
+      "id": "A",
+      "description": "Four public names with separate native support semantics",
+      "native_rev_holdings": true,
+      "public_name_target": "design_target",
+      "four_native_semantics": false,
+      "new_interface_decision_required": true,
+      "representation_decision_required": false,
+      "runtime_qualified": false
+    },
+    {
+      "id": "B",
+      "description": "Native reserve settlement with Rholang REV claims",
+      "native_rev_holdings": false,
+      "public_name_target": "unresolved_signatures",
+      "four_native_semantics": null,
+      "new_interface_decision_required": true,
+      "representation_decision_required": true,
+      "runtime_qualified": false
+    },
+    {
+      "id": "C",
+      "description": "Eight-method reference candidate",
+      "native_rev_holdings": true,
+      "public_name_target": "not_met",
+      "four_native_semantics": false,
+      "new_interface_decision_required": false,
+      "representation_decision_required": false,
+      "runtime_qualified": false
+    }
+  ],
+  "object_obligations": [
+    {"behavior": "getRevIssuer/getBrand", "present_dependency": "revBrand"},
+    {"behavior": "makeEmptyPurse", "present_dependency": "makePurse"},
+    {"behavior": "getCurrentAmount/getAmountOf", "present_dependency": "balance"},
+    {"behavior": "deposit/receive facet", "present_dependency": "deposit"},
+    {"behavior": "isLive", "present_dependency": "isLive"},
+    {"behavior": "revFund", "present_dependency": "revFund"},
+    {"behavior": "revRedeem", "present_dependency": "revRedeem"},
+    {"behavior": "withdraw", "present_dependency": "revWithdraw"}
+  ],
+  "non_claims": ["approved architecture", "runtime implementation", "new proof", "measured migration cost", "full qualification"]
+}
