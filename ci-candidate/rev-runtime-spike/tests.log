@@ -1,0 +1,14 @@
+test_competing_deposits (__main__.RuntimeSpike.test_competing_deposits) ... ok
+test_fund_credit_and_redeem (__main__.RuntimeSpike.test_fund_credit_and_redeem) ... ok
+test_independent_replay (__main__.RuntimeSpike.test_independent_replay) ... ok
+test_pending_projection (__main__.RuntimeSpike.test_pending_projection) ... ok
+test_precommit_rollback (__main__.RuntimeSpike.test_precommit_rollback) ... ok
+test_refusal_preserves_snapshot (__main__.RuntimeSpike.test_refusal_preserves_snapshot) ... ok
+test_reopen_and_request_retry (__main__.RuntimeSpike.test_reopen_and_request_retry) ... ok
+test_request_conflict (__main__.RuntimeSpike.test_request_conflict) ... ok
+test_zero_payment_lifecycle (__main__.RuntimeSpike.test_zero_payment_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.496s
+
+OK
