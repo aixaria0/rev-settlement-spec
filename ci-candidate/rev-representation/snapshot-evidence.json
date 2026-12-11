@@ -1,0 +1,44 @@
+{
+  "invalid_fixtures_rejected": {
+    "duplicate_identity": [
+      "identity_uniqueness"
+    ],
+    "invalid_lifecycle": [
+      "payment_lifecycle"
+    ],
+    "invalid_phase": [
+      "obligation_phase"
+    ],
+    "native_total_mismatch": [
+      "native_conservation"
+    ],
+    "negative_amount": [
+      "amount_domain"
+    ],
+    "out_of_range_amount": [
+      "amount_domain"
+    ],
+    "spent_claim": [
+      "spent_claim"
+    ],
+    "underbacked_snapshot": [
+      "backing"
+    ],
+    "wrong_domain": [
+      "genesis_domain"
+    ]
+  },
+  "order_independent_aggregate": true,
+  "reference": {
+    "errors": [],
+    "projection": {
+      "E": 3,
+      "F": 1,
+      "P": 3,
+      "R": 7,
+      "S": 3,
+      "margin": 0
+    }
+  },
+  "scope": "synthetic logical observation validation only"
+}

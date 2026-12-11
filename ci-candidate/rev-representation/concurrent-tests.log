@@ -1,0 +1,12 @@
+test_lost_reply_after_payout (test_concurrent.ConcurrentTests.test_lost_reply_after_payout) ... ok
+test_mutants (test_concurrent.ConcurrentTests.test_mutants) ... ok
+test_reference (test_concurrent.ConcurrentTests.test_reference) ... ok
+test_refusal_restores_once (test_concurrent.ConcurrentTests.test_refusal_restores_once) ... ok
+test_refused_deposit_preserves_live_right (test_concurrent.ConcurrentTests.test_refused_deposit_preserves_live_right) ... ok
+test_two_deposit_orders (test_concurrent.ConcurrentTests.test_two_deposit_orders) ... ok
+test_two_operations_interleave (test_concurrent.ConcurrentTests.test_two_operations_interleave) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.124s
+
+OK

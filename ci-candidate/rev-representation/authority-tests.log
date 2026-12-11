@@ -1,0 +1,10 @@
+test_attenuation (test_authority.AuthorityTests.test_attenuation) ... ok
+test_before_install (test_authority.AuthorityTests.test_before_install) ... ok
+test_negative_controls (test_authority.AuthorityTests.test_negative_controls) ... ok
+test_reference (test_authority.AuthorityTests.test_reference) ... ok
+test_token_is_bearer_not_identity (test_authority.AuthorityTests.test_token_is_bearer_not_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
