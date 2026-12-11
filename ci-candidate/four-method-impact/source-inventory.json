@@ -1,0 +1,217 @@
+{
+  "pins": {
+    "baseline": "c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e",
+    "draft": "d3d27d7892ff6c26710f1d34342431f37cc6cbfe"
+  },
+  "scope": "lexical source inventory; excludes candidate evidence copies; no external client inventory",
+  "results": {
+    "baseline": {
+      "native_ledger_urn": {
+        "files": 16,
+        "matching_lines": 43,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/src/genesis/standard_deploys.rs",
+          "casper/tests/ertp.rs",
+          "docs/src/node/ertp.md",
+          "rholang/src/system_processes.rs",
+          "rholang/tests/lean_protocol_corpus.rs",
+          "spec/API-SCHEMA.md",
+          "spec/AUDIT.md",
+          "spec/GENESIS.md",
+          "spec/Rchain/Protocol.lean",
+          "spec/audit/evidence/c219-handle-continuation-replaced.md",
+          "spec/audit/evidence/c301-contract-layer-20261116.md",
+          "spec/audit/evidence/c301-roster-review-20261116.md",
+          "spec/conformance/protocol.tsv",
+          "spec/findings.tsv",
+          "spec/review-ledger.tsv"
+        ]
+      },
+      "state_prefix": {
+        "files": 13,
+        "matching_lines": 28,
+        "paths": [
+          "CHANGELOG.md",
+          "docs/src/contributor/decision-record-735.md",
+          "docs/src/node/ertp.md",
+          "rholang/src/native_state.rs",
+          "rholang/src/system_processes.rs",
+          "rspace/src/native_store.rs",
+          "spec/API-SCHEMA.md",
+          "spec/GENESIS.md",
+          "spec/RUST-FIRST.md",
+          "spec/audit/evidence/ertp-copybag-20261206/README.md",
+          "spec/audit/evidence/ertp-surface-20261205/README.md",
+          "spec/audit/runbooks/ertp-copybag-20261206.md",
+          "spec/audit/runbooks/ertp-surface-20261205.md"
+        ]
+      },
+      "support_method_literal": {
+        "files": 4,
+        "matching_lines": 58,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/tests/ertp.rs",
+          "rholang/src/native_state.rs",
+          "rholang/src/system_processes.rs"
+        ]
+      },
+      "settlement_method_literal": {
+        "files": 3,
+        "matching_lines": 18,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/tests/ertp.rs",
+          "rholang/src/system_processes.rs"
+        ]
+      },
+      "direct_ledger_calls": [
+        {
+          "line": 159,
+          "method": "balance",
+          "source": "Ledger!(\"balance\", brand, *token, *ch) |"
+        },
+        {
+          "line": 180,
+          "method": "deposit",
+          "source": "Ledger!(\"deposit\", brand, *token, paymentToken, *dch) |"
+        },
+        {
+          "line": 817,
+          "method": "makePurse",
+          "source": "Ledger!(\"makePurse\", brand, *ch) |"
+        },
+        {
+          "line": 843,
+          "method": "isLive",
+          "source": "Ledger!(\"isLive\", brand, paymentToken, *lch) |"
+        },
+        {
+          "line": 977,
+          "method": "revBrand",
+          "source": "Ledger!(\"revBrand\", *brandCh) |"
+        },
+        {
+          "line": 984,
+          "method": "revWithdraw",
+          "source": "Ledger!(\"revWithdraw\", *token, *value, *ch) |"
+        },
+        {
+          "line": 1002,
+          "method": "revFund",
+          "source": "Ledger!(\"revFund\", funder, amount, *token, *ch) |"
+        },
+        {
+          "line": 1008,
+          "method": "revRedeem",
+          "source": "Ledger!(\"revRedeem\", *token, amount, toAddress, *ch) |"
+        },
+        {
+          "line": 1023,
+          "method": "makePurse",
+          "source": "Ledger!(\"makePurse\", revBrand, *ch) |"
+        },
+        {
+          "line": 1049,
+          "method": "isLive",
+          "source": "Ledger!(\"isLive\", revBrand, paymentToken, *lch) |"
+        }
+      ]
+    },
+    "draft": {
+      "native_ledger_urn": {
+        "files": 16,
+        "matching_lines": 43,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/src/genesis/standard_deploys.rs",
+          "casper/tests/ertp.rs",
+          "docs/src/node/ertp.md",
+          "rholang/src/system_processes.rs",
+          "rholang/tests/lean_protocol_corpus.rs",
+          "spec/API-SCHEMA.md",
+          "spec/AUDIT.md",
+          "spec/GENESIS.md",
+          "spec/Rchain/Protocol.lean",
+          "spec/audit/evidence/c219-handle-continuation-replaced.md",
+          "spec/audit/evidence/c301-contract-layer-20261116.md",
+          "spec/audit/evidence/c301-roster-review-20261116.md",
+          "spec/conformance/protocol.tsv",
+          "spec/findings.tsv",
+          "spec/review-ledger.tsv"
+        ]
+      },
+      "state_prefix": {
+        "files": 13,
+        "matching_lines": 28,
+        "paths": [
+          "CHANGELOG.md",
+          "docs/src/contributor/decision-record-735.md",
+          "docs/src/node/ertp.md",
+          "rholang/src/native_state.rs",
+          "rholang/src/system_processes.rs",
+          "rspace/src/native_store.rs",
+          "spec/API-SCHEMA.md",
+          "spec/GENESIS.md",
+          "spec/RUST-FIRST.md",
+          "spec/audit/evidence/ertp-copybag-20261206/README.md",
+          "spec/audit/evidence/ertp-surface-20261205/README.md",
+          "spec/audit/runbooks/ertp-copybag-20261206.md",
+          "spec/audit/runbooks/ertp-surface-20261205.md"
+        ]
+      },
+      "support_method_literal": {
+        "files": 4,
+        "matching_lines": 71,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/tests/ertp.rs",
+          "rholang/src/native_state.rs",
+          "rholang/src/system_processes.rs"
+        ]
+      },
+      "settlement_method_literal": {
+        "files": 3,
+        "matching_lines": 20,
+        "paths": [
+          "casper/src/genesis/resources/ERTP.rho",
+          "casper/tests/ertp.rs",
+          "rholang/src/system_processes.rs"
+        ]
+      },
+      "direct_ledger_calls": [
+        {
+          "line": 1182,
+          "method": "revBrand",
+          "source": "Ledger!(\"revBrand\", *brandCh) |"
+        },
+        {
+          "line": 1189,
+          "method": "revWithdraw",
+          "source": "Ledger!(\"revWithdraw\", *token, *value, *ch) |"
+        },
+        {
+          "line": 1207,
+          "method": "revFund",
+          "source": "Ledger!(\"revFund\", funder, amount, *token, *ch) |"
+        },
+        {
+          "line": 1213,
+          "method": "revRedeem",
+          "source": "Ledger!(\"revRedeem\", *token, amount, toAddress, *ch) |"
+        },
+        {
+          "line": 1228,
+          "method": "makePurse",
+          "source": "Ledger!(\"makePurse\", revBrand, *ch) |"
+        },
+        {
+          "line": 1254,
+          "method": "isLive",
+          "source": "Ledger!(\"isLive\", revBrand, paymentToken, *lch) |"
+        }
+      ]
+    }
+  }
+}
