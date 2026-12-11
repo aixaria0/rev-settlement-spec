@@ -1,0 +1,10 @@
+'Projection.step_margin' depends on axioms: [propext, Quot.sound]
+'Projection.step_total' depends on axioms: [propext, Quot.sound]
+'Projection.step_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.path_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.path_total' depends on axioms: [propext, Quot.sound]
+'Projection.path_margin' depends on axioms: [propext, Quot.sound]
+'Projection.history_projection' does not depend on any axioms
+'Projection.history_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.history_total' depends on axioms: [propext, Quot.sound]
+'Projection.history_margin' depends on axioms: [propext, Quot.sound]
