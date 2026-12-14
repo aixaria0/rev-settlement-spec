@@ -139,7 +139,7 @@ theorem simulation {x y : Book} (m : Move x y) :
       simp [project] <;> omega
     rw [e]
     exact Step.refuse _ _ (by omega) (by simp [project] <;> omega)
-  | observe x => exact Or.inl rfl
+  | observe => exact Or.inl rfl
 
 inductive History (start : Book) : Book → Prop where
   | init : History start start
@@ -166,7 +166,7 @@ theorem backing {x y : Book} (h : History x y) (hx : Safe (project x)) :
 -- With 6 in a purse and 4 in flight, crediting another 4 while retaining
 -- the payment preserves a purse-only check but breaks full backing.
 example : 6 + 4 ≤ (10 : Nat) ∧ ¬ Safe (project ⟨10, 6, 4, 4, 0, 0⟩) := by
-  decide
+  simp [Safe, margin, project]
 
 #print axioms simulation
 #print axioms refinement
