@@ -108,31 +108,31 @@ inductive Move : Book → Book → Prop where
 theorem simulation {x y : Book} (m : Move x y) :
     project y = project x ∨ Step (project x) (project y) := by
   cases m with
-  | fund x a =>
+  | fund a =>
     right
     simpa [project] using Step.fund (project x) (↑a) (by omega)
-  | credit x a h =>
+  | credit a h =>
     right
     have e : project { x with funding := x.funding - a, purse := x.purse + a } =
         { project x with s := (project x).s + a, f := (project x).f - a } := by
       simp [project] <;> omega
     rw [e]
     exact Step.credit _ _ (by omega) (by simp [project] <;> omega)
-  | withdraw x a h => left; simp [project] <;> omega
-  | deposit x a h => left; simp [project] <;> omega
-  | selectPurse x a h => left; simp [project] <;> omega
-  | earmark x a h =>
+  | withdraw a h => left; simp [project] <;> omega
+  | deposit a h => left; simp [project] <;> omega
+  | selectPurse a h => left; simp [project] <;> omega
+  | earmark a h =>
     right
     have e : project { x with purse := x.purse - a, payout := x.payout + a } =
         { project x with s := (project x).s - a, p := (project x).p + a } := by
       simp [project] <;> omega
     rw [e]
     exact Step.reserve _ _ (by omega) (by simp [project] <;> omega)
-  | pay x a h hr =>
+  | pay a h hr =>
     right
     simpa [project, Int.ofNat_sub h, Int.ofNat_sub hr] using
       Step.pay (project x) (↑a) (by omega) (by simp [project] <;> omega) (by simp [project] <;> omega)
-  | refund x a h =>
+  | refund a h =>
     right
     have e : project { x with payout := x.payout - a, purse := x.purse + a } =
         { project x with s := (project x).s + a, p := (project x).p - a } := by
