@@ -68,3 +68,107 @@ theorem supply_not_closure (m : Int) (h : 0 < m) :
 #print axioms reachable_margin
 #print axioms payout_first_negative
 end RevSettlement
+
+namespace RevSettlement.Pooled
+
+-- One selected purse, all other purses, and the total of live payments.
+-- Pending credits and reserved payouts are disjoint from those three buckets.
+structure Book where
+  reserve : Nat
+  purse : Nat
+  others : Nat
+  live : Nat
+  funding : Nat
+  payout : Nat
+
+def project (x : Book) : Ledger :=
+  ⟨x.reserve, ↑(x.purse + x.others + x.live), x.funding, x.payout⟩
+
+-- These are committed effects. Payment identity and caller authority are
+-- separate obligations. A timeout alone cannot authorize a refund.
+inductive Move : Book → Book → Prop where
+  | fund (x : Book) (a : Nat) :
+      Move x { x with reserve := x.reserve + a, funding := x.funding + a }
+  | credit (x : Book) (a : Nat) (h : a ≤ x.funding) :
+      Move x { x with funding := x.funding - a, purse := x.purse + a }
+  | withdraw (x : Book) (a : Nat) (h : a ≤ x.purse) :
+      Move x { x with purse := x.purse - a, live := x.live + a }
+  | deposit (x : Book) (a : Nat) (h : a ≤ x.live) :
+      Move x { x with live := x.live - a, purse := x.purse + a }
+  | selectPurse (x : Book) (a : Nat) (h : a ≤ x.others) :
+      Move x { x with purse := a, others := x.purse + (x.others - a) }
+  | earmark (x : Book) (a : Nat) (h : a ≤ x.purse) :
+      Move x { x with purse := x.purse - a, payout := x.payout + a }
+  | pay (x : Book) (a : Nat) (h : a ≤ x.payout) (hr : a ≤ x.reserve) :
+      Move x { x with reserve := x.reserve - a, payout := x.payout - a }
+  | refund (x : Book) (a : Nat) (h : a ≤ x.payout) :
+      Move x { x with payout := x.payout - a, purse := x.purse + a }
+  | observe (x : Book) : Move x x
+
+theorem simulation {x y : Book} (m : Move x y) :
+    project y = project x ∨ Step (project x) (project y) := by
+  cases m with
+  | fund x a =>
+    right
+    simpa [project] using Step.fund (project x) (↑a) (by omega)
+  | credit x a h =>
+    right
+    have e : project { x with funding := x.funding - a, purse := x.purse + a } =
+        { project x with s := (project x).s + a, f := (project x).f - a } := by
+      simp [project] <;> omega
+    rw [e]
+    exact Step.credit _ _ (by omega) (by simp [project] <;> omega)
+  | withdraw x a h => left; simp [project] <;> omega
+  | deposit x a h => left; simp [project] <;> omega
+  | selectPurse x a h => left; simp [project] <;> omega
+  | earmark x a h =>
+    right
+    have e : project { x with purse := x.purse - a, payout := x.payout + a } =
+        { project x with s := (project x).s - a, p := (project x).p + a } := by
+      simp [project] <;> omega
+    rw [e]
+    exact Step.reserve _ _ (by omega) (by simp [project] <;> omega)
+  | pay x a h hr =>
+    right
+    simpa [project, Int.ofNat_sub h, Int.ofNat_sub hr] using
+      Step.pay (project x) (↑a) (by omega) (by simp [project] <;> omega) (by simp [project] <;> omega)
+  | refund x a h =>
+    right
+    have e : project { x with payout := x.payout - a, purse := x.purse + a } =
+        { project x with s := (project x).s + a, p := (project x).p - a } := by
+      simp [project] <;> omega
+    rw [e]
+    exact Step.refuse _ _ (by omega) (by simp [project] <;> omega)
+  | observe x => exact Or.inl rfl
+
+inductive History (start : Book) : Book → Prop where
+  | init : History start start
+  | next {x y : Book} : History start x → Move x y → History start y
+
+theorem refinement {x y : Book} (h : History x y) :
+    Reachable (project x) (project y) := by
+  induction h with
+  | init => exact .init
+  | next _ m ih =>
+    rcases simulation m with e | step
+    · rw [e]; exact ih
+    · exact .next ih step
+
+theorem backing {x y : Book} (h : History x y) (hx : Safe (project x)) :
+    y.purse + y.others + y.live + y.funding + y.payout ≤ y.reserve ∧
+    margin (project y) = margin (project x) := by
+  have path := refinement h
+  refine ⟨?_, reachable_margin path⟩
+  have safe := reachable_safe hx path
+  simp [Safe, margin, project] at safe
+  omega
+
+-- With 6 in a purse and 4 in flight, crediting another 4 while retaining
+-- the payment preserves a purse-only check but breaks full backing.
+example : 6 + 4 ≤ (10 : Nat) ∧ ¬ Safe (project ⟨10, 6, 4, 4, 0, 0⟩) := by
+  decide
+
+#print axioms simulation
+#print axioms refinement
+#print axioms backing
+end RevSettlement.Pooled
