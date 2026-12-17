@@ -70,3 +70,5 @@ Use the same 32 MiB test-thread and Tokio worker stacks as upstream
 [casper/tests/ertp.rs](https://github.com/rhovision-org/rholo/blob/c9465acd20c5dd1557fe1106336fb1ae4f2ecd9e/casper/tests/ertp.rs#L387-L407),
 for both campaigns. No workload or assertion is weakened. The corrected
 run must still establish the complete expected observations.
+
+See the [Oros independent-issuer acceptance contract](oros-independent-issuer-witness.md) for a separate pinned escrow experiment and its evidence boundary.
