@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "status": "REFERENCE_ONLY_NOT_EXECUTED",
+  "source_sha": "896d87cd0ba4b38e158113efdba2dedb40378604",
+  "brands": [
+    "BUCKS",
+    "SHARES"
+  ],
+  "issued": [
+    10,
+    3
+  ],
+  "cases": [
+    {
+      "id": "swap",
+      "expected_outcome": "fulfilled",
+      "offers": {
+        "alice": [
+          7,
+          0
+        ],
+        "bob": [
+          0,
+          2
+        ]
+      },
+      "refund": [
+        0,
+        0
+      ],
+      "checkpoints": [
+        {
+          "id": "ready",
+          "alice": [
+            10,
+            0
+          ],
+          "bob": [
+            0,
+            3
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "offers_withdrawn",
+          "alice": [
+            3,
+            0
+          ],
+          "bob": [
+            0,
+            1
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            7,
+            2
+          ]
+        },
+        {
+          "id": "accepted_offers_in_escrow",
+          "alice": [
+            3,
+            0
+          ],
+          "bob": [
+            0,
+            1
+          ],
+          "escrow": [
+            7,
+            2
+          ],
+          "live": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "terminal",
+          "alice": [
+            3,
+            2
+          ],
+          "bob": [
+            7,
+            1
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund_on_counterparty_rejection",
+      "expected_outcome": "offer_rejected",
+      "offers": {
+        "alice": [
+          7,
+          0
+        ],
+        "bob": null
+      },
+      "refund": [
+        7,
+        0
+      ],
+      "checkpoints": [
+        {
+          "id": "ready",
+          "alice": [
+            10,
+            0
+          ],
+          "bob": [
+            0,
+            3
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "offers_withdrawn",
+          "alice": [
+            3,
+            0
+          ],
+          "bob": [
+            0,
+            3
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            7,
+            0
+          ]
+        },
+        {
+          "id": "accepted_offers_in_escrow",
+          "alice": [
+            3,
+            0
+          ],
+          "bob": [
+            0,
+            3
+          ],
+          "escrow": [
+            7,
+            0
+          ],
+          "live": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "terminal",
+          "alice": [
+            10,
+            0
+          ],
+          "bob": [
+            0,
+            3
+          ],
+          "escrow": [
+            0,
+            0
+          ],
+          "live": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

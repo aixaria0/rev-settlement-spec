@@ -66,3 +66,5 @@ interoperate, nor quantify the reduction in trusted consensus code.
 
 Disposition: differential harness PASS within the synthetic domain.
 Full Test of Independent Invention and real runtime interoperability remain open.
+
+See the [Oros independent-issuer acceptance contract](oros-independent-issuer-witness.md) for a separate pinned escrow experiment and its evidence boundary.
