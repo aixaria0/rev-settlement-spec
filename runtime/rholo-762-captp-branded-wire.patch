@@ -1,0 +1,243 @@
+diff --git a/node/src/api/ocapn.rs b/node/src/api/ocapn.rs
+index 82b0ed6..0097ca0 100644
+--- a/node/src/api/ocapn.rs
++++ b/node/src/api/ocapn.rs
+@@ -52,6 +52,7 @@ use rchain_casper::shard_invoke::{
+     invoke_member_term, invoke_term, reply_outcome, signed_invoke, ShardOutcome,
+ };
+ use rchain_crypto::private_key::PrivateKey;
++use rchain_models::ast::{Expr, GUnforgeable, Par};
+ use rchain_models::casper::protocol::casper_message::DeployDomain;
+ use rchain_models::rholang::RhoType::RhoString;
+ use rchain_ocapn::capacity::{Bounded, BoundedSet, MAX_DIALED_SESSIONS};
+@@ -2062,31 +2063,36 @@ impl ChainCapability {
+                 par_value::par_to_value(&value).map_err(|e| e.to_string())?,
+             ));
+         }
+-        let objects: Vec<Arc<dyn Export>> = leaves
+-            .into_iter()
+-            .map(|pattern| {
+-                Arc::new(ChainCapability {
+-                    block_api: self.block_api.clone(),
+-                    key: self.key.clone(),
+-                    shard_id: self.shard_id.clone(),
+-                    target_uri: uri.clone(),
+-                    pattern: Some(pattern),
+-                    // **A returned object keeps its contract's own arms.** A static per-kind map
+-                    // would drift with ERTP and fail closed on a legitimate arm; what bounds these
+-                    // calls is the registration and rate budget, not a guessed method list.
+-                    policy: MethodPolicy::Object,
+-                    published_swiss: None,
+-                    // **The child shares the node's budget but not the parent's share.** A returned
+-                    // capability is the same node's spend, so it draws on the same budget — but its
+-                    // own designator is the share's key, so a peer looping on one returned object
+-                    // cannot spend the allowance its siblings share.
+-                    budget: self.budget.clone(),
+-                    revocations: self.revocations.clone(),
+-                    reply_timeout: self.reply_timeout,
+-                    reply_interval: self.reply_interval,
+-                }) as Arc<dyn Export>
+-            })
+-            .collect();
++        let exported = |pattern: String| {
++            Arc::new(ChainCapability {
++                block_api: self.block_api.clone(),
++                key: self.key.clone(),
++                shard_id: self.shard_id.clone(),
++                target_uri: uri.clone(),
++                pattern: Some(pattern),
++                // **A returned object keeps its contract's own arms.** A static per-kind map
++                // would drift with ERTP and fail closed on a legitimate arm; what bounds these
++                // calls is the registration and rate budget, not a guessed method list.
++                policy: MethodPolicy::Object,
++                published_swiss: None,
++                // **The child shares the node's budget but not the parent's share.** A returned
++                // capability is the same node's spend, so it draws on the same budget — but its
++                // own designator is the share's key, so a peer looping on one returned object
++                // cannot spend the allowance its siblings share.
++                budget: self.budget.clone(),
++                revocations: self.revocations.clone(),
++                reply_timeout: self.reply_timeout,
++                reply_interval: self.reply_interval,
++            }) as Arc<dyn Export>
++        };
++        // Nat readers now include a brand in their data reply. Do not flatten that reply
++        // into just the brand export. The exact two-level pattern binds only that brand.
++        if matches!(method.as_str(), "getCurrentAmount" | "getAmountOf") {
++            if let Some(amount) = branded_nat_reply(&value) {
++                return Ok(Act::nat_amount(exported("(_, (member, _))".into()), amount));
++            }
++        }
++        let objects: Vec<Arc<dyn Export>> = leaves.into_iter().map(exported).collect();
+         // **One object answers as one descriptor, not as a one-element list.** The peer asked for a
+         // purse or an issuer, and `E(obj).makeEmptyPurse()` should hand it a purse — a list of one
+         // would make every caller destructure a collection to reach the only thing in it.
+@@ -2109,6 +2115,51 @@ impl ChainCapability {
+     }
+ }
+ 
++/// Recognize only the exact successful Nat amount shape returned by ERTP reads.
++fn branded_nat_reply(reply: &Par) -> Option<i64> {
++    fn no_process(p: &Par) -> bool {
++        p.sends.is_empty()
++            && p.receives.is_empty()
++            && p.news.is_empty()
++            && p.matches.is_empty()
++            && p.bundles.is_empty()
++            && p.connectives.is_empty()
++            && !p.connective_used
++    }
++    fn single_expr(p: &Par) -> Option<&Expr> {
++        let [expr] = p.exprs.as_slice() else {
++            return None;
++        };
++        (no_process(p) && p.unforgeables.is_empty()).then_some(expr)
++    }
++
++    let Expr::ETuple(reply) = single_expr(reply)? else {
++        return None;
++    };
++    let [status, amount] = reply.ps.as_slice() else {
++        return None;
++    };
++    if !matches!(single_expr(status)?, Expr::GBool(true)) {
++        return None;
++    }
++    let Expr::ETuple(amount) = single_expr(amount)? else {
++        return None;
++    };
++    let [brand, value] = amount.ps.as_slice() else {
++        return None;
++    };
++    if !no_process(brand)
++        || !brand.exprs.is_empty()
++        || !matches!(brand.unforgeables.as_slice(), [GUnforgeable::GPrivate(_)])
++    {
++        return None;
++    }
++    match single_expr(value)? {
++        Expr::GInt(amount) if *amount >= 0 => Some(*amount),
++        _ => None,
++    }
++}
++
+ /// Split `(uri, value)`, the reply a registering deploy puts on its reply channel.
+ ///
+ /// The reply is refused rather than guessed at when it is not that pair: a build of
+diff --git a/node/tests/ocapn_listener.rs b/node/tests/ocapn_listener.rs
+index 0eac68b..f19e69c 100644
+--- a/node/tests/ocapn_listener.rs
++++ b/node/tests/ocapn_listener.rs
+@@ -1005,21 +1005,45 @@ fn a_captp_peer_holds_an_ertp_issuer_and_calls_it() {
+         //    than a list of one.
+         let purse = call(&mut client, &issuer, "makeEmptyPurse", &[]).await;
+ 
+-        // 4. **The purse answers with a branded amount.** `getCurrentAmount` now returns
+-        //    `(true, (brand, value))` for every kind; the brand is a capability, so the reply is a
+-        //    capability-bearing amount rather than plain data. The bridge returns a descriptor for
+-        //    it, proving the peer reached the live purse over CapTP through a reference it never
+-        //    knew the name of. Plain tagged-tuple data replies are covered by the other OCapN arms.
++        fn tagged_fields(reply: &Value) -> &[Value] {
++            let Value::Record(parts) = reply else {
++                panic!("expected a tagged tuple, got {reply:?}");
++            };
++            let [Value::Symbol(label), Value::Symbol(tag), Value::List(fields)] = parts.as_slice()
++            else {
++                panic!("expected a tagged tuple, got {reply:?}");
++            };
++            assert_eq!(label, "desc:tagged");
++            assert_eq!(tag, "rho:tuple");
++            fields
++        }
++
++        // 4. The successful balance reply contains both the brand reference and the value.
+         let reply = call_value(&mut client, &purse, "getCurrentAmount", &[]).await;
+-        let Value::Record(parts) = &reply else {
+-            panic!("a branded purse balance crosses as a descriptor, got {reply:?}");
++        let [Value::Bool(true), amount] = tagged_fields(&reply) else {
++            panic!("a fresh purse must answer a successful balance, got {reply:?}");
++        };
++        let [brand, value] = tagged_fields(amount) else {
++            panic!("the balance must carry its brand and value, got {amount:?}");
+         };
++        let Ok(Desc::ImportObject(brand_pos)) = Desc::from_syrup(brand) else {
++            panic!("expected an imported brand reference, got {brand:?}");
++        };
++        assert_eq!(*value, Value::Int(0.into()), "the purse starts empty");
++
++        // Address the imported reference as the peer's export on the way back. The issuer's
++        // amount math then checks that it resolves to the same Rholang brand.
++        let amount_for_call = Value::Record(vec![
++            Value::Symbol("desc:tagged".into()),
++            Value::Symbol("rho:tuple".into()),
++            Value::List(vec![Desc::Export(brand_pos).to_syrup(), value.clone()]),
++        ]);
++        let amount_math = call(&mut client, &issuer, "getAmountMath", &[]).await;
++        let read_back = call_value(&mut client, &amount_math, "getValue", &[amount_for_call]).await;
+         assert_eq!(
+-            parts[0],
+-            Value::Symbol("desc:import-object".into()),
+-            "a branded balance carries a capability: {reply:?}"
++            tagged_fields(&read_back),
++            &[Value::Bool(true), Value::Int(0.into())]
+         );
+-        assert!(matches!(parts.get(1), Some(Value::Int(_))), "{reply:?}");
+ 
+         drop(client);
+         node.shutdown().await;
+diff --git a/ocapn/src/conn.rs b/ocapn/src/conn.rs
+index b396079..3406014 100644
+--- a/ocapn/src/conn.rs
++++ b/ocapn/src/conn.rs
+@@ -59,6 +59,12 @@ pub enum Reply {
+     Object(Arc<dyn Export>),
+     /// Several new objects; the reply is a list of their descriptors, in order.
+     Objects(Vec<Arc<dyn Export>>),
++    /// One branded Nat amount inside the usual success pair. The session exports the brand;
++    /// its descriptor is a field of the amount, not the reply's target.
++    NatAmount {
++        brand: Arc<dyn Export>,
++        amount: i64,
++    },
+     /// **An answer this object is not ready to give** (Law 61, AUDIT C223).
+     ///
+     /// Some objects cannot produce their answer without waiting on something outside the session — a
+@@ -156,6 +162,13 @@ impl Act {
+             reply: Reply::Object(o),
+         }
+     }
++    /// No outgoing messages; preserve a branded Nat amount in the success reply.
++    pub fn nat_amount(brand: Arc<dyn Export>, amount: i64) -> Act {
++        Act {
++            out: Vec::new(),
++            reply: Reply::NatAmount { brand, amount },
++        }
++    }
+     /// No outgoing messages; reply with descriptors for several new objects.
+     pub fn objects(os: Vec<Arc<dyn Export>>) -> Act {
+         Act {
+@@ -1000,6 +1013,24 @@ impl Session {
+                     return Ok(AnswerOutcome::Broke);
+                 }
+             },
++            Reply::NatAmount { brand, amount } => match self.insert_export(brand) {
++                Ok(pos) => {
++                    let tagged_pair = |a, b| {
++                        Value::Record(vec![
++                            Value::Symbol(crate::par_value::TAGGED_LABEL.into()),
++                            Value::Symbol(crate::par_value::TUPLE_TAG.into()),
++                            Value::List(vec![a, b]),
++                        ])
++                    };
++                    let brand = Desc::ImportObject(pos.into()).to_syrup();
++                    let amount = tagged_pair(brand, Value::Int(amount.into()));
++                    (Some(tagged_pair(Value::Bool(true), amount)), None)
++                }
++                Err(reason) => {
++                    break_delivery(&mut self.conn, deliver, reason).await?;
++                    return Ok(AnswerOutcome::Broke);
++                }
++            },
+             Reply::Objects(os) => {
+                 let mut parts = Vec::with_capacity(os.len());
+                 for o in os {

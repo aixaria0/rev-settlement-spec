@@ -1,0 +1,64 @@
+name: Rholo 762 CapTP branded amount qualification
+on:
+  push:
+    branches:
+      - research/762-captp-branded-wire
+permissions:
+  contents: read
+concurrency:
+  group: rholo-762-captp-branded-wire
+  cancel-in-progress: false
+env:
+  RHOLO_HEAD: 908db41f660fe6c7c7e886a68010f99296ca9cdf
+  PATCH_SHA256: 93bde90a1b1ea9878f50b416c25b09e70e222d16f137288ca47809dfdc803420
+  CARGO_INCREMENTAL: '0'
+  CARGO_TERM_COLOR: always
+jobs:
+  captp:
+    name: Pinned Rholo CapTP listener
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Check out research patch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: evidence
+      - name: Check out pinned Rholo revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rhovision-org/rholo
+          ref: ${{ env.RHOLO_HEAD }}
+          persist-credentials: false
+          path: rholo
+      - name: Verify and apply the three-file patch
+        id: patch
+        working-directory: rholo
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$RHOLO_HEAD"
+          patch=../evidence/runtime/rholo-762-captp-branded-wire.patch
+          printf '%s  %s\n' "$PATCH_SHA256" "$patch" | sha256sum --check
+          git apply --check --index "$patch"
+          git apply --index "$patch"
+          git diff --cached --check
+          expected=$(printf '%s\n' node/src/api/ocapn.rs node/tests/ocapn_listener.rs ocapn/src/conn.rs)
+          test "$(git diff --cached --name-only)" = "$expected"
+          printf 'Rholo commit: %s\nPatch SHA-256: %s\n' "$RHOLO_HEAD" "$PATCH_SHA256" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare Rust and protobuf
+        id: prepare
+        working-directory: rholo
+        shell: bash
+        run: |
+          toolchain=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          test -n "$toolchain"
+          rustup toolchain install "$toolchain" --profile minimal --component rustfmt
+          sudo apt-get -q update
+          sudo apt-get -q install -y protobuf-compiler libprotobuf-dev
+      - name: Check Rust formatting
+        working-directory: rholo
+        run: cargo fmt --all -- --check
+      - name: Run CapTP listener integration tests
+        if: ${{ !cancelled() && steps.patch.outcome == 'success' && steps.prepare.outcome == 'success' }}
+        working-directory: rholo
+        run: cargo test --locked --all-features -p rchain-node --test ocapn_listener
