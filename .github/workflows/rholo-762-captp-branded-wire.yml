@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   RHOLO_HEAD: 908db41f660fe6c7c7e886a68010f99296ca9cdf
-  PATCH_SHA256: 8a0683290a1e306e87434fa4b8ec420ae4b428e52fce4b3ad448e7809c98ed84
+  PATCH_SHA256: 02a0b33ab9f4f0a3222a59d213465c6872498ba3a86d256d5be478f7ce4abd7e
   CARGO_INCREMENTAL: '0'
   CARGO_TERM_COLOR: always
 jobs:
@@ -31,7 +31,7 @@ jobs:
           ref: ${{ env.RHOLO_HEAD }}
           persist-credentials: false
           path: rholo
-      - name: Verify and apply the three-file patch
+      - name: Verify and apply the four-file patch
         id: patch
         working-directory: rholo
         shell: bash
@@ -42,7 +42,7 @@ jobs:
           git apply --check --index "$patch"
           git apply --index "$patch"
           git diff --cached --check
-          expected=$(printf '%s\n' node/src/api/ocapn.rs node/tests/ocapn_listener.rs ocapn/src/conn.rs)
+          expected=$(printf '%s\n' node/src/api/ocapn.rs node/tests/ocapn_listener.rs node/tests/ocapn_membrane.rs ocapn/src/conn.rs)
           test "$(git diff --cached --name-only)" = "$expected"
           printf 'Rholo commit: %s\nPatch SHA-256: %s\n' "$RHOLO_HEAD" "$PATCH_SHA256" >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare Rust and protobuf
@@ -62,3 +62,17 @@ jobs:
         if: ${{ !cancelled() && steps.patch.outcome == 'success' && steps.prepare.outcome == 'success' }}
         working-directory: rholo
         run: cargo test --locked --all-features -p rchain-node --test ocapn_listener
+      - name: Check the returned issuer and branded purse balance
+        if: ${{ !cancelled() && steps.patch.outcome == 'success' && steps.prepare.outcome == 'success' }}
+        working-directory: rholo
+        shell: bash
+        run: |
+          cargo test --locked --all-features -p rchain-node --test ocapn_membrane a_returned_issuer_answers_its_own_arms -- --exact | tee /tmp/rholo-membrane-issuer.log
+          grep -F '1 passed; 0 failed' /tmp/rholo-membrane-issuer.log
+      - name: Check branded purse balance across facet revocation
+        if: ${{ !cancelled() && steps.patch.outcome == 'success' && steps.prepare.outcome == 'success' }}
+        working-directory: rholo
+        shell: bash
+        run: |
+          cargo test --locked --all-features -p rchain-node --test ocapn_membrane a_revoked_facet_refuses_new_operations_while_finalized_state_stays_readable -- --exact | tee /tmp/rholo-membrane-revocation.log
+          grep -F '1 passed; 0 failed' /tmp/rholo-membrane-revocation.log
