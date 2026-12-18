@@ -125,10 +125,10 @@ index 82b0ed6..0097ca0 100644
  ///
  /// The reply is refused rather than guessed at when it is not that pair: a build of
 diff --git a/node/tests/ocapn_listener.rs b/node/tests/ocapn_listener.rs
-index 0eac68b..f19e69c 100644
+index 0eac68b..c53c0cf 100644
 --- a/node/tests/ocapn_listener.rs
 +++ b/node/tests/ocapn_listener.rs
-@@ -1005,21 +1005,45 @@ fn a_captp_peer_holds_an_ertp_issuer_and_calls_it() {
+@@ -1005,21 +1005,50 @@ fn a_captp_peer_holds_an_ertp_issuer_and_calls_it() {
          //    than a list of one.
          let purse = call(&mut client, &issuer, "makeEmptyPurse", &[]).await;
  
@@ -149,6 +149,9 @@ index 0eac68b..f19e69c 100644
 +            assert_eq!(tag, "rho:tuple");
 +            fields
 +        }
++
++        // Creating the kit and purse spent the two-token session burst. Let it refill.
++        tokio::time::sleep(std::time::Duration::from_millis(1_100)).await;
 +
 +        // 4. The successful balance reply contains both the brand reference and the value.
          let reply = call_value(&mut client, &purse, "getCurrentAmount", &[]).await;
@@ -173,6 +176,8 @@ index 0eac68b..f19e69c 100644
 +            Value::List(vec![Desc::Export(brand_pos).to_syrup(), value.clone()]),
 +        ]);
 +        let amount_math = call(&mut client, &issuer, "getAmountMath", &[]).await;
++        // Reading the balance and fetching AmountMath spent the next session burst.
++        tokio::time::sleep(std::time::Duration::from_millis(1_100)).await;
 +        let read_back = call_value(&mut client, &amount_math, "getValue", &[amount_for_call]).await;
          assert_eq!(
 -            parts[0],

@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   RHOLO_HEAD: 908db41f660fe6c7c7e886a68010f99296ca9cdf
-  PATCH_SHA256: f6c56f73dac89e2f2c334b573a69f5fdcd018ea147140cad37daa927383b6957
+  PATCH_SHA256: 8a0683290a1e306e87434fa4b8ec420ae4b428e52fce4b3ad448e7809c98ed84
   CARGO_INCREMENTAL: '0'
   CARGO_TERM_COLOR: always
 jobs:
