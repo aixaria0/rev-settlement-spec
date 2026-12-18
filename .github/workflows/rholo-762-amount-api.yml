@@ -1,0 +1,40 @@
+name: Rholo 762 amount API witness
+on:
+  push:
+    branches: [research/762-amount-api-witness]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  amount-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout research fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout exact Rholo source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rhovision-org/rholo
+          ref: 3ef439a1e959a06629072555b2544f4e6cf74815
+          path: rholo-source
+          persist-credentials: false
+      - name: Install pinned-source build dependencies
+        working-directory: rholo-source
+        run: sudo tools/ci-apt-install.sh protobuf-compiler libprotobuf-dev
+      - name: Run the three-kind runtime witness
+        working-directory: rholo-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '3ef439a1e959a06629072555b2544f4e6cf74815'
+          sha256sum ../runtime/research_762_amount_surface.rs
+          printf '\n' >> casper/tests/ertp.rs
+          cat ../runtime/research_762_amount_surface.rs >> casper/tests/ertp.rs
+          cargo test --locked -p rchain-casper --test ertp research_762_amount_surface -- --exact --nocapture | tee "$RUNNER_TEMP/amount-api.log"
+          grep -F 'test result: ok. 1 passed;' "$RUNNER_TEMP/amount-api.log"
+          for kind in nat set copyBag; do
+            grep -F "research amount surface: $kind: passed" "$RUNNER_TEMP/amount-api.log"
+          done
