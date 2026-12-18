@@ -191,10 +191,10 @@ index 0eac68b..c53c0cf 100644
          drop(client);
          node.shutdown().await;
 diff --git a/node/tests/ocapn_membrane.rs b/node/tests/ocapn_membrane.rs
-index 03cb90b..c145102 100644
+index 03cb90b..904bc9f 100644
 --- a/node/tests/ocapn_membrane.rs
 +++ b/node/tests/ocapn_membrane.rs
-@@ -240,6 +240,33 @@ async fn call_value(client: &mut Session, capability: &Desc, method: &str) -> Va
+@@ -240,6 +240,37 @@ async fn call_value(client: &mut Session, capability: &Desc, method: &str) -> Va
      deliver_and_read(client, capability, args).await
  }
  
@@ -222,13 +222,17 @@ index 03cb90b..c145102 100644
 +        matches!(Desc::from_syrup(brand), Ok(Desc::ImportObject(_))),
 +        "the brand must be a capability descriptor: {brand:?}"
 +    );
-+    assert_eq!(value, &Value::Int(0.into()), "the fresh purse must be empty");
++    assert_eq!(
++        value,
++        &Value::Int(0.into()),
++        "the fresh purse must be empty"
++    );
 +}
 +
  /// The chain's current `latestBlockNumber`, the observable for "was a deploy submitted?".
  async fn height(base: &str) -> i64 {
      reqwest::Client::new()
-@@ -379,10 +406,7 @@ fn a_returned_issuer_answers_its_own_arms() {
+@@ -379,10 +410,7 @@ fn a_returned_issuer_answers_its_own_arms() {
          wait_for_capability_share().await;
          let purse = call(&mut client, &issuer, "makeEmptyPurse", &[]).await;
          let amount = call_value(&mut client, &purse, "getCurrentAmount").await;
@@ -240,7 +244,7 @@ index 03cb90b..c145102 100644
  
          drop(client);
          node.shutdown().await;
-@@ -411,8 +435,11 @@ fn a_revoked_facet_refuses_new_operations_while_finalized_state_stays_readable()
+@@ -411,8 +439,11 @@ fn a_revoked_facet_refuses_new_operations_while_finalized_state_stays_readable()
          let kit = call_many(&mut client, &ertp, "makeIssuerKit").await;
          let issuer = kit[2].clone();
          let purse = call(&mut client, &issuer, "makeEmptyPurse", &[]).await;
@@ -254,7 +258,7 @@ index 03cb90b..c145102 100644
  
          revoke(
              &admin,
-@@ -443,10 +470,7 @@ fn a_revoked_facet_refuses_new_operations_while_finalized_state_stays_readable()
+@@ -443,10 +474,7 @@ fn a_revoked_facet_refuses_new_operations_while_finalized_state_stays_readable()
          // wait out its capability share first.
          wait_for_capability_share().await;
          let amount = call_value(&mut client, &purse, "getCurrentAmount").await;
